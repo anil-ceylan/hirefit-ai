@@ -617,13 +617,13 @@ function ProfileProgressPanel({
     <section className="hf-card" style={{ padding: 20, margin: "0 0 18px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#93c5fd", fontSize: 12, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 8 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#CDBB98", fontSize: 12, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 8 }}>
             <History size={14} /> {tr ? "Kariyer İlerlemesi" : "Career Progress"}
           </div>
-          <h2 style={{ fontFamily: "var(--font-display)", color: "#f8fafc", fontSize: 22, lineHeight: 1.15, margin: "0 0 8px" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", color: "#F4F1EB", fontSize: 22, lineHeight: 1.15, margin: "0 0 8px" }}>
             {tr ? "Profilin yaşayan bir kayıt olarak tutuluyor." : "Your profile is kept as a living record."}
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
+          <p style={{ color: "#B5B9C1", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
             {tr
               ? "Burada yalnızca kaydedilmiş gerçek değişiklikleri gösteriyoruz. Skorlar, sadece altta yatan kanıtlar gerçekten değiştiğinde güncellenir."
               : "Only saved real changes appear here. Scores update only when the underlying evidence truly changes."}
@@ -655,7 +655,7 @@ function ProfileProgressPanel({
         {statCards.map((item) => (
           <div key={item.label} style={{ border: "1px solid rgba(148,163,184,0.14)", borderRadius: 12, padding: 12, background: "rgba(15,23,42,0.48)" }}>
             <div style={{ color: "#e2e8f0", fontSize: 22, fontWeight: 800 }}>{item.value}</div>
-            <div style={{ color: "#94a3b8", fontSize: 12, lineHeight: 1.35 }}>{item.label}</div>
+            <div style={{ color: "#B5B9C1", fontSize: 12, lineHeight: 1.35 }}>{item.label}</div>
           </div>
         ))}
       </div>
@@ -668,18 +668,18 @@ function ProfileProgressPanel({
           <div style={{ display: "grid", gap: 8 }}>
             {visibleHistory.map((event) => (
               <div key={event.event_id || `${event.field}-${event.timestamp}`} style={{ display: "grid", gridTemplateColumns: "minmax(86px, 120px) 1fr", gap: 10, alignItems: "baseline", color: "#cbd5e1", fontSize: 13 }}>
-                <span style={{ color: "#64748b", fontWeight: 700 }}>
+                <span style={{ color: "#A5ABB4", fontWeight: 700 }}>
                   {event.timestamp ? new Date(event.timestamp).toLocaleDateString(tr ? "tr-TR" : "en-US", { month: "short", day: "2-digit" }) : ""}
                 </span>
                 <span>
-                  <strong style={{ color: "#f8fafc" }}>{event.label || event.field}</strong>
+                  <strong style={{ color: "#F4F1EB" }}>{event.label || event.field}</strong>
                   {event.old_value || event.new_value ? `: ${event.old_value || "-"} → ${event.new_value || "-"}` : ""}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.5, margin: 0 }}>
+          <p style={{ color: "#B5B9C1", fontSize: 13, lineHeight: 1.5, margin: 0 }}>
             {tr
               ? "Henüz kaydedilmiş profil değişikliği yok. Profilini güncellediğinde burada görünecek."
               : "No saved profile changes yet. Updates will appear here after you edit your profile."}
@@ -1818,8 +1818,8 @@ function CareerOnboardingPage() {
     <div className="hf-onboarding-page hf-page">
       <header style={{ marginBottom: 24 }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <Sparkles size={15} color="#60a5fa" />
-          <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", color: "#94a3b8", textTransform: "uppercase" }}>
+          <Sparkles size={15} color="#CDBB98" />
+          <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", color: "#B5B9C1", textTransform: "uppercase" }}>
             HireFit
           </span>
         </div>
@@ -1827,16 +1827,16 @@ function CareerOnboardingPage() {
         <p className="hf-page-subtitle" style={{ marginBottom: 12 }}>{labels.subtitle}</p>
         {welcomeMode ? (
           <div className="hf-info-banner" style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
-            <Sparkles size={14} style={{ flexShrink: 0, marginTop: 2, color: "#60a5fa" }} />
+            <Sparkles size={14} style={{ flexShrink: 0, marginTop: 2, color: "#CDBB98" }} />
             <span>{"Welcome to HireFit. Let's understand your career goals."}</span>
           </div>
         ) : null}
         <div className="hf-info-banner" style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-          <Shield size={14} style={{ flexShrink: 0, marginTop: 2, color: "#60a5fa" }} />
+          <Shield size={14} style={{ flexShrink: 0, marginTop: 2, color: "#CDBB98" }} />
           <span>{labels.privacy}</span>
         </div>
         {offlineMode ? (
-          <p className="hf-onboard-helper" style={{ marginTop: 10, color: "#94a3b8" }}>
+          <p className="hf-onboard-helper" style={{ marginTop: 10, color: "#B5B9C1" }}>
             {tr
               ? "Profil geçici olarak cihazında saklanıyor. Bağlantı gelince senkronize edilecek."
               : "Your profile is saved on this device temporarily. It will sync when you're back online."}
@@ -1925,7 +1925,7 @@ function CareerOnboardingPage() {
                 }}
               />
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 8 }}>{tr ? "Yaşam Düzeni *" : "Living arrangement *"}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 8 }}>{tr ? "Yaşam Düzeni *" : "Living arrangement *"}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {LIVING_SITUATION_OPTIONS.map((o) => (
                     <Chip
@@ -1943,7 +1943,7 @@ function CareerOnboardingPage() {
                     : "This helps personalize work model and location recommendations more accurately."}
                 </p>
               </div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: "#c4b5fd", letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>{tr ? "Eğitim" : "Education"}</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: "#CDBB98", letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>{tr ? "Eğitim" : "Education"}</div>
               <div className="hf-location-fields__block">
                 <label className={`hf-location-fields__label${!(basic.universityCountryCode && getUniversityCities(basic).length) ? " hf-location-fields__label--disabled" : ""}`}>
                   {tr ? "Üniversite *" : "University *"}
@@ -2072,7 +2072,7 @@ function CareerOnboardingPage() {
               {goalsPanel === "environment" ? (
               <div className="hf-onboard-sector-block">
                 <span className="hf-onboard-step-badge">2. {tr ? "Sektör ve çalışma biçimi" : "Sector and work style"}</span>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>{tr ? "Sektör seç *" : "Select sector *"}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>{tr ? "Sektör seç *" : "Select sector *"}</div>
                 <p className="hf-onboard-helper">
                   {tr
                     ? "En çok çalışmak istediğin alanı HireFit'e öğret."
@@ -2123,7 +2123,7 @@ function CareerOnboardingPage() {
 
               {goalsPanel === "target" ? (
               <div className="hf-onboard-looking-block">
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>{tr ? "Ne arıyorsun? *" : "Looking for *"}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>{tr ? "Ne arıyorsun? *" : "Looking for *"}</div>
                 <p className="hf-onboard-helper">
                   {tr
                     ? "İlk önceliğin iş önerilerinin sıralamasını belirler."
@@ -2177,7 +2177,7 @@ function CareerOnboardingPage() {
 
               {goalsPanel === "environment" ? (
               <div className="hf-onboard-looking-block">
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>
                   {tr ? "Nasıl çalışmak istersin?" : "How would you like to work?"}
                 </div>
                 <p className="hf-onboard-helper">
@@ -2208,7 +2208,7 @@ function CareerOnboardingPage() {
 
               {goalsPanel === "environment" ? (
               <div className="hf-onboard-looking-block">
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>
                   {tr ? "Yurt dışında çalışmayı düşünüyor musun?" : "Are you considering working abroad?"}
                 </div>
                 <div className="hf-onboard-looking-chips">
@@ -2312,7 +2312,7 @@ function CareerOnboardingPage() {
               {goalsPanel === "roles" && selectedIndustries.length ? (
               <div className="hf-onboard-role-block">
                 <span className="hf-onboard-step-badge">3. {tr ? "Sonra hedef rol" : "Then target role"}</span>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>
                   {tr ? "Hangi rolleri hedefliyorsun? *" : "Which roles are you targeting? *"}
                 </div>
                 <p className="hf-onboard-helper">
@@ -2376,7 +2376,7 @@ function CareerOnboardingPage() {
 
               {goalsPanel === "target" ? (
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 8 }}>
                   {tr ? "Deneyim seviyesi *" : "Experience level *"}
                 </div>
                 <p className="hf-onboard-helper" style={{ marginBottom: 8 }}>
@@ -2550,8 +2550,8 @@ function CareerOnboardingPage() {
                             textAlign: "left",
                             padding: "9px 10px",
                             borderRadius: 8,
-                            border: dnaAnswers[q.id] === oi ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(148,163,184,0.15)",
-                            background: dnaAnswers[q.id] === oi ? "rgba(99,102,241,0.2)" : "transparent",
+                            border: dnaAnswers[q.id] === oi ? "1px solid rgba(205, 187, 152,0.55)" : "1px solid rgba(148,163,184,0.15)",
+                            background: dnaAnswers[q.id] === oi ? "rgba(205, 187, 152,0.2)" : "transparent",
                             color: "#cbd5e1",
                             fontSize: 12,
                             fontWeight: 650,
@@ -2568,10 +2568,10 @@ function CareerOnboardingPage() {
               ))}
             </div>
             <div className="hf-mbti-panel hf-mbti-panel--optional">
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#64748b", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px" }}>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#A5ABB4", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px" }}>
                 {tr ? "İsteğe bağlı" : "Optional"}
               </p>
-              <p style={{ fontSize: 12, color: "#64748b", margin: "0 0 12px", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12, color: "#A5ABB4", margin: "0 0 12px", lineHeight: 1.5 }}>
                 {tr
                   ? "MBTI ana sistem değildir. İstersen ek kişilik sinyali için kısa testi açabilirsin."
                   : "MBTI is not the core system. Open the short quiz only if you want extra personality signal."}
@@ -2608,7 +2608,7 @@ function CareerOnboardingPage() {
                     </div>
                   ))}
                   {basic.mbtiType || resolveMbtiType(mbtiAnswers) ? (
-                    <p style={{ fontSize: 12, color: "#a5b4fc", margin: 0 }}>
+                    <p style={{ fontSize: 12, color: "#CDBB98", margin: 0 }}>
                       {tr ? "MBTI: " : "MBTI: "}
                       <strong>{basic.mbtiType || resolveMbtiType(mbtiAnswers)}</strong>
                     </p>
@@ -2779,7 +2779,7 @@ function CareerOnboardingPage() {
             ) : null}
             {readinessPanel === "final" ? (
             <div className="hf-onboard-late-preference">
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 8 }}>
                 {tr ? "Şirket büyüklüğü" : "Company size"}
               </div>
               <p className="hf-onboard-helper" style={{ marginBottom: 8 }}>
@@ -2865,7 +2865,7 @@ function CareerOnboardingPage() {
                 borderRadius: 10,
                 border: "1px solid rgba(148,163,184,0.2)",
                 background: "transparent",
-                color: "#94a3b8",
+                color: "#B5B9C1",
                 fontWeight: 700,
                 cursor: step === 1 ? "not-allowed" : "pointer",
                 opacity: step === 1 ? 0.4 : 1,

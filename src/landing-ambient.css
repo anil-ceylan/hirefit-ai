@@ -7,9 +7,9 @@
   --hf-bg-deep: #05070f;
   --hf-bg-deep-mid: #080d18;
   --hf-bg-footer: #03050c;
-  --hf-orb-blue: rgba(80, 120, 255, 0.14);
-  --hf-orb-purple: rgba(120, 80, 255, 0.12);
-  --hf-orb-cyan: rgba(60, 200, 220, 0.1);
+  --hf-orb-blue: rgba(205, 187, 152, 0.14);
+  --hf-orb-purple: rgba(205, 187, 152, 0.12);
+  --hf-orb-cyan: rgba(205, 187, 152, 0.1);
   --hf-orb-orange: rgba(255, 140, 80, 0.1);
   --hf-flow-tight: 48px;
   --hf-flow-standard: 56px;
@@ -37,11 +37,11 @@
 
 .hf-landing-page-shell::before {
   background:
-    radial-gradient(980px 760px at 8% 24%, rgba(80, 70, 220, 0.052), transparent 74%),
-    radial-gradient(1120px 860px at 96% 36%, rgba(20, 150, 180, 0.035), transparent 76%),
-    radial-gradient(900px 680px at 50% 52%, rgba(110, 70, 200, 0.028), transparent 78%),
-    radial-gradient(1120px 780px at 10% 76%, rgba(42, 95, 175, 0.032), transparent 76%),
-    radial-gradient(960px 720px at 88% 86%, rgba(90, 70, 220, 0.03), transparent 76%);
+    radial-gradient(980px 760px at 8% 24%, rgba(205, 187, 152, 0.052), transparent 74%),
+    radial-gradient(1120px 860px at 96% 36%, rgba(205, 187, 152, 0.035), transparent 76%),
+    radial-gradient(900px 680px at 50% 52%, rgba(205, 187, 152, 0.028), transparent 78%),
+    radial-gradient(1120px 780px at 10% 76%, rgba(205, 187, 152, 0.032), transparent 76%),
+    radial-gradient(960px 720px at 88% 86%, rgba(205, 187, 152, 0.03), transparent 76%);
   opacity: 0.95;
 }
 
@@ -49,9 +49,9 @@
   inset: 78vh 0 0;
   opacity: 0.3;
   background-image:
-    radial-gradient(circle, rgba(125, 211, 252, 0.12) 0 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(129, 140, 248, 0.075) 0 1px, transparent 1.8px),
-    linear-gradient(115deg, transparent 0 47%, rgba(96, 165, 250, 0.032) 50%, transparent 54%);
+    radial-gradient(circle, rgba(205, 187, 152, 0.12) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(205, 187, 152, 0.075) 0 1px, transparent 1.8px),
+    linear-gradient(115deg, transparent 0 47%, rgba(205, 187, 152, 0.032) 50%, transparent 54%);
   background-size: 118px 96px, 190px 150px, 100% 720px;
   background-position: 8px 12px, 72px 44px, 0 0;
   mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
@@ -67,9 +67,9 @@
 
 .hf-landing-flow-shell {
   background:
-    radial-gradient(1100px 720px at 14% 18%, rgba(80, 70, 220, 0.026), transparent 78%),
-    radial-gradient(1200px 760px at 92% 42%, rgba(20, 150, 180, 0.022), transparent 80%),
-    radial-gradient(1000px 720px at 50% 86%, rgba(88, 70, 180, 0.022), transparent 80%),
+    radial-gradient(1100px 720px at 14% 18%, rgba(205, 187, 152, 0.026), transparent 78%),
+    radial-gradient(1200px 760px at 92% 42%, rgba(205, 187, 152, 0.022), transparent 80%),
+    radial-gradient(1000px 720px at 50% 86%, rgba(205, 187, 152, 0.022), transparent 80%),
     linear-gradient(180deg, transparent 0%, rgba(5, 7, 13, 0.14) 24%, rgba(5, 7, 13, 0.1) 100%);
 }
 
@@ -117,9 +117,9 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 64% 30% at 54% 62%, rgba(30, 58, 95, 0.055), transparent 68%),
+    radial-gradient(ellipse 64% 30% at 54% 62%, rgba(205, 187, 152, 0.055), transparent 68%),
     radial-gradient(ellipse 42% 26% at 76% 68%, rgba(23, 42, 77, 0.052), transparent 70%),
-    radial-gradient(ellipse 36% 22% at 28% 66%, rgba(42, 95, 175, 0.026), transparent 74%),
+    radial-gradient(ellipse 36% 22% at 28% 66%, rgba(205, 187, 152, 0.026), transparent 74%),
     linear-gradient(
       180deg,
       transparent 0%,
@@ -138,12 +138,12 @@
   pointer-events: none;
   opacity: 0.31;
   background-image:
-    radial-gradient(circle, rgba(125, 211, 252, 0.46) 0 1px, transparent 1.9px),
-    radial-gradient(circle, rgba(96, 165, 250, 0.28) 0 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(165, 180, 252, 0.18) 0 1.1px, transparent 2px);
+    radial-gradient(circle, rgba(205, 187, 152, 0.46) 0 1px, transparent 1.9px),
+    radial-gradient(circle, rgba(205, 187, 152, 0.28) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(205, 187, 152, 0.18) 0 1.1px, transparent 2px);
   background-size: 88px 66px, 134px 98px, 196px 142px;
   background-position: 12px 20px, 58px 38px, 120px 6px;
-  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.14));
+  filter: drop-shadow(0 0 7px rgba(205, 187, 152, 0.14));
   animation: hfParticleDrift 24s linear infinite;
   mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 20%, #000 48%, #000 76%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 20%, #000 48%, #000 76%, transparent 100%);
@@ -153,7 +153,7 @@
   content: "";
   position: absolute;
   inset: 8% 0 24%;
-  background-image: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0 1px, transparent 1.7px);
+  background-image: radial-gradient(circle, rgba(205, 187, 152, 0.28) 0 1px, transparent 1.7px);
   background-size: 62px 52px;
   background-position: 22px 12px;
   opacity: 0.3;
@@ -170,7 +170,7 @@
   z-index: 2;
   overflow: visible;
   opacity: 0.5;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.12));
+  filter: drop-shadow(0 0 8px rgba(205, 187, 152, 0.12));
 }
 
 .hf-data-wave-track {
@@ -219,7 +219,7 @@
 }
 
 .hf-data-wave-node {
-  fill: rgba(125, 211, 252, 0.58);
+  fill: rgba(205, 187, 152, 0.58);
   filter: url("#hfDataWaveGlow");
   animation: hfWaveNodePulse 7s ease-in-out infinite;
 }
@@ -306,8 +306,8 @@
   opacity: 0.55;
   mix-blend-mode: soft-light;
   background:
-    radial-gradient(ellipse 70% 55% at 18% 32%, rgba(99, 102, 241, 0.35), transparent 55%),
-    radial-gradient(ellipse 65% 50% at 82% 28%, rgba(56, 189, 248, 0.28), transparent 52%),
+    radial-gradient(ellipse 70% 55% at 18% 32%, rgba(205, 187, 152, 0.35), transparent 55%),
+    radial-gradient(ellipse 65% 50% at 82% 28%, rgba(205, 187, 152, 0.28), transparent 52%),
     radial-gradient(ellipse 55% 45% at 55% 88%, rgba(251, 146, 60, 0.22), transparent 50%);
   animation: hfMeshDrift 22s ease-in-out infinite alternate;
   will-change: transform;
@@ -353,8 +353,8 @@
   top: 8%;
   background: radial-gradient(
     circle at 35% 40%,
-    rgba(90, 130, 255, 0.38) 0%,
-    rgba(80, 120, 255, 0.14) 40%,
+    rgba(205, 187, 152, 0.38) 0%,
+    rgba(205, 187, 152, 0.14) 40%,
     transparent 62%
   );
   animation: hfOrbDriftA 18s ease-in-out infinite alternate;
@@ -368,8 +368,8 @@
   top: 22%;
   background: radial-gradient(
     circle at 60% 45%,
-    rgba(130, 100, 255, 0.32) 0%,
-    rgba(70, 200, 220, 0.16) 48%,
+    rgba(205, 187, 152, 0.32) 0%,
+    rgba(205, 187, 152, 0.16) 48%,
     transparent 58%
   );
   animation: hfOrbDriftB 16s ease-in-out infinite alternate;
@@ -496,12 +496,12 @@
   opacity: 1;
   background: radial-gradient(
       ellipse 70% 55% at 78% 42%,
-      rgba(99, 102, 241, 0.09) 0%,
+      rgba(205, 187, 152, 0.09) 0%,
       transparent 58%
     ),
     radial-gradient(
       ellipse 50% 45% at 22% 55%,
-      rgba(56, 189, 248, 0.05) 0%,
+      rgba(205, 187, 152, 0.05) 0%,
       transparent 50%
     );
   mix-blend-mode: soft-light;
@@ -528,15 +528,15 @@
   --hf-product-preview-pt: 84px;
   margin-top: -130px;
   background:
-    radial-gradient(920px 540px at 50% 2%, rgba(30, 58, 95, 0.026), transparent 76%),
+    radial-gradient(920px 540px at 50% 2%, rgba(205, 187, 152, 0.026), transparent 76%),
     radial-gradient(860px 520px at 78% 22%, rgba(23, 42, 77, 0.024), transparent 76%);
 }
 
 .hf-section--product-preview::before {
   opacity: 1;
   background:
-    radial-gradient(980px 560px at 50% 10%, rgba(30, 58, 95, 0.04), transparent 76%),
-    radial-gradient(780px 480px at 38% 22%, rgba(42, 95, 175, 0.022), transparent 78%);
+    radial-gradient(980px 560px at 50% 10%, rgba(205, 187, 152, 0.04), transparent 76%),
+    radial-gradient(780px 480px at 38% 22%, rgba(205, 187, 152, 0.022), transparent 78%);
   mix-blend-mode: soft-light;
 }
 
@@ -549,8 +549,8 @@
   pointer-events: none;
   opacity: 0.075;
   background:
-    radial-gradient(circle, rgba(125, 211, 252, 0.18) 0 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(129, 140, 248, 0.1) 0 1px, transparent 1.7px);
+    radial-gradient(circle, rgba(205, 187, 152, 0.18) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(205, 187, 152, 0.1) 0 1px, transparent 1.7px);
   background-size: 96px 84px, 152px 124px;
   background-position: 12px 4px, 48px 28px;
   animation: hfParticlePulse 11s ease-in-out infinite;
@@ -569,10 +569,10 @@
   border: 1px solid rgba(148, 163, 184, 0.18);
   background:
     linear-gradient(160deg, rgba(10, 16, 32, 0.86), rgba(2, 6, 23, 0.92)),
-    radial-gradient(ellipse 75% 55% at 75% 0%, rgba(30, 58, 95, 0.1), transparent 62%);
+    radial-gradient(ellipse 75% 55% at 75% 0%, rgba(205, 187, 152, 0.1), transparent 62%);
   box-shadow:
     0 34px 100px rgba(0, 0, 0, 0.42),
-    0 -28px 96px rgba(30, 58, 95, 0.08),
+    0 -28px 96px rgba(205, 187, 152, 0.08),
     0 -8px 40px rgba(23, 42, 77, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
@@ -605,16 +605,16 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, #BBA780, #BBA780);
   color: #fff;
   font-family: var(--font-display);
   font-weight: 800;
-  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 12px 26px rgba(205, 187, 152, 0.3);
 }
 
 .hf-product-preview-title {
   justify-self: center;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -623,7 +623,7 @@
 
 .hf-product-preview-account {
   justify-self: end;
-  color: #94a3b8;
+  color: #B5B9C1;
 }
 
 .hf-product-preview-account span {
@@ -656,7 +656,7 @@
 }
 
 .hf-product-preview-muted {
-  color: #64748b;
+  color: #A5ABB4;
   font-size: 12px;
   line-height: 1.4;
 }
@@ -694,7 +694,7 @@
 
 .hf-product-preview-kicker,
 .hf-product-preview-card > div {
-  color: #93c5fd;
+  color: #CDBB98;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -703,7 +703,7 @@
 .hf-product-preview-hero-card h3,
 .hf-product-preview-card h3 {
   margin: 12px 0 10px;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-weight: 760;
   letter-spacing: var(--tracking-heading);
@@ -721,7 +721,7 @@
 .hf-product-preview-hero-card p,
 .hf-product-preview-card p {
   margin: 0;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 14px;
   line-height: 1.62;
 }
@@ -742,9 +742,9 @@
   margin-top: 22px;
   padding: 10px 14px;
   border-radius: 12px;
-  color: #dbeafe;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(147, 197, 253, 0.24);
+  color: #D6D4CE;
+  background: rgba(205, 187, 152, 0.14);
+  border: 1px solid rgba(205, 187, 152, 0.24);
   font-size: 13px;
   font-weight: 750;
 }
@@ -787,7 +787,7 @@
 }
 
 .hf-product-preview-explanation-step div {
-  color: #c7d2fe;
+  color: #D6D4CE;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -825,7 +825,7 @@
 }
 
 .hf-product-preview-card--blue::before {
-  background: radial-gradient(ellipse 80% 65% at 80% 0%, rgba(59, 130, 246, 0.5), transparent 60%);
+  background: radial-gradient(ellipse 80% 65% at 80% 0%, rgba(205, 187, 152, 0.5), transparent 60%);
 }
 
 .hf-product-preview-card--amber::before {
@@ -897,8 +897,8 @@
 .hf-section--features::before {
   opacity: 1;
   background:
-    radial-gradient(960px 540px at 12% 18%, rgba(80, 70, 220, 0.03), transparent 78%),
-    radial-gradient(1080px 560px at 92% 72%, rgba(20, 150, 180, 0.022), transparent 80%);
+    radial-gradient(960px 540px at 12% 18%, rgba(205, 187, 152, 0.03), transparent 78%),
+    radial-gradient(1080px 560px at 92% 72%, rgba(205, 187, 152, 0.022), transparent 80%);
   mix-blend-mode: soft-light;
 }
 
@@ -908,8 +908,8 @@
 .hf-section--qa::before {
   opacity: 1;
   background:
-    radial-gradient(1040px 560px at 50% 14%, rgba(99, 102, 241, 0.026), transparent 80%),
-    radial-gradient(920px 520px at 88% 60%, rgba(20, 150, 180, 0.014), transparent 82%);
+    radial-gradient(1040px 560px at 50% 14%, rgba(205, 187, 152, 0.026), transparent 80%),
+    radial-gradient(920px 520px at 88% 60%, rgba(205, 187, 152, 0.014), transparent 82%);
   mix-blend-mode: soft-light;
 }
 
@@ -917,8 +917,8 @@
 .hf-section--pricing::before {
   opacity: 1;
   background:
-    radial-gradient(1040px 720px at 50% 18%, rgba(139, 92, 246, 0.072), transparent 76%),
-    radial-gradient(900px 620px at 82% 58%, rgba(42, 95, 175, 0.035), transparent 78%),
+    radial-gradient(1040px 720px at 50% 18%, rgba(205, 187, 152, 0.072), transparent 76%),
+    radial-gradient(900px 620px at 82% 58%, rgba(205, 187, 152, 0.035), transparent 78%),
     radial-gradient(780px 520px at 18% 78%, rgba(251, 146, 60, 0.026), transparent 80%);
   mix-blend-mode: soft-light;
 }
@@ -927,8 +927,8 @@
 .hf-section--pro::before {
   opacity: 1;
   background:
-    radial-gradient(980px 660px at 50% 42%, rgba(59, 130, 246, 0.052), transparent 78%),
-    radial-gradient(820px 560px at 18% 70%, rgba(99, 102, 241, 0.028), transparent 80%);
+    radial-gradient(980px 660px at 50% 42%, rgba(205, 187, 152, 0.052), transparent 78%),
+    radial-gradient(820px 560px at 18% 70%, rgba(205, 187, 152, 0.028), transparent 80%);
   mix-blend-mode: soft-light;
 }
 
@@ -936,7 +936,7 @@
 .hf-section--footer::before {
   opacity: 1;
   background:
-    radial-gradient(920px 520px at 50% 0%, rgba(59, 130, 246, 0.022), transparent 76%),
+    radial-gradient(920px 520px at 50% 0%, rgba(205, 187, 152, 0.022), transparent 76%),
     radial-gradient(1200px 700px at 50% 100%, rgba(2, 3, 8, 0.72), transparent 82%);
   mix-blend-mode: normal;
 }
@@ -960,10 +960,10 @@
 @keyframes hfNavLogoPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.38);
+    box-shadow: 0 0 0 0 rgba(205, 187, 152, 0.38);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    box-shadow: 0 0 0 10px rgba(205, 187, 152, 0);
   }
 }
 
@@ -1021,7 +1021,7 @@
   font-size: 18px;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: #f8fafc;
+  color: #F4F1EB;
 }
 
 .hf-nav-brand-tagline {
@@ -1135,7 +1135,7 @@
   font-family: var(--font-sans);
   border: none;
   cursor: pointer;
-  color: #94a3b8;
+  color: #B5B9C1;
   background: transparent;
   text-decoration: none;
   transition: color 0.15s ease, background 0.15s ease;
@@ -1147,14 +1147,14 @@
 }
 
 .hf-nav-tab--active {
-  color: #f8fafc;
+  color: #F4F1EB;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.1);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 
 .hf-nav-tab:focus-visible {
-  outline: 2px solid rgba(96, 165, 250, 0.45);
+  outline: 2px solid rgba(205, 187, 152, 0.45);
   outline-offset: 2px;
 }
 
@@ -1188,28 +1188,28 @@
 .hf-profile-photo-control button:focus-visible,
 .hf-profile-photo-modal button:focus-visible,
 .hf-profile-photo-modal__upload:focus-within {
-  outline: 2px solid rgba(147, 197, 253, 0.92);
+  outline: 2px solid rgba(205, 187, 152, 0.92);
   outline-offset: 2px;
 }
 
 .hf-nav-career-score__label {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #A5ABB4;
 }
 
 .hf-nav-career-score__value {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #F4F1EB;
   line-height: 1;
 }
 
 .hf-nav-career-score__delta {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #A5ABB4;
 }
 
 .hf-nav-career-score__delta.is-up {
@@ -1295,7 +1295,7 @@
 
 .hf-nav-lang-option:hover {
   background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
+  color: #F4F1EB;
 }
 
 .hf-nav-lang-option--active {
@@ -1339,7 +1339,7 @@
 
 .hf-nav-profile-chevron {
   flex-shrink: 0;
-  color: #64748b;
+  color: #A5ABB4;
   transition: transform 0.15s ease;
 }
 
@@ -1379,7 +1379,7 @@
 }
 
 .hf-nav-profile-menu-identity strong {
-  color: #f8fafc;
+  color: #F4F1EB;
   font-size: 13px;
   line-height: 1.2;
   overflow: hidden;
@@ -1388,7 +1388,7 @@
 }
 
 .hf-nav-profile-menu-identity span {
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 11px;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -1403,7 +1403,7 @@
 .hf-nav-profile-email {
   padding: 8px 10px;
   font-size: 11px;
-  color: #64748b;
+  color: #A5ABB4;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 4px;
   word-break: break-all;
@@ -1433,7 +1433,7 @@
 }
 
 .hf-nav-profile-menu-item svg {
-  color: #93c5fd;
+  color: #CDBB98;
   flex-shrink: 0;
 }
 
@@ -1447,7 +1447,7 @@
   place-items: center;
   font-size: 12px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   box-shadow: none;
 }
@@ -1461,7 +1461,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(145deg, #475569, #334155);
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: max(12px, calc(var(--hf-account-avatar-size, 28px) * 0.38));
   font-weight: 800;
@@ -1532,7 +1532,7 @@
 
 .hf-feedback-modal__header p {
   margin: 0 0 5px;
-  color: #60a5fa;
+  color: #CDBB98;
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -1541,7 +1541,7 @@
 
 .hf-feedback-modal__header h2 {
   margin: 0;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.15;
@@ -1562,7 +1562,7 @@
 .hf-feedback-modal__copy,
 .hf-settings-muted {
   margin: 0;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -1596,12 +1596,12 @@
   border-radius: 10px;
   background: rgba(15, 23, 42, 0.44);
   border: 1px solid rgba(148, 163, 184, 0.14);
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 12px;
 }
 
 .hf-feedback-modal__context strong {
-  color: #dbeafe;
+  color: #D6D4CE;
 }
 
 .hf-feedback-modal__notice,
@@ -1652,7 +1652,7 @@
 
 .hf-settings-header p {
   margin: 0 0 8px;
-  color: #60a5fa;
+  color: #CDBB98;
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -1661,14 +1661,14 @@
 
 .hf-settings-header h1 {
   margin: 0 0 8px;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.08;
 }
 
 .hf-settings-header span {
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1686,12 +1686,12 @@
 }
 
 .hf-settings-card__title svg {
-  color: #93c5fd;
+  color: #CDBB98;
 }
 
 .hf-settings-card__title h2 {
   margin: 0;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: 17px;
 }
@@ -1729,7 +1729,7 @@
 }
 
 .hf-settings-language-row span {
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -1749,14 +1749,14 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-weight: 850;
   cursor: pointer;
 }
 
 .hf-settings-segment button.is-active {
-  background: rgba(96, 165, 250, 0.16);
-  color: #dbeafe;
+  background: rgba(205, 187, 152, 0.16);
+  color: #D6D4CE;
 }
 
 .hf-settings-danger {
@@ -1807,15 +1807,15 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(147, 197, 253, 0.36);
+  border: 1px solid rgba(205, 187, 152, 0.36);
   background: rgba(15, 23, 42, 0.96);
-  color: #dbeafe;
+  color: #D6D4CE;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
 .hf-profile-photo-control__edit:hover:not(:disabled) {
-  border-color: rgba(147, 197, 253, 0.58);
+  border-color: rgba(205, 187, 152, 0.58);
   background: rgba(30, 41, 59, 0.98);
 }
 
@@ -1850,7 +1850,7 @@
 
 .hf-profile-photo-modal__header p {
   margin: 0 0 6px;
-  color: #60a5fa;
+  color: #CDBB98;
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -1859,7 +1859,7 @@
 
 .hf-profile-photo-modal__header h2 {
   margin: 0;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: 22px;
 }
@@ -1887,7 +1887,7 @@
   height: 96px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(147, 197, 253, 0.28);
+  border: 1px solid rgba(205, 187, 152, 0.28);
   background: rgba(15, 23, 42, 0.74);
 }
 
@@ -1897,9 +1897,9 @@
   justify-content: center;
   min-height: 44px;
   border-radius: 12px;
-  border: 1px dashed rgba(147, 197, 253, 0.34);
+  border: 1px dashed rgba(205, 187, 152, 0.34);
   background: rgba(15, 23, 42, 0.46);
-  color: #dbeafe;
+  color: #D6D4CE;
   cursor: pointer;
   font-weight: 800;
 }
@@ -1922,7 +1922,7 @@
 
 .hf-profile-photo-modal__helper {
   margin: 10px 0 0;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 12px;
   line-height: 1.45;
   text-align: center;
@@ -1953,7 +1953,7 @@
   padding: 6px 10px;
   border: none;
   background: transparent;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 12px;
   font-weight: 600;
   font-family: var(--font-sans);
@@ -1975,7 +1975,7 @@
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  color: #F4F1EB;
   font-size: 12px;
   font-weight: 600;
   font-family: var(--font-sans);
@@ -1991,22 +1991,22 @@
 @keyframes hfVerdictGlowPulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 22px rgba(99, 102, 241, 0.6)) drop-shadow(0 0 56px rgba(56, 189, 248, 0.35))
-      drop-shadow(0 0 88px rgba(139, 92, 246, 0.2));
+    filter: drop-shadow(0 0 22px rgba(205, 187, 152, 0.6)) drop-shadow(0 0 56px rgba(205, 187, 152, 0.35))
+      drop-shadow(0 0 88px rgba(205, 187, 152, 0.2));
   }
   50% {
-    filter: drop-shadow(0 0 34px rgba(129, 140, 248, 0.85)) drop-shadow(0 0 76px rgba(56, 189, 248, 0.5))
-      drop-shadow(0 0 112px rgba(167, 139, 246, 0.28));
+    filter: drop-shadow(0 0 34px rgba(205, 187, 152, 0.85)) drop-shadow(0 0 76px rgba(205, 187, 152, 0.5))
+      drop-shadow(0 0 112px rgba(205, 187, 152, 0.28));
   }
 }
 
 @keyframes hfVerdictColumnGlow {
   0%,
   100% {
-    box-shadow: inset 0 0 42px rgba(59, 130, 246, 0.1);
+    box-shadow: inset 0 0 42px rgba(205, 187, 152, 0.1);
   }
   50% {
-    box-shadow: inset 0 0 72px rgba(99, 102, 241, 0.22);
+    box-shadow: inset 0 0 72px rgba(205, 187, 152, 0.22);
   }
 }
 
@@ -2100,9 +2100,9 @@
   .hf-landing-page-shell::before {
     opacity: 0.76;
     background:
-      radial-gradient(760px 620px at 8% 22%, rgba(80, 70, 220, 0.042), transparent 76%),
-      radial-gradient(820px 660px at 96% 38%, rgba(20, 150, 180, 0.028), transparent 78%),
-      radial-gradient(760px 600px at 50% 78%, rgba(90, 70, 220, 0.024), transparent 80%);
+      radial-gradient(760px 620px at 8% 22%, rgba(205, 187, 152, 0.042), transparent 76%),
+      radial-gradient(820px 660px at 96% 38%, rgba(205, 187, 152, 0.028), transparent 78%),
+      radial-gradient(760px 600px at 50% 78%, rgba(205, 187, 152, 0.024), transparent 80%);
   }
 
   .hf-landing-page-shell::after {
@@ -2112,8 +2112,8 @@
 
   .hf-landing-flow-shell {
     background:
-      radial-gradient(820px 620px at 12% 18%, rgba(80, 70, 220, 0.022), transparent 80%),
-      radial-gradient(860px 660px at 94% 44%, rgba(20, 150, 180, 0.018), transparent 82%),
+      radial-gradient(820px 620px at 12% 18%, rgba(205, 187, 152, 0.022), transparent 80%),
+      radial-gradient(860px 660px at 94% 44%, rgba(205, 187, 152, 0.018), transparent 82%),
       linear-gradient(180deg, transparent 0%, rgba(5, 7, 13, 0.1) 26%, rgba(5, 7, 13, 0.08) 100%);
   }
 
@@ -2269,8 +2269,8 @@
   .hf-landing-page-shell::before {
     opacity: 0.62;
     background:
-      radial-gradient(560px 520px at 6% 26%, rgba(80, 70, 220, 0.036), transparent 78%),
-      radial-gradient(620px 560px at 96% 42%, rgba(20, 150, 180, 0.022), transparent 80%);
+      radial-gradient(560px 520px at 6% 26%, rgba(205, 187, 152, 0.036), transparent 78%),
+      radial-gradient(620px 560px at 96% 42%, rgba(205, 187, 152, 0.022), transparent 80%);
   }
 
   .hf-landing-page-shell::after {
@@ -2280,8 +2280,8 @@
 
   .hf-landing-flow-shell {
     background:
-      radial-gradient(660px 520px at 18% 20%, rgba(80, 70, 220, 0.018), transparent 82%),
-      radial-gradient(680px 540px at 92% 58%, rgba(20, 150, 180, 0.014), transparent 84%);
+      radial-gradient(660px 520px at 18% 20%, rgba(205, 187, 152, 0.018), transparent 82%),
+      radial-gradient(680px 540px at 92% 58%, rgba(205, 187, 152, 0.014), transparent 84%);
   }
 
   .hf-section--product-preview {
@@ -2580,13 +2580,13 @@
 }
 
 .hf-cta-primary {
-  background: linear-gradient(120deg, #2563eb 0%, #6366f1 38%, #7c3aed 72%, #06b6d4 100%);
+  background: linear-gradient(120deg, #BBA780 0%, #CDBB98 38%, #BBA780 72%, #CDBB98 100%);
   background-size: 200% 200%;
   animation: hfCtaGradientShift 6s ease infinite;
   box-shadow:
-    0 14px 44px rgba(99, 102, 241, 0.42),
+    0 14px 44px rgba(205, 187, 152, 0.42),
     0 0 0 1px rgba(255, 255, 255, 0.12) inset,
-    0 0 40px rgba(56, 189, 248, 0.2);
+    0 0 40px rgba(205, 187, 152, 0.2);
   transition:
     transform 0.22s ease,
     box-shadow 0.28s ease,
@@ -2598,9 +2598,9 @@
   transform: translateY(-2px);
   filter: brightness(1.07);
   box-shadow:
-    0 20px 56px rgba(99, 102, 241, 0.55),
+    0 20px 56px rgba(205, 187, 152, 0.55),
     0 0 0 1px rgba(255, 255, 255, 0.16) inset,
-    0 0 56px rgba(129, 140, 248, 0.35);
+    0 0 56px rgba(205, 187, 152, 0.35);
 }
 
 .hf-cta-primary:active:not(:disabled) {
@@ -2627,9 +2627,9 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #93c5fd;
-  border: 1px solid rgba(147, 197, 253, 0.28);
-  background: rgba(59, 130, 246, 0.08);
+  color: #CDBB98;
+  border: 1px solid rgba(205, 187, 152, 0.28);
+  background: rgba(205, 187, 152, 0.08);
 }
 
 .hf-glass-card {
@@ -2645,30 +2645,30 @@
 /* Mid-landing sections: softer light than hero */
 .hf-section--social::before {
   opacity: 1;
-  background: radial-gradient(960px 620px at 50% 25%, rgba(99, 102, 241, 0.044), transparent 78%);
+  background: radial-gradient(960px 620px at 50% 25%, rgba(205, 187, 152, 0.044), transparent 78%);
   mix-blend-mode: soft-light;
 }
 
 .hf-section--how::before {
   opacity: 1;
   background:
-    radial-gradient(1000px 620px at 18% 26%, rgba(99, 102, 241, 0.028), transparent 78%),
-    radial-gradient(920px 560px at 86% 70%, rgba(30, 58, 95, 0.02), transparent 80%);
+    radial-gradient(1000px 620px at 18% 26%, rgba(205, 187, 152, 0.028), transparent 78%),
+    radial-gradient(920px 560px at 86% 70%, rgba(205, 187, 152, 0.02), transparent 80%);
   mix-blend-mode: soft-light;
 }
 
 .hf-section--decision::before {
   opacity: 1;
   background:
-    radial-gradient(1040px 640px at 18% 42%, rgba(56, 189, 248, 0.046), transparent 78%),
-    radial-gradient(960px 620px at 88% 58%, rgba(129, 140, 248, 0.04), transparent 78%);
+    radial-gradient(1040px 640px at 18% 42%, rgba(205, 187, 152, 0.046), transparent 78%),
+    radial-gradient(960px 620px at 88% 58%, rgba(205, 187, 152, 0.04), transparent 78%);
   mix-blend-mode: soft-light;
 }
 
 .hf-section--before-after::before {
   opacity: 1;
   background:
-    radial-gradient(980px 620px at 16% 42%, rgba(139, 92, 246, 0.035), transparent 78%),
+    radial-gradient(980px 620px at 16% 42%, rgba(205, 187, 152, 0.035), transparent 78%),
     radial-gradient(980px 620px at 86% 56%, rgba(45, 180, 165, 0.028), transparent 80%);
   mix-blend-mode: soft-light;
 }

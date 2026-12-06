@@ -36,11 +36,11 @@ const pill = {
   gap: 8,
   padding: "6px 16px",
   borderRadius: 999,
-  background: "rgba(59,130,246,0.08)",
-  border: "1px solid rgba(59,130,246,0.15)",
+  background: "rgba(205, 187, 152,0.08)",
+  border: "1px solid rgba(205, 187, 152,0.15)",
   fontSize: "11px",
   fontWeight: 700,
-  color: "#60a5fa",
+  color: "#CDBB98",
   letterSpacing: "0.1em",
   marginBottom: 16,
 };
@@ -52,11 +52,11 @@ const h2 = {
   letterSpacing: "var(--tracking-heading)",
   marginBottom: 14,
   lineHeight: "var(--leading-heading)",
-  color: "#f8fafc",
+  color: "#F4F1EB",
 };
 
 const sub = {
-  color: "#94a3b8",
+  color: "#B5B9C1",
   fontSize: "var(--text-body-lg)",
   maxWidth: 560,
   margin: "0 auto 48px",
@@ -78,11 +78,9 @@ function glassCardStyle(extra = {}) {
   return {
     borderRadius: 20,
     border: "1px solid rgba(255,255,255,0.1)",
-    background: "linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)",
+    background: "var(--hf-deep-midnight)",
     boxShadow:
-      "0 24px 64px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(0,0,0,0.35)",
-    backdropFilter: "blur(20px) saturate(1.25)",
-    WebkitBackdropFilter: "blur(20px) saturate(1.25)",
+      "0 1px 3px rgba(0,0,0,0.16)",
     ...extra,
   };
 }
@@ -139,7 +137,7 @@ export function SocialProofSection({ lang }) {
                 ...glassCardStyle({ padding: "10px 18px", borderRadius: 999 }),
                 fontSize: 12,
                 fontWeight: 600,
-                color: "#94a3b8",
+                color: "#B5B9C1",
               }}
             >
               {name}
@@ -151,9 +149,10 @@ export function SocialProofSection({ lang }) {
   );
 }
 
-export function ProductPreviewSection({ lang, navigate }) {
+export function ProductPreviewSection({ lang, navigate, compact = false }) {
   const tr = lang === "TR";
   const [explanationOpen, setExplanationOpen] = useState(false);
+  const PreviewSection = compact ? "section" : LandingScrollSection;
 
   const preview = tr
     ? {
@@ -242,7 +241,7 @@ export function ProductPreviewSection({ lang, navigate }) {
   const toggleExplanation = () => setExplanationOpen((open) => !open);
 
   return (
-    <LandingScrollSection className="hf-section hf-section--product-preview" style={{ padding: "var(--hf-product-preview-pt, 120px) 0 var(--hf-flow-tight, 48px)" }}>
+    <PreviewSection className="hf-section hf-section--product-preview" style={{ padding: "var(--hf-product-preview-pt, 120px) 0 var(--hf-flow-tight, 48px)" }}>
       <div style={container}>
         <div className="hf-product-preview-heading">
           <div style={{ ...pill, marginBottom: 26 }}>{preview.label}</div>
@@ -263,7 +262,7 @@ export function ProductPreviewSection({ lang, navigate }) {
           <div className="hf-product-preview-topbar">
             <div className="hf-product-preview-brand">
               <span className="hf-product-preview-logo" aria-hidden>
-                H
+                <img src="/brand/phoenix-gold.svg" width="26" height="32" alt="" />
               </span>
               <span>HireFit</span>
             </div>
@@ -326,7 +325,7 @@ export function ProductPreviewSection({ lang, navigate }) {
             </div>
 
             <div className="hf-product-preview-grid">
-              {metricBlocks.map((item) => (
+              {metricBlocks.filter((_, index) => !compact || index < 2).map((item) => (
                 <article key={item.label} className={`hf-product-preview-card hf-product-preview-card--${item.tone}`}>
                   <div>{item.label}</div>
                   <h3>{item.value}</h3>
@@ -368,7 +367,7 @@ export function ProductPreviewSection({ lang, navigate }) {
           </button>
         </div>
       </div>
-    </LandingScrollSection>
+    </PreviewSection>
   );
 }
 
@@ -420,8 +419,8 @@ export function HowItWorksSection({ lang }) {
                   width: 36,
                   height: 36,
                   borderRadius: 12,
-                  background: "rgba(99,102,241,0.15)",
-                  border: "1px solid rgba(99,102,241,0.25)",
+                  background: "rgba(205, 187, 152,0.15)",
+                  border: "1px solid rgba(205, 187, 152,0.25)",
                   display: "grid",
                   placeItems: "center",
                   marginBottom: 14,
@@ -429,9 +428,9 @@ export function HowItWorksSection({ lang }) {
               >
                 <s.icon size={18} color="#a5b4fc" />
               </div>
-              <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#64748b", marginBottom: 8 }}>{tr ? `ADIM ${s.n}` : `STEP ${s.n}`}</div>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-md)", fontWeight: 700, lineHeight: "var(--leading-heading)", margin: "0 0 10px", color: "#f1f5f9" }}>{s.title}</h3>
-              <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "#94a3b8" }}>{s.body}</p>
+              <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#A5ABB4", marginBottom: 8 }}>{tr ? `ADIM ${s.n}` : `STEP ${s.n}`}</div>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-md)", fontWeight: 700, lineHeight: "var(--leading-heading)", margin: "0 0 10px", color: "#F4F1EB" }}>{s.title}</h3>
+              <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "#B5B9C1" }}>{s.body}</p>
             </div>
           ))}
         </div>
@@ -514,7 +513,7 @@ export function DecisionEngineExplainedSection({ lang }) {
               >
                 {v.kicker}
               </div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px, 2.6vw, 22px)", fontWeight: 700, lineHeight: "var(--leading-heading)", marginBottom: 12, color: "#f8fafc" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px, 2.6vw, 22px)", fontWeight: 700, lineHeight: "var(--leading-heading)", marginBottom: 12, color: "#F4F1EB" }}>
                 {v.title}
               </div>
               <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.65, color: "#cbd5e1" }}>{v.body}</p>
@@ -528,59 +527,18 @@ export function DecisionEngineExplainedSection({ lang }) {
 
 export function BeforeAfterSection({ lang }) {
   const tr = lang === "TR";
-  return (
-    <LandingScrollSection className="hf-section hf-section--before-after" style={{ padding: "var(--hf-flow-tight, 48px) 0" }}>
-      <div style={container}>
-        <div style={{ textAlign: "center", marginBottom: 36 }}>
-          <div style={pill}>{tr ? "Önce / Sonra" : "Before / After"}</div>
-          <h2 style={h2}>{tr ? "Aynı başvuru — daha güçlü profil" : "Same application — stronger profile"}</h2>
-          <p style={sub}>
-            {tr
-              ? "Örnek: ölçülebilir etki ve role uygun kanıtlar, profilin daha net okunmasına yardımcı olur."
-              : "Example: measurable impact and role-relevant proof help the profile read more clearly."}
-          </p>
-        </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: 18,
-            maxWidth: 920,
-            margin: "0 auto",
-          }}
-        >
-          <div className="hf-micro-lift hf-glass-card" style={glassCardStyle({ padding: 24 })}>
-            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#fb7185", marginBottom: 12 }}>{tr ? "ÖNCE" : "BEFORE"}</div>
-            <ul style={{ margin: 0, paddingLeft: 18, color: "#94a3b8", fontSize: 14, lineHeight: 1.7 }}>
-              {(tr
-                ? ["Belirsiz madde başlıkları", "İlanda geçen kritik kelimeler eksik", "Etki ölçülebilir değil"]
-                : ["Vague bullets", "Missing critical JD keywords", "No measurable impact"]).map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-              <div style={{ fontSize: 12, color: "#64748b", marginBottom: 6 }}>{tr ? "Okunabilirlik" : "Readability"}</div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#f87171" }}>{tr ? "Belirsiz" : "Unclear"}</div>
-            </div>
-          </div>
-          <div className="hf-micro-lift hf-glass-card" style={glassCardStyle({ padding: 24 })}>
-            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#4ade80", marginBottom: 12 }}>{tr ? "SONRA" : "AFTER"}</div>
-            <ul style={{ margin: 0, paddingLeft: 18, color: "#94a3b8", fontSize: 14, lineHeight: 1.7 }}>
-              {(tr
-                ? ["Madde başına metrik + sonuç", "İlan diliyle uyumlu kanıtlar", "Daha hızlı anlaşılır rol hikâyesi"]
-                : ["Metrics + outcomes per bullet", "Proof aligned to the posting", "A role story that reads faster"]).map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-              <div style={{ fontSize: 12, color: "#64748b", marginBottom: 6 }}>{tr ? "Okunabilirlik" : "Readability"}</div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#4ade80" }}>{tr ? "Daha net" : "Clearer"}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </LandingScrollSection>
-  );
+  return <section className="hf-experience" aria-labelledby="hf-writing-title">
+    <header className="hf-experience-heading">
+      <p className="hf-experience-eyebrow">{tr ? "KANITI GÖRÜNÜR KIL" : "MAKE YOUR EVIDENCE VISIBLE"}</p>
+      <h2 id="hf-writing-title">{tr ? "Yeni bir başarı uydurmadan, daha açık bir anlatım." : "A clearer story. Not an invented achievement."}</h2>
+      <p>{tr ? "Örnek düzenleme şablonu. Köşeli parantezleri yalnızca sana ait, doğrulayabildiğin bilgilerle doldur." : "Illustrative editing template. Fill the brackets only with your own verifiable facts."}</p>
+    </header>
+    <div className="hf-writing-example">
+      <div><h3>{tr ? "BELİRSİZ ÖRNEK METİN" : "VAGUE EXAMPLE"}</h3><p>{tr ? "Bir ekip projesine katkı sağladım." : "I contributed to a team project."}</p></div>
+      <div><h3>{tr ? "KANITA DAYALI ŞABLON" : "EVIDENCE-LED TEMPLATE"}</h3><p>{tr ? "[Proje adı] çalışmasında [gerçek sorumluluk] üstlendim. [Yöntem] kullanarak [doğrulanabilir çıktı] hazırladım." : "In [project name], I owned [actual responsibility]. Using [method], I produced [verifiable deliverable]."}</p></div>
+    </div>
+    <p className="hf-demo-disclosure">{tr ? "Metrik, iş deneyimi veya işe alım sonucu eklenmedi. Gerçek profilinde olmayan bilgileri kullanma." : "No metrics, employment history or hiring outcomes were added. Never add facts absent from your real profile."}</p>
+  </section>;
 }
 
 export function TrustSection({ lang }) {
@@ -657,18 +615,18 @@ export function TrustSection({ lang }) {
                   width: 48,
                   height: 48,
                   borderRadius: 14,
-                  background: "rgba(59,130,246,0.1)",
-                  border: "1px solid rgba(59,130,246,0.2)",
+                  background: "rgba(205, 187, 152,0.1)",
+                  border: "1px solid rgba(205, 187, 152,0.2)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   marginBottom: 16,
                 }}
               >
-                <Icon size={22} color="#60a5fa" strokeWidth={2} />
+                <Icon size={22} color="#CDBB98" strokeWidth={2} />
               </div>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, marginBottom: 10, color: "#f1f5f9" }}>{title}</h3>
-              <p style={{ color: "#64748b", fontSize: "14px", lineHeight: 1.7, margin: 0 }}>{body}</p>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, marginBottom: 10, color: "#F4F1EB" }}>{title}</h3>
+              <p style={{ color: "#A5ABB4", fontSize: "14px", lineHeight: 1.7, margin: 0 }}>{body}</p>
             </div>
           ))}
         </div>
@@ -733,58 +691,13 @@ export function HiringLogicQaSection({ lang }) {
         },
       ];
 
-  return (
-    <LandingScrollSection className="hf-section hf-section--qa" style={{ padding: "var(--hf-flow-standard, 56px) 0" }}>
-      <div style={container}>
-        <div style={{ textAlign: "center", marginBottom: 42 }}>
-          <div style={pill}>{tr ? "SSS" : "FAQ"}</div>
-          <h2 style={h2}>{tr ? "Kısa cevaplarla güven" : "Trust, answered simply"}</h2>
-          <p style={sub}>
-            {tr
-              ? "HireFit’in ne yaptığı, neye dayandığı ve neyi garanti etmediği net olmalı."
-              : "What HireFit does, what it is based on, and what it does not guarantee should be clear."}
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 14,
-          }}
-        >
-          {items.map((item) => (
-            <div key={item.q} className="hf-micro-lift hf-glass-card" style={glassCardStyle({ padding: 22, borderRadius: 16 })}>
-              <div style={{ display: "flex", gap: 10, marginBottom: 10 }}>
-                <span
-                  style={{
-                    width: 22,
-                    height: 22,
-                    minWidth: 22,
-                    borderRadius: 999,
-                    display: "grid",
-                    placeItems: "center",
-                    background: "rgba(99,102,241,0.18)",
-                    border: "1px solid rgba(99,102,241,0.35)",
-                    color: "#c7d2fe",
-                    fontSize: 12,
-                    fontWeight: 800,
-                    lineHeight: 1,
-                  }}
-                >
-                  ?
-                </span>
-                <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, color: "#f8fafc", lineHeight: "var(--leading-heading)" }}>
-                  {item.q}
-                </h3>
-              </div>
-              <div style={{ color: "#cbd5e1", fontSize: 14, lineHeight: 1.6, marginBottom: 12 }}>{item.a}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </LandingScrollSection>
-  );
+  return <section className="hf-experience" aria-labelledby="hf-faq-title">
+    <header className="hf-experience-heading"><p className="hf-experience-eyebrow">{tr ? "SSS" : "FAQ"}</p>
+      <h2 id="hf-faq-title">{tr ? "Katılmadan önce bilmek istediklerin." : "What to know before joining."}</h2></header>
+    <div className="hf-faq-list">{items.map(item => <details className="hf-faq-item" key={item.q}>
+      <summary>{item.q}</summary><p>{item.a}</p>
+    </details>)}</div>
+  </section>;
 }
 
 export function ComparisonSection({ lang }) {
@@ -831,7 +744,7 @@ export function ComparisonSection({ lang }) {
         justifyContent: "center",
         alignItems: "center",
         padding: "14px",
-        color: highlighted ? "#bfdbfe" : "#94a3b8",
+        color: highlighted ? "#D6D4CE" : "#B5B9C1",
         fontSize: "12px",
         fontWeight: 800,
         textAlign: "center",
@@ -874,12 +787,12 @@ export function ComparisonSection({ lang }) {
               minWidth: 560,
             }}
           >
-            <div>{colHead(tr ? "Özellik" : "Capability", "#94a3b8")}</div>
-            <div className="hf-verdict-column-cell" style={{ background: "rgba(59,130,246,0.06)" }}>
-              {colHead("HireFit", "#93c5fd")}
+            <div>{colHead(tr ? "Özellik" : "Capability", "#B5B9C1")}</div>
+            <div className="hf-verdict-column-cell" style={{ background: "rgba(205, 187, 152,0.06)" }}>
+              {colHead("HireFit", "#CDBB98")}
             </div>
-            <div>{colHead(tr ? "Genel ATS kontrolü" : "Generic ATS checker", "#64748b")}</div>
-            <div>{colHead(tr ? "Genel sohbet asistanı" : "General chat assistant", "#64748b")}</div>
+            <div>{colHead(tr ? "Genel ATS kontrolü" : "Generic ATS checker", "#A5ABB4")}</div>
+            <div>{colHead(tr ? "Genel sohbet asistanı" : "General chat assistant", "#A5ABB4")}</div>
 
             {rows.map((row) => (
               <Fragment key={row.label}>
@@ -898,7 +811,7 @@ export function ComparisonSection({ lang }) {
                 <div
                   className="hf-verdict-column-cell"
                   style={{
-                    background: "rgba(59,130,246,0.04)",
+                    background: "rgba(205, 187, 152,0.04)",
                     borderTop: "1px solid rgba(255,255,255,0.06)",
                   }}
                 >
@@ -1032,19 +945,19 @@ export function YourNextMovePanel({
               width: 40,
               height: 40,
               borderRadius: 12,
-              background: "rgba(56,189,248,0.12)",
-              border: "1px solid rgba(56,189,248,0.22)",
+              background: "rgba(205, 187, 152,0.12)",
+              border: "1px solid rgba(205, 187, 152,0.22)",
               display: "grid",
               placeItems: "center",
             }}
           >
-            <TrendingUp size={20} color="#38bdf8" />
+            <TrendingUp size={20} color="#CDBB98" />
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#64748b", textTransform: "uppercase" }}>
+            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: "#A5ABB4", textTransform: "uppercase" }}>
               {tr ? "Sıradaki hamle" : "Your next move"}
             </div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, color: "#f8fafc", marginTop: 2 }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, color: "#F4F1EB", marginTop: 2 }}>
               {tr ? "Karar → aksiyon → tekrar analiz" : "Decision → action → re-run"}
             </div>
           </div>
@@ -1105,8 +1018,8 @@ export function YourNextMovePanel({
                 width: "100%",
                 opacity: 0.35,
                 borderRadius: 999,
-                background: "linear-gradient(90deg, #6366f1, #22d3ee)",
-                boxShadow: "0 0 24px rgba(99,102,241,0.45)",
+                background: "linear-gradient(90deg, #CDBB98, #22d3ee)",
+                boxShadow: "0 0 24px rgba(205, 187, 152,0.45)",
                 transition: "width 0.5s ease",
               }}
             />
@@ -1145,19 +1058,19 @@ export function YourNextMovePanel({
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", marginBottom: 6 }}>{tr ? "Eksik beceriler" : "Missing skills"}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#B5B9C1", marginBottom: 6 }}>{tr ? "Eksik beceriler" : "Missing skills"}</div>
               <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.55 }}>
                 {skills.length ? skills.join(" · ") : tr ? "— listelenmedi" : "— none listed"}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", marginBottom: 6 }}>{tr ? "Anahtar kelimeler" : "Keywords"}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#B5B9C1", marginBottom: 6 }}>{tr ? "Anahtar kelimeler" : "Keywords"}</div>
               <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.55 }}>
                 {kws.length ? kws.join(" · ") : tr ? "— listelenmedi" : "— none listed"}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", marginBottom: 6 }}>{tr ? "Deneyim okuması" : "Experience read"}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#B5B9C1", marginBottom: 6 }}>{tr ? "Deneyim okuması" : "Experience read"}</div>
               <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.55 }}>
                 {problemLine
                   ? tr
@@ -1187,18 +1100,18 @@ export function YourNextMovePanel({
       </div>
 
       <div style={{ marginBottom: 16 }}>
-        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", color: "#64748b", textTransform: "uppercase", marginBottom: 10 }}>
+        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", color: "#A5ABB4", textTransform: "uppercase", marginBottom: 10 }}>
           {tr ? "Döngü" : "Feedback loop"}
         </div>
         <ol style={{ margin: 0, paddingLeft: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
           {loopSteps.map((s, idx) => (
             <li key={s.t} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-              <CheckCircle2 size={18} color="#64748b" style={{ marginTop: 2, flexShrink: 0 }} />
+              <CheckCircle2 size={18} color="#A5ABB4" style={{ marginTop: 2, flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#e2e8f0" }}>
                   {idx + 1}. {s.t}
                 </div>
-                <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.5 }}>{s.d}</div>
+                <div style={{ fontSize: 13, color: "#B5B9C1", lineHeight: 1.5 }}>{s.d}</div>
               </div>
             </li>
           ))}

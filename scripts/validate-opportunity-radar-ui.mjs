@@ -99,6 +99,9 @@ try {
     assert.deepEqual(layout, { overflow: false, titleClear: true, escaped: false }, `${width}px`);
     const all = page.getByRole("button", { name: "Tümü", exact: true });
     await all.focus(); await page.keyboard.press("Tab");
+    assert.equal(await page.getByRole("button", { name: "Yakınımda", exact: true }).evaluate(el => el === document.activeElement), true);
+    assert.notEqual(await page.getByRole("button", { name: "Yakınımda", exact: true }).evaluate(el => getComputedStyle(el).outlineStyle), "none");
+    await page.keyboard.press("Tab");
     assert.equal(await page.getByRole("button", { name: "Kaydedilenler", exact: true }).evaluate(el => el === document.activeElement), true);
     assert.notEqual(await page.getByRole("button", { name: "Kaydedilenler", exact: true }).evaluate(el => getComputedStyle(el).outlineStyle), "none");
     await page.screenshot({ path: `${output}/radar-${width}-ready.png`, fullPage: true });

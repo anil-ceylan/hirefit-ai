@@ -1,0 +1,17 @@
+/* Reference tokens only. Map to existing architecture after audit.
+   Do not replace semantic colors or existing styles blindly. */
+:root {
+  --hf-obsidian-black: #0B0D10;
+  --hf-cinema-ivory: #F4F1EB;
+  --hf-champagne-gold: #CDBB98;
+  --hf-titanium-grey: #747D8C;
+  --hf-deep-midnight: #131E2D;
+  --hf-font-display: "Space Grotesk", system-ui, sans-serif;
+  --hf-font-body: "Manrope", system-ui, sans-serif;
+  --hf-bg: var(--hf-obsidian-black);
+  --hf-text: var(--hf-cinema-ivory);
+  --hf-action: var(--hf-champagne-gold);
+  --hf-action-text: var(--hf-obsidian-black);
+  --hf-panel: var(--hf-deep-midnight);
+  --hf-muted-decorative: var(--hf-titanium-grey);
+}

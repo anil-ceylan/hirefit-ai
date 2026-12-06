@@ -33,7 +33,7 @@ export function AnimatedPercent({ value, delay = 0, style = {} }) {
   return <span style={style}>{n}%</span>;
 }
 
-function GlowBar({ percent, delay = 0, color = "#6366f1" }) {
+function GlowBar({ percent, delay = 0, color = "#CDBB98" }) {
   const reduceMotion = useReducedMotion();
   const width = useCountUp(Math.min(100, Math.max(0, percent)), 900, delay);
   return (
@@ -63,32 +63,32 @@ export function RecruiterVerdictMeter({ meter, lang }) {
       transition={{ duration: 0.35 }}
       style={{
         borderRadius: 16,
-        border: "1px solid rgba(99,102,241,0.45)",
-        background: "linear-gradient(160deg, rgba(49,46,129,0.55), rgba(15,23,42,0.98))",
+        border: "1px solid rgba(205, 187, 152,0.45)",
+        background: "linear-gradient(160deg, rgba(205, 187, 152,0.55), rgba(15,23,42,0.98))",
         padding: "14px 12px",
-        boxShadow: "0 20px 48px rgba(99,102,241,0.22)",
+        boxShadow: "0 20px 48px rgba(205, 187, 152,0.22)",
       }}
     >
-      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", color: "#c4b5fd", marginBottom: 12, textTransform: "uppercase" }}>
+      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", color: "#CDBB98", marginBottom: 12, textTransform: "uppercase" }}>
         {meter.title}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 10, alignItems: "center", marginBottom: 8 }}>
         <div>
-          <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700, marginBottom: 4 }}>{tr ? "Şu an" : "Now"}</div>
+          <div style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 700, marginBottom: 4 }}>{tr ? "Şu an" : "Now"}</div>
           <div style={{ fontSize: 36, fontWeight: 800, color: "#fca5a5", fontFamily: "var(--font-display)", lineHeight: 1 }}>
             <AnimatedPercent value={meter.beforePercent} />
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, fontWeight: 600 }}>{meter.beforeLabel}</div>
+          <div style={{ fontSize: 11, color: "#B5B9C1", marginTop: 4, fontWeight: 600 }}>{meter.beforeLabel}</div>
         </div>
         <motion.div
           animate={{ scale: [1, 1.08, 1] }}
           transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-          style={{ fontSize: 22, color: "#64748b" }}
+          style={{ fontSize: 22, color: "#A5ABB4" }}
         >
           →
         </motion.div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700, marginBottom: 4 }}>{tr ? "Fix sonrası" : "After fix"}</div>
+          <div style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 700, marginBottom: 4 }}>{tr ? "Fix sonrası" : "After fix"}</div>
           <div style={{ fontSize: 36, fontWeight: 800, color: "#86efac", fontFamily: "var(--font-display)", lineHeight: 1 }}>
             <AnimatedPercent value={meter.afterPercent} delay={400} />
           </div>
@@ -97,7 +97,7 @@ export function RecruiterVerdictMeter({ meter, lang }) {
           </div>
         </div>
       </div>
-      <GlowBar percent={meter.afterPercent} delay={300} color="#6366f1" />
+      <GlowBar percent={meter.afterPercent} delay={300} color="#CDBB98" />
     </motion.div>
   );
 }
@@ -123,7 +123,7 @@ export function ShortlistChanceCard({ data, lang }) {
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 8 }}>
         <div>
-          <div style={{ fontSize: 10, color: "#64748b", fontWeight: 800 }}>{tr ? "Şu an" : "Now"}</div>
+          <div style={{ fontSize: 10, color: "#A5ABB4", fontWeight: 800 }}>{tr ? "Şu an" : "Now"}</div>
           <div style={{ fontSize: 28, fontWeight: 800, color: "#fde68a", fontFamily: "var(--font-display)" }}>
             <AnimatedPercent value={data.currentPercent} delay={200} />
           </div>
@@ -134,7 +134,7 @@ export function ShortlistChanceCard({ data, lang }) {
           transition={{ delay: 0.55, duration: 0.4 }}
           style={{ textAlign: "right" }}
         >
-          <div style={{ fontSize: 10, color: "#64748b", fontWeight: 800 }}>{tr ? "Fix sonrası" : "After fix"}</div>
+          <div style={{ fontSize: 10, color: "#A5ABB4", fontWeight: 800 }}>{tr ? "Fix sonrası" : "After fix"}</div>
           <div style={{ fontSize: 28, fontWeight: 800, color: "#86efac", fontFamily: "var(--font-display)" }}>
             <AnimatedPercent value={data.afterPercent} delay={500} />
           </div>
@@ -196,7 +196,7 @@ export function FirstScreenPulse({ pulse, onFixClick }) {
           <div style={{ fontSize: 10, color: "#6ee7b7", fontWeight: 800, marginBottom: 3, textTransform: "uppercase" }}>
             {pulse.afterFixTitle}
           </div>
-          <div style={{ fontSize: 15, color: "#f8fafc", fontWeight: 800, fontFamily: "var(--font-display)" }}>{pulse.afterFixText}</div>
+          <div style={{ fontSize: 15, color: "#F4F1EB", fontWeight: 800, fontFamily: "var(--font-display)" }}>{pulse.afterFixText}</div>
         </div>
         <div style={{ padding: "7px 9px", borderRadius: 8, border: "1px solid rgba(251,191,36,0.28)", background: "rgba(120,53,15,0.15)" }}>
           <div style={{ fontSize: 10, color: "#fbbf24", fontWeight: 800, marginBottom: 3, textTransform: "uppercase" }}>
@@ -208,18 +208,19 @@ export function FirstScreenPulse({ pulse, onFixClick }) {
       <button
         type="button"
         onClick={onFixClick}
+        className="hf-btn-primary"
         style={{
           width: "100%",
           padding: "11px 12px",
           borderRadius: 10,
           border: "none",
-          background: "linear-gradient(135deg, #6366f1, #3b82f6)",
+          background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
           color: "#fff",
           fontWeight: 800,
           fontSize: 13,
           cursor: "pointer",
           fontFamily: "var(--font-sans)",
-          boxShadow: "0 10px 28px rgba(99,102,241,0.35)",
+          boxShadow: "0 10px 28px rgba(205, 187, 152,0.35)",
         }}
       >
         {pulse.ctaLabel}
@@ -238,16 +239,16 @@ export function CareerMomentumBlock({ momentum }) {
       transition={{ duration: 0.4 }}
       style={{
         borderRadius: 14,
-        border: "1px solid rgba(99,102,241,0.35)",
-        background: "linear-gradient(180deg, rgba(67,56,202,0.25), rgba(15,23,42,0.95))",
+        border: "1px solid rgba(205, 187, 152,0.35)",
+        background: "linear-gradient(180deg, rgba(205, 187, 152,0.25), rgba(15,23,42,0.95))",
         padding: "11px 10px",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", color: "#c4b5fd", textTransform: "uppercase" }}>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", color: "#CDBB98", textTransform: "uppercase" }}>
           {momentum.title}
         </div>
-        <div style={{ fontSize: 26, fontWeight: 800, color: "#a5b4fc", fontFamily: "var(--font-display)" }}>+{total}</div>
+        <div style={{ fontSize: 26, fontWeight: 800, color: "#CDBB98", fontFamily: "var(--font-display)" }}>+{total}</div>
       </div>
       <div style={{ display: "grid", gap: 8 }}>
         {momentum.pillars.map((p, idx) => (
@@ -256,7 +257,7 @@ export function CareerMomentumBlock({ momentum }) {
               <span style={{ color: "#cbd5e1", fontWeight: 700 }}>{p.label}</span>
               <span style={{ color: "#86efac", fontWeight: 800 }}>+{p.gain}</span>
             </div>
-            <GlowBar percent={p.percent} delay={300 + idx * 120} color={p.color || "#818cf8"} />
+            <GlowBar percent={p.percent} delay={300 + idx * 120} color={p.color || "#CDBB98"} />
           </div>
         ))}
       </div>
@@ -278,14 +279,14 @@ export function CvHeatmapBlock({ heatmap }) {
         padding: "10px 10px",
       }}
     >
-      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", color: "#94a3b8", marginBottom: 10, textTransform: "uppercase" }}>
+      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", color: "#B5B9C1", marginBottom: 10, textTransform: "uppercase" }}>
         {heatmap.title}
       </div>
       <div style={{ display: "grid", gap: 8 }}>
         {heatmap.sections.map((s, idx) => (
           <motion.div
             key={s.key}
-            whileHover={{ boxShadow: "0 0 16px rgba(99,102,241,0.2)" }}
+            whileHover={{ boxShadow: "0 0 16px rgba(205, 187, 152,0.2)" }}
             style={{ borderRadius: 8, padding: "4px 2px" }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 4 }}>
@@ -341,8 +342,8 @@ export function CareerMemoryBlock({ memory, lang }) {
       transition={{ duration: 0.4 }}
       style={{
         borderRadius: 14,
-        border: "1px solid rgba(56,189,248,0.35)",
-        background: "linear-gradient(180deg, rgba(8,47,73,0.35), rgba(15,23,42,0.95))",
+        border: "1px solid rgba(205, 187, 152,0.35)",
+        background: "linear-gradient(180deg, rgba(205, 187, 152,0.35), rgba(15,23,42,0.95))",
         padding: "11px 10px",
       }}
     >
@@ -350,7 +351,7 @@ export function CareerMemoryBlock({ memory, lang }) {
         {memory.title}
       </div>
       {memory.subtitle ? (
-        <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 650, marginBottom: 10, lineHeight: 1.4 }}>{memory.subtitle}</div>
+        <div style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 650, marginBottom: 10, lineHeight: 1.4 }}>{memory.subtitle}</div>
       ) : null}
       {chips.length ? (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
@@ -362,8 +363,8 @@ export function CareerMemoryBlock({ memory, lang }) {
                 fontWeight: 800,
                 padding: "4px 8px",
                 borderRadius: 999,
-                border: "1px solid rgba(56,189,248,0.35)",
-                background: "rgba(14,116,144,0.2)",
+                border: "1px solid rgba(205, 187, 152,0.35)",
+                background: "rgba(205, 187, 152,0.2)",
                 color: "#bae6fd",
               }}
             >
@@ -415,7 +416,7 @@ export function CareerMemoryBlock({ memory, lang }) {
         />
         <MemoryColumn
           column={memory.stayedStrong}
-          accent={{ border: "rgba(99,102,241,0.35)", bg: "rgba(49,46,129,0.2)", label: "#c4b5fd" }}
+          accent={{ border: "rgba(205, 187, 152,0.35)", bg: "rgba(205, 187, 152,0.2)", label: "#CDBB98" }}
         />
       </div>
     </motion.div>
@@ -437,23 +438,23 @@ export function PersonalizedProfileInsights({ insights }) {
       transition={{ duration: 0.35 }}
       style={{
         borderRadius: 14,
-        border: "1px solid rgba(167,139,250,0.35)",
-        background: "linear-gradient(160deg, rgba(76,29,149,0.22), rgba(15,23,42,0.92))",
+        border: "1px solid rgba(205, 187, 152,0.35)",
+        background: "linear-gradient(160deg, rgba(205, 187, 152,0.22), rgba(15,23,42,0.92))",
         padding: "11px 10px",
       }}
     >
-      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", color: "#e9d5ff", textTransform: "uppercase", marginBottom: 4 }}>
+      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", color: "#D6D4CE", textTransform: "uppercase", marginBottom: 4 }}>
         {insights.title}
       </div>
       {insights.subtitle ? (
-        <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 10, lineHeight: 1.4 }}>{insights.subtitle}</div>
+        <div style={{ fontSize: 11, color: "#B5B9C1", marginBottom: 10, lineHeight: 1.4 }}>{insights.subtitle}</div>
       ) : null}
       {insights.identity ? (
-        <div style={{ fontSize: 12, fontWeight: 800, color: "#c4b5fd", marginBottom: 8 }}>{insights.identity}</div>
+        <div style={{ fontSize: 12, fontWeight: 800, color: "#CDBB98", marginBottom: 8 }}>{insights.identity}</div>
       ) : null}
       <div style={{ display: "grid", gap: 6 }}>
         {insights.lines.map((line) => (
-          <div key={line} style={{ fontSize: 13, color: "#f1f5f9", fontWeight: 650, lineHeight: 1.45, paddingLeft: 8, borderLeft: "2px solid rgba(167,139,250,0.5)" }}>
+          <div key={line} style={{ fontSize: 13, color: "#F4F1EB", fontWeight: 650, lineHeight: 1.45, paddingLeft: 8, borderLeft: "2px solid rgba(205, 187, 152,0.5)" }}>
             {line}
           </div>
         ))}
@@ -473,18 +474,18 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
       transition={{ duration: 0.4 }}
       style={{
         borderRadius: 16,
-        border: "1px solid rgba(129,140,248,0.4)",
-        background: "linear-gradient(160deg, rgba(67,56,202,0.28), rgba(15,23,42,0.97))",
+        border: "1px solid rgba(205, 187, 152,0.4)",
+        background: "linear-gradient(160deg, rgba(205, 187, 152,0.28), rgba(15,23,42,0.97))",
         padding: "12px 11px",
-        boxShadow: "0 14px 36px rgba(99,102,241,0.18)",
+        boxShadow: "0 14px 36px rgba(205, 187, 152,0.18)",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
         <div>
-          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", color: "#c4b5fd", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", color: "#CDBB98", textTransform: "uppercase" }}>
             {data?.title || (tr ? "ÖNERİLEN İLANLAR" : "RECOMMENDED JOBS")}
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 650, marginTop: 4, lineHeight: 1.4, maxWidth: 320 }}>
+          <div style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 650, marginTop: 4, lineHeight: 1.4, maxWidth: 320 }}>
             {data?.subtitle ||
               (tr
                 ? "HireFit senin için fırsat tarıyor — sadece yüklediğin ilanlarla sınırlı değilsin."
@@ -497,8 +498,8 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
             fontWeight: 800,
             padding: "4px 8px",
             borderRadius: 999,
-            border: "1px solid rgba(167,139,250,0.35)",
-            background: "rgba(99,102,241,0.2)",
+            border: "1px solid rgba(205, 187, 152,0.35)",
+            background: "rgba(205, 187, 152,0.2)",
             color: "#ddd6fe",
             whiteSpace: "nowrap",
           }}
@@ -508,7 +509,7 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
       </div>
 
       {loading ? (
-        <div style={{ fontSize: 12, color: "#94a3b8", fontWeight: 700, padding: "8px 4px" }}>
+        <div style={{ fontSize: 12, color: "#B5B9C1", fontWeight: 700, padding: "8px 4px" }}>
           {tr ? "İlanlar eşleştiriliyor…" : "Matching opportunities…"}
         </div>
       ) : (
@@ -528,20 +529,20 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, marginBottom: 8 }}>
                 <div>
-                  <div style={{ fontSize: 15, fontWeight: 800, color: "#f8fafc", lineHeight: 1.25 }}>{job.displayTitle}</div>
-                  <div style={{ fontSize: 11, color: "#64748b", fontWeight: 700, marginTop: 2 }}>{job.level}</div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#F4F1EB", lineHeight: 1.25 }}>{job.displayTitle}</div>
+                  <div style={{ fontSize: 11, color: "#A5ABB4", fontWeight: 700, marginTop: 2 }}>{job.level}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 800, color: "#a5b4fc", lineHeight: 1 }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 800, color: "#CDBB98", lineHeight: 1 }}>
                     {job.matchPercent}%
                   </div>
-                  <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700 }}>{tr ? "beklenen uyum" : "expected match"}</div>
+                  <div style={{ fontSize: 10, color: "#B5B9C1", fontWeight: 700 }}>{tr ? "beklenen uyum" : "expected match"}</div>
                 </div>
               </div>
 
               {job.reasons?.length ? (
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 10, fontWeight: 800, color: "#64748b", letterSpacing: "0.06em", marginBottom: 4, textTransform: "uppercase" }}>
+                  <div style={{ fontSize: 10, fontWeight: 800, color: "#A5ABB4", letterSpacing: "0.06em", marginBottom: 4, textTransform: "uppercase" }}>
                     {tr ? "Neden uyuyor" : "Why it matches"}
                   </div>
                   {job.reasons.map((r) => (
@@ -554,7 +555,7 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
 
               {job.missing?.length ? (
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 10, fontWeight: 800, color: "#64748b", letterSpacing: "0.06em", marginBottom: 4, textTransform: "uppercase" }}>
+                  <div style={{ fontSize: 10, fontWeight: 800, color: "#A5ABB4", letterSpacing: "0.06em", marginBottom: 4, textTransform: "uppercase" }}>
                     {tr ? "Eksik" : "Missing"}
                   </div>
                   <div style={{ fontSize: 12, color: "#fde68a", fontWeight: 700 }}>{job.missing.join(" · ")}</div>
@@ -562,7 +563,7 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
               ) : null}
 
               <div style={{ marginBottom: 10, fontSize: 12 }}>
-                <span style={{ color: "#64748b", fontWeight: 800 }}>{tr ? "Mülakat şansı: " : "Expected interview chance: "}</span>
+                <span style={{ color: "#A5ABB4", fontWeight: 800 }}>{tr ? "Mülakat şansı: " : "Expected interview chance: "}</span>
                 <span style={{ color: interviewChanceColor(job.interviewChanceKey), fontWeight: 800 }}>{job.interviewChance}</span>
               </div>
 
@@ -609,7 +610,7 @@ export function RecommendedJobsSection({ data, lang, loading, onApply, onRisky, 
                     borderRadius: 8,
                     border: "1px solid rgba(148,163,184,0.25)",
                     background: "rgba(30,41,59,0.6)",
-                    color: "#94a3b8",
+                    color: "#B5B9C1",
                     fontSize: 11,
                     fontWeight: 800,
                     cursor: "pointer",
@@ -642,7 +643,7 @@ export function CareerGrowthCard({ growth, lang }) {
       style={{
         borderRadius: 16,
         border: "1px solid rgba(16,185,129,0.35)",
-        background: "linear-gradient(145deg, rgba(6,78,59,0.35), rgba(15,23,42,0.96) 55%, rgba(49,46,129,0.2))",
+        background: "linear-gradient(145deg, rgba(6,78,59,0.35), rgba(15,23,42,0.96) 55%, rgba(205, 187, 152,0.2))",
         padding: "12px 11px",
         boxShadow: "0 12px 40px rgba(16,185,129,0.12)",
       }}
@@ -652,12 +653,12 @@ export function CareerGrowthCard({ growth, lang }) {
           <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", color: "#6ee7b7", textTransform: "uppercase" }}>
             {growth.title}
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 650, marginTop: 4, lineHeight: 1.4, maxWidth: 220 }}>
+          <div style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 650, marginTop: 4, lineHeight: 1.4, maxWidth: 220 }}>
             {growth.subtitle}
           </div>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: 10, color: "#64748b", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 10, color: "#A5ABB4", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
             {lang === "TR" ? "Career Score" : "Career Score"}
           </div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 800, color: "#a7f3d0", lineHeight: 1 }}>
@@ -674,7 +675,7 @@ export function CareerGrowthCard({ growth, lang }) {
 
       {growth.timeline?.length ? (
         <div style={{ marginBottom: 12 }}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: "#94a3b8", letterSpacing: "0.08em", marginBottom: 8, textTransform: "uppercase" }}>
+          <div style={{ fontSize: 10, fontWeight: 800, color: "#B5B9C1", letterSpacing: "0.08em", marginBottom: 8, textTransform: "uppercase" }}>
             {lang === "TR" ? "Zaman çizelgesi" : "Timeline"}
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8, minHeight: 88, padding: "4px 2px 0" }}>
@@ -698,11 +699,11 @@ export function CareerGrowthCard({ growth, lang }) {
                       borderRadius: "8px 8px 4px 4px",
                       background: isLast
                         ? "linear-gradient(180deg, #34d399, #059669)"
-                        : "linear-gradient(180deg, rgba(99,102,241,0.7), rgba(99,102,241,0.25))",
+                        : "linear-gradient(180deg, rgba(205, 187, 152,0.7), rgba(205, 187, 152,0.25))",
                       boxShadow: isLast ? "0 0 16px rgba(52,211,153,0.45)" : "none",
                     }}
                   />
-                  <div style={{ fontSize: 10, color: "#64748b", fontWeight: 700, textTransform: "capitalize" }}>{point.month}</div>
+                  <div style={{ fontSize: 10, color: "#A5ABB4", fontWeight: 700, textTransform: "capitalize" }}>{point.month}</div>
                 </motion.div>
               );
             })}
@@ -796,8 +797,8 @@ export function RecruiterReactionPanel({ panel, lang }) {
       </div>
       {panel.trustBand ? (
         <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid rgba(148,163,184,0.12)", fontSize: 12 }}>
-          <span style={{ color: "#64748b", fontWeight: 800 }}>{lang === "TR" ? "Güven" : "Trust"}: </span>
-          <span style={{ color: "#f8fafc", fontWeight: 800 }}>{panel.trustBand}</span>
+          <span style={{ color: "#A5ABB4", fontWeight: 800 }}>{lang === "TR" ? "Güven" : "Trust"}: </span>
+          <span style={{ color: "#F4F1EB", fontWeight: 800 }}>{panel.trustBand}</span>
         </div>
       ) : null}
     </motion.div>

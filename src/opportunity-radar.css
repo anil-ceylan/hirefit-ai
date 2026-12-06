@@ -54,3 +54,124 @@
   .hf-radar-preview { padding: 18px; }
   .hf-radar-toolbar { align-items: flex-start; }
 }
+
+/* Opportunity Radar — Location Settings */
+.hf-radar-location-settings {
+  padding: clamp(18px, 3vw, 28px);
+  margin: 20px 0;
+}
+
+.hf-radar-location-settings h2 {
+  margin: 0 0 10px;
+  font-size: var(--text-heading-md);
+  line-height: 1.35;
+}
+
+.hf-radar-location-settings form {
+  display: grid;
+  gap: 18px;
+}
+
+.hf-radar-location-settings .hf-radar-actions {
+  margin-top: 12px;
+}
+
+.hf-radar-location-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hf-radar-location-field {
+  display: grid;
+  gap: 8px;
+  color: var(--hf-text);
+  font-size: var(--text-body-sm);
+}
+
+.hf-radar-location-field[hidden] {
+  display: none;
+}
+
+.hf-radar-location-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--hf-text);
+  background: var(--hf-bg-input);
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-md);
+}
+
+.hf-radar-location-radius {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.hf-radar-location-radius legend {
+  font-weight: 600;
+  color: var(--hf-text);
+}
+
+.hf-radar-location-radius > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hf-radar-location-radius label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-md);
+  background: var(--hf-bg-input);
+  cursor: pointer;
+}
+
+.hf-radar-location-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hf-text);
+  cursor: pointer;
+}
+
+.hf-radar-location-settings input {
+  accent-color: var(--hf-primary);
+}
+
+.hf-radar-location-settings :is(input, select):focus-visible {
+  outline: 2px solid var(--hf-primary);
+  outline-offset: 3px;
+}
+
+.hf-radar-location-settings button[aria-pressed="true"] {
+  background: var(--hf-primary-muted);
+  border-color: var(--hf-primary);
+}
+
+.hf-radar-location-match {
+  margin-top: 8px !important;
+  color: var(--hf-text-secondary);
+
+}
+
+@media (max-width: 700px) {
+  .hf-radar-location-settings {
+    padding: 18px;
+  }
+
+  .hf-radar-location-summary {
+    flex-direction: column;
+  }
+
+  .hf-radar-location-settings .hf-radar-actions {
+    align-items: stretch;
+  }
+}

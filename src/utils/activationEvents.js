@@ -1,6 +1,7 @@
 export const ACTIVATION_EVENTS = Object.freeze([
   "analyze_viewed",
   "landing_cta_clicked",
+  "product_demo_interacted",
   "analysis_intent_selected",
   "auth_started",
   "signup_started",

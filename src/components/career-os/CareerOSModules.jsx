@@ -52,14 +52,14 @@ export function CollapsibleSection({
 
 function StatPill({ label, value, accent }) {
   return (
-    <div className="hf-os-stat-pill" style={{ "--hf-os-accent": accent || "#818cf8" }}>
+    <div className="hf-os-stat-pill" style={{ "--hf-os-accent": accent || "#CDBB98" }}>
       <span className="hf-os-stat-pill__value">{value}</span>
       <span className="hf-os-stat-pill__label">{label}</span>
     </div>
   );
 }
 
-function MiniBarChart({ points, color = "#6366f1" }) {
+function MiniBarChart({ points, color = "#CDBB98" }) {
   if (!points?.length) return null;
   const max = Math.max(...points.map((p) => p.score), 1);
   return (
@@ -214,7 +214,7 @@ export function CareerGPSModule({ vm, careerProfile, lang, sectionId = "gps", op
           <span className="hf-os-kv__k">{tr ? "Hedef konum" : "Target position"}</span>
           <span className="hf-os-kv__v">{gps.targetPosition}</span>
         </div>
-        <StatPill label={tr ? "Tahmini süre" : "Est. timeline"} value={gps.estimatedTimelineLabel || `${gps.timelineMonths}mo`} accent="#38bdf8" />
+        <StatPill label={tr ? "Tahmini süre" : "Est. timeline"} value={gps.estimatedTimelineLabel || `${gps.timelineMonths}mo`} accent="#CDBB98" />
         <p className="hf-os-muted">{gps.longTermVision}</p>
         {gps.marketIntelligence ? (
           <p className="hf-os-muted"><strong>{tr ? "Pazar: " : "Market: "}</strong>{gps.marketIntelligence}</p>
@@ -236,10 +236,10 @@ export function CareerGPSModule({ vm, careerProfile, lang, sectionId = "gps", op
               <div key={r.roleValue || r.role} className="hf-os-lane">
                 <div className="hf-os-lane__head">
                   <span>{r.label || getRoleLabel(r.roleValue || r.role, lang)}</span>
-                  <span style={{ color: "#818cf8" }}>{r.score}</span>
+                  <span style={{ color: "#CDBB98" }}>{r.score}</span>
                 </div>
                 <div className="hf-os-lane__track">
-                  <div className="hf-os-lane__fill" style={{ width: `${r.score}%`, background: "#818cf8" }} />
+                  <div className="hf-os-lane__fill" style={{ width: `${r.score}%`, background: "#CDBB98" }} />
                 </div>
               </div>
             ))}
@@ -274,7 +274,7 @@ export function CareerGPSModule({ vm, careerProfile, lang, sectionId = "gps", op
         <div className="hf-os-grid hf-os-grid--3">
           <StatPill label={tr ? "Mevcut" : "Current"} value={current} />
           <StatPill label={tr ? "Hedef" : "Target"} value={target} accent="#34d399" />
-          <StatPill label={tr ? "Süre" : "Timeline"} value={`${weeks}w`} accent="#38bdf8" />
+          <StatPill label={tr ? "Süre" : "Timeline"} value={`${weeks}w`} accent="#CDBB98" />
         </div>
       ) : null}
     </CollapsibleSection>
@@ -344,10 +344,10 @@ export function CareerReadinessModule({ careerProfile, lang, sectionId = "readin
           <div key={p.key} className="hf-os-lane">
             <div className="hf-os-lane__head">
               <span>{p.label}</span>
-              <span style={{ color: "#818cf8" }}>{p.benchmarkLabel || p.score}</span>
+              <span style={{ color: "#CDBB98" }}>{p.benchmarkLabel || p.score}</span>
             </div>
             <div className="hf-os-lane__track">
-              <div className="hf-os-lane__fill" style={{ width: `${p.score}%`, background: "#818cf8" }} />
+              <div className="hf-os-lane__fill" style={{ width: `${p.score}%`, background: "#CDBB98" }} />
             </div>
             {p.tip ? <p className="hf-os-muted" style={{ marginTop: 4 }}>{p.tip}</p> : null}
           </div>
@@ -386,7 +386,7 @@ export function CareerWalletModule({ vm, careerGrowth, history, lang, sectionId 
         <StatPill label={tr ? "Başvuru" : "Applications"} value={applications} />
         <StatPill label={tr ? "Mülakat" : "Interviews"} value={interviews} accent="#34d399" />
         <StatPill label={tr ? "Görevler" : "Missions"} value={missions} accent="#fbbf24" />
-        <StatPill label={tr ? "Büyüme" : "Growth"} value={monthlyLabel} accent="#818cf8" />
+        <StatPill label={tr ? "Büyüme" : "Growth"} value={monthlyLabel} accent="#CDBB98" />
       </div>
       {wallet?.roleLanes?.length ? (
         <div className="hf-os-lanes">

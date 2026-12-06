@@ -61,8 +61,8 @@ body::-webkit-scrollbar-thumb:hover,
   font-weight: 400;
 
   color-scheme: dark;
-  color: #f8fafc;
-  background-color: #09090b;
+  color: #F4F1EB;
+  background-color: #0B0D10;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -218,7 +218,7 @@ button:focus-visible {
 @keyframes hfPipelineBorderPulse {
   0%,
   100% {
-    border-left-color: rgba(167, 139, 250, 0.4);
+    border-left-color: rgba(205, 187, 152, 0.4);
   }
   50% {
     border-left-color: rgba(224, 204, 255, 0.95);
@@ -289,7 +289,7 @@ button:focus-visible {
 
 
 .hf-auth-remember:focus-within {
-  outline: 2px solid rgba(96, 165, 250, 0.85);
+  outline: 2px solid rgba(205, 187, 152, 0.85);
   outline-offset: 3px;
 }
 

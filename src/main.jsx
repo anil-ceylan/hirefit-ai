@@ -21,6 +21,7 @@ import ReportPage from './ReportPage.jsx'
 import CareerCompanionPage from './CareerCompanionPage.jsx'
 import OpportunityRadarPage from './OpportunityRadarPage.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import './styles/hirefit-premium.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

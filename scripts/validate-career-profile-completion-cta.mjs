@@ -17,7 +17,7 @@ function testCompletionClientEmitsPost() {
           mode: "created",
           profile: {
             user_id: "user_cta_1",
-            onboarding_completed: true,
+            onboarding_completed: false,
             basic_profile: { fullName: "CTA Test User" },
           },
         };
@@ -42,11 +42,12 @@ function testCompletionClientEmitsPost() {
   ).then((result) => {
     globalThis.fetch = originalFetch;
     assert.equal(calls.length, 1, "completion client should make exactly one request");
-    assert.equal(calls[0].url, "/api/career-onboarding/complete", "completion client must target the server completion endpoint");
+    assert.equal(calls[0].url, "/api/career-onboarding/prepare", "profile preparation must preserve the one-time onboarding analysis benefit until first-analysis completion");
     assert.equal(calls[0].options.method, "POST", "completion client must use POST");
     assert.equal(calls[0].options.headers.Authorization, "Bearer test-token", "completion request must include bearer auth");
     assert.equal(result.success, true, "successful server profile should be propagated as success");
     assert.equal(result.profile?.user_id, "user_cta_1", "successful completion must return server-backed profile");
+    assert.equal(result.profile?.onboarding_completed, false, "preparation must not pretend the onboarding analysis has completed");
   }).catch((error) => {
     globalThis.fetch = originalFetch;
     throw error;

@@ -65,7 +65,10 @@ assert.equal(
 );
 
 const onboardingSource = read("src/CareerOnboardingPage.jsx");
-assert.match(onboardingSource, /loadOnboardingDraft\(user\?\.id\)/);
+assert.match(onboardingSource, /const userId = user\?\.id;/);
+assert.match(onboardingSource, /loadOnboardingDraft\(userId\)/);
+assert.match(onboardingSource, /if \(!userId\) return null;/);
+assert.match(onboardingSource, /primary\?\.userId === userId/);
 assert.match(onboardingSource, /userId: user\?\.id \|\| null/);
 assert.match(onboardingSource, /setBasic\(\(current\) =>/);
 assert.match(onboardingSource, /leadershipSignals: option\.id === "no" \? \["none"\]/);

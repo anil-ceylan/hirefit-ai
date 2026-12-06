@@ -3,19 +3,19 @@
  */
 
 :root {
-  --hf-bg: #09090b;
-  --hf-bg-subtle: #0c0f14;
-  --hf-bg-elevated: #111318;
-  --hf-bg-card: #13161c;
-  --hf-bg-input: #0f1218;
+  --hf-bg: #0B0D10;
+  --hf-bg-subtle: #10151C;
+  --hf-bg-elevated: #131E2D;
+  --hf-bg-card: #131E2D;
+  --hf-bg-input: #101820;
 
   --hf-border: rgba(255, 255, 255, 0.08);
   --hf-border-strong: rgba(255, 255, 255, 0.12);
-  --hf-border-focus: rgba(59, 130, 246, 0.45);
+  --hf-border-focus: rgba(205, 187, 152, 0.45);
 
-  --hf-primary: #3b82f6;
-  --hf-primary-hover: #2563eb;
-  --hf-primary-muted: rgba(59, 130, 246, 0.12);
+  --hf-primary: #CDBB98;
+  --hf-primary-hover: #BBA780;
+  --hf-primary-muted: rgba(205, 187, 152, 0.12);
 
   --hf-success: #22c55e;
   --hf-success-muted: rgba(34, 197, 94, 0.12);
@@ -24,10 +24,10 @@
   --hf-danger: #f87171;
   --hf-danger-muted: rgba(239, 68, 68, 0.1);
 
-  --hf-text: #f8fafc;
+  --hf-text: #F4F1EB;
   --hf-text-secondary: #cbd5e1;
-  --hf-text-muted: #94a3b8;
-  --hf-text-subtle: #64748b;
+  --hf-text-muted: #B5B9C1;
+  --hf-text-subtle: #A5ABB4;
 
   --hf-radius-sm: 6px;
   --hf-radius-md: 8px;
@@ -41,8 +41,8 @@
   --hf-space-5: 20px;
   --hf-space-6: 24px;
 
-  --font-display: "Manrope", "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --hf-font: var(--font-sans);
   --hf-font-display: var(--font-display);
@@ -71,7 +71,7 @@
   --hf-select-panel-bg: #111827;
   --hf-select-panel-text: #ffffff;
   --hf-select-option-hover: #1f2937;
-  --hf-select-option-selected: #2563eb;
+  --hf-select-option-selected: #BBA780;
 }
 
 body,
@@ -238,7 +238,7 @@ label,
 .hf-input:focus,
 .hf-ds-input:focus {
   border-color: var(--hf-border-focus);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 3px rgba(205, 187, 152, 0.12);
 }
 
 .hf-textarea {
@@ -294,7 +294,7 @@ label,
 
 .hf-select--open .hf-select__trigger {
   border-color: var(--hf-border-focus);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 3px rgba(205, 187, 152, 0.12);
 }
 
 .hf-dropdown-panel,
@@ -397,9 +397,9 @@ label,
 
 .hf-onboard-chip--active,
 .hf-chip--active {
-  border-color: rgba(59, 130, 246, 0.45);
+  border-color: rgba(205, 187, 152, 0.45);
   background: var(--hf-primary-muted);
-  color: #bfdbfe;
+  color: #D6D4CE;
 }
 
 .hf-onboard-chip--lg {
@@ -539,9 +539,9 @@ label,
 .hf-info-banner {
   padding: 10px 12px;
   border-radius: var(--hf-radius-md);
-  border: 1px solid rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(205, 187, 152, 0.22);
   background: var(--hf-primary-muted);
-  color: #bfdbfe;
+  color: #D6D4CE;
   font-size: 12px;
   line-height: 1.45;
 }

@@ -18,15 +18,15 @@
   align-items: stretch;
   padding: clamp(22px, 4vw, 34px);
   border-radius: 24px;
-  border-color: rgba(96, 165, 250, 0.24);
+  border-color: rgba(205, 187, 152, 0.24);
   background:
-    radial-gradient(circle at top left, rgba(59, 130, 246, 0.1), transparent 34%),
+    radial-gradient(circle at top left, rgba(205, 187, 152, 0.1), transparent 34%),
     linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.9));
 }
 
 .hf-weekly-eyebrow,
 .hf-weekly-section-head {
-  color: #93c5fd;
+  color: #CDBB98;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -35,7 +35,7 @@
 .hf-weekly-hero__copy h1 {
   max-width: 820px;
   margin: 9px 0 12px;
-  color: #f8fafc;
+  color: #F4F1EB;
   font-family: var(--font-display);
   font-size: clamp(30px, 4.2vw, 52px);
   font-weight: 800;
@@ -47,7 +47,7 @@
 .hf-weekly-card p,
 .hf-weekly-muted {
   margin: 0;
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 14px;
   line-height: 1.55;
 }
@@ -68,7 +68,7 @@
 }
 
 .hf-weekly-hero__panel span {
-  color: #64748b;
+  color: #A5ABB4;
   font-size: 11px;
   font-weight: 800;
 }
@@ -104,7 +104,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #60a5fa;
+  background: #CDBB98;
 }
 
 .hf-weekly-btn {
@@ -117,7 +117,7 @@
   padding: 11px 14px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: linear-gradient(135deg, #CDBB98, #CDBB98);
   color: #fff;
   font-weight: 800;
   cursor: pointer;
@@ -138,7 +138,7 @@
 .hf-weekly-btn:focus-visible,
 .hf-weekly-shortcut button:focus-visible,
 .hf-explain-toggle:focus-visible {
-  outline: 2px solid rgba(147, 197, 253, 0.95);
+  outline: 2px solid rgba(205, 187, 152, 0.95);
   outline-offset: 3px;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .hf-weekly-status {
-  border-color: rgba(96, 165, 250, 0.22);
+  border-color: rgba(205, 187, 152, 0.22);
 }
 
 .hf-weekly-status strong {
@@ -177,10 +177,10 @@
   justify-self: start;
   min-height: 38px;
   padding: 9px 13px;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(205, 187, 152, 0.28);
   border-radius: 11px;
-  background: rgba(96, 165, 250, 0.1);
-  color: #dbeafe;
+  background: rgba(205, 187, 152, 0.1);
+  color: #D6D4CE;
   font-weight: 800;
   cursor: pointer;
 }
@@ -211,8 +211,8 @@
   width: max-content;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.14);
-  color: #bfdbfe;
+  background: rgba(205, 187, 152, 0.14);
+  color: #D6D4CE;
   font-size: 24px;
   font-weight: 800;
   line-height: 1;
@@ -247,7 +247,7 @@
 }
 
 .hf-opportunity-card > strong {
-  color: #f8fafc;
+  color: #F4F1EB;
   font-size: 21px;
   font-weight: 800;
   line-height: 1.25;
@@ -289,7 +289,7 @@
 .hf-outcome-field input:focus,
 .hf-outcome-field select:focus,
 .hf-outcome-field textarea:focus {
-  outline: 2px solid rgba(147, 197, 253, 0.72);
+  outline: 2px solid rgba(205, 187, 152, 0.72);
   outline-offset: 2px;
 }
 
@@ -333,7 +333,7 @@
 }
 
 .hf-outcome-card small {
-  color: #64748b;
+  color: #A5ABB4;
 }
 
 .hf-explain-card {
@@ -350,7 +350,7 @@
   padding: 18px 20px;
   border: 0;
   background: transparent;
-  color: #f8fafc;
+  color: #F4F1EB;
   font: inherit;
   font-size: 15px;
   font-weight: 800;
@@ -369,7 +369,7 @@
 .hf-decision-mirror {
   padding: 0;
   overflow: hidden;
-  border-color: rgba(167, 139, 250, 0.18);
+  border-color: rgba(205, 187, 152, 0.18);
 }
 
 .hf-decision-mirror__toggle {
@@ -381,7 +381,7 @@
   padding: 18px 20px;
   border: 0;
   background: transparent;
-  color: #f8fafc;
+  color: #F4F1EB;
   font: inherit;
   cursor: pointer;
   text-align: left;
@@ -393,14 +393,14 @@
 }
 
 .hf-decision-mirror__toggle strong {
-  color: #f8fafc;
+  color: #F4F1EB;
   font-size: 15px;
   font-weight: 850;
 }
 
 .hf-decision-mirror__toggle small,
 .hf-decision-mirror__safety {
-  color: #94a3b8;
+  color: #B5B9C1;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -410,7 +410,7 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
-  color: #d8b4fe;
+  color: #CDBB98;
   font-size: 13px;
   font-weight: 800;
 }
@@ -424,12 +424,12 @@
 }
 
 .hf-decision-mirror__toggle:hover {
-  background: rgba(167, 139, 250, 0.05);
+  background: rgba(205, 187, 152, 0.05);
 }
 
 .hf-decision-mirror__toggle:focus-visible,
 .hf-decision-mirror__journal button:focus-visible {
-  outline: 2px solid rgba(216, 180, 254, 0.95);
+  outline: 2px solid rgba(205, 187, 152, 0.95);
   outline-offset: 3px;
 }
 
@@ -458,7 +458,7 @@
 .hf-decision-mirror__block strong,
 .hf-decision-mirror__note strong,
 .hf-decision-mirror__journal strong {
-  color: #e9d5ff;
+  color: #D6D4CE;
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.03em;
@@ -483,10 +483,10 @@
 .hf-decision-mirror__journal button {
   justify-self: start;
   padding: 9px 12px;
-  border: 1px solid rgba(216, 180, 254, 0.28);
+  border: 1px solid rgba(205, 187, 152, 0.28);
   border-radius: 11px;
-  background: rgba(167, 139, 250, 0.1);
-  color: #f3e8ff;
+  background: rgba(205, 187, 152, 0.1);
+  color: #F4F1EB;
   font-size: 12px;
   font-weight: 850;
   cursor: pointer;
@@ -513,8 +513,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(96, 165, 250, 0.12);
-  color: #bfdbfe;
+  background: rgba(205, 187, 152, 0.12);
+  color: #D6D4CE;
   font-size: 12px;
   font-weight: 800;
 }
@@ -566,7 +566,7 @@
 }
 
 .hf-weekly-blocker em {
-  color: #bfdbfe;
+  color: #D6D4CE;
   font-size: 13px;
   font-style: normal;
   font-weight: 800;
@@ -580,7 +580,7 @@
 }
 
 .hf-weekly-role strong {
-  color: #f8fafc;
+  color: #F4F1EB;
   font-size: 21px;
   font-weight: 800;
 }
@@ -589,8 +589,8 @@
   flex: 0 0 auto;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.14);
-  color: #bfdbfe;
+  background: rgba(205, 187, 152, 0.14);
+  color: #D6D4CE;
   font-size: 12px;
   font-weight: 800;
 }
@@ -608,10 +608,10 @@
 
 .hf-weekly-shortcut button {
   padding: 10px 13px;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(205, 187, 152, 0.28);
   border-radius: 12px;
-  background: rgba(96, 165, 250, 0.1);
-  color: #dbeafe;
+  background: rgba(205, 187, 152, 0.1);
+  color: #D6D4CE;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;

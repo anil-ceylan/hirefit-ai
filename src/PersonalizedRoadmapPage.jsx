@@ -154,11 +154,11 @@ function blockStyle() {
 
 function LockedHint({ lang, onUpgrade }) {
   return (
-    <div style={{ marginTop: 10, padding: "12px 14px", borderRadius: 10, border: "1px solid rgba(99,102,241,0.28)", background: "rgba(99,102,241,0.08)", display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-      <div style={{ fontSize: 12, color: "#94a3b8" }}>
+    <div style={{ marginTop: 10, padding: "12px 14px", borderRadius: 10, border: "1px solid rgba(205, 187, 152,0.28)", background: "rgba(205, 187, 152,0.08)", display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+      <div style={{ fontSize: 12, color: "#B5B9C1" }}>
         {lang === "TR" ? "Detayları görmek için Pro’ya geç." : "Upgrade to Pro to unlock full details."}
       </div>
-      <button type="button" onClick={onUpgrade} style={{ border: "none", borderRadius: 8, padding: "8px 12px", background: "#6366f1", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>
+      <button type="button" onClick={onUpgrade} style={{ border: "none", borderRadius: 8, padding: "8px 12px", background: "#CDBB98", color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>
         {lang === "TR" ? "Pro'ya geç →" : "Upgrade to Pro →"}
       </button>
     </div>
@@ -344,7 +344,7 @@ function CareerNavigationMap({
                 ? `Adım ${stepIndexLabel}/${totalSteps} — ${activeStep.label}`
                 : `Step ${stepIndexLabel} of ${totalSteps} — ${activeStep.label}`}
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: "#B5B9C1", marginTop: 4 }}>
             {tr ? `%${progressPct} tamamlandı` : `${progressPct}% complete`}
           </div>
           <div style={{ fontSize: 11, color: "#7dd3fc", marginTop: 2 }}>
@@ -364,7 +364,7 @@ function CareerNavigationMap({
               style={{
                 height: "100%",
                 borderRadius: 999,
-                background: "linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%)",
+                background: "linear-gradient(90deg, #CDBB98 0%, #CDBB98 55%, #a855f7 100%)",
               }}
               initial={false}
               animate={{ width: `${progressPct}%` }}
@@ -387,8 +387,8 @@ function CareerNavigationMap({
                   minWidth: 150,
                   textAlign: "left",
                   borderRadius: 12,
-                  border: `1px solid ${isActive ? "rgba(99,102,241,0.6)" : "rgba(255,255,255,0.1)"}`,
-                  background: isActive ? "rgba(99,102,241,0.16)" : "rgba(255,255,255,0.03)",
+                  border: `1px solid ${isActive ? "rgba(205, 187, 152,0.6)" : "rgba(255,255,255,0.1)"}`,
+                  background: isActive ? "rgba(205, 187, 152,0.16)" : "rgba(255,255,255,0.03)",
                   padding: "10px 10px",
                   color: "#e2e8f0",
                   opacity: idx > currentStepIndex ? 0.6 : 1,
@@ -397,7 +397,7 @@ function CareerNavigationMap({
                 <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 2 }}>
                   {isDone ? "✓ " : ""}{step.label}
                 </div>
-                <div style={{ fontSize: 11, color: isCurrent ? "#93c5fd" : "#94a3b8" }}>
+                <div style={{ fontSize: 11, color: isCurrent ? "#CDBB98" : "#B5B9C1" }}>
                   {isCurrent ? (tr ? "Şu anki adım" : "Current step") : tr ? "Milestone" : "Milestone"}
                 </div>
               </button>
@@ -423,8 +423,8 @@ function CareerNavigationMap({
             color: "#0f172a",
             background: completed[activeStep.id]
               ? "linear-gradient(135deg, #34d399, #22c55e)"
-              : "linear-gradient(135deg, #38bdf8, #6366f1 55%, #a855f7)",
-            boxShadow: buttonBoost ? "0 0 22px rgba(99,102,241,0.6)" : "0 6px 14px rgba(99,102,241,0.25)",
+              : "linear-gradient(135deg, #CDBB98, #CDBB98 55%, #a855f7)",
+            boxShadow: buttonBoost ? "0 0 22px rgba(205, 187, 152,0.6)" : "0 6px 14px rgba(205, 187, 152,0.25)",
           }}
           whileTap={{ scale: 0.97 }}
         >
@@ -447,19 +447,19 @@ function CareerNavigationMap({
               style={{
                 marginTop: 10,
                 borderRadius: 12,
-                border: "1px solid rgba(56,189,248,0.4)",
-                background: "linear-gradient(135deg, rgba(56,189,248,0.18), rgba(99,102,241,0.18))",
+                border: "1px solid rgba(205, 187, 152,0.4)",
+                background: "linear-gradient(135deg, rgba(205, 187, 152,0.18), rgba(205, 187, 152,0.18))",
                 backdropFilter: "blur(14px)",
                 WebkitBackdropFilter: "blur(14px)",
                 padding: "10px 12px",
               }}
             >
-              <div style={{ color: "#bfdbfe", fontSize: 13, fontWeight: 800 }}>
+              <div style={{ color: "#D6D4CE", fontSize: 13, fontWeight: 800 }}>
                 +{rewardToast.points} {tr ? "Fit Skoru" : "Fit Score"} ↑
               </div>
               <div style={{ color: "#e2e8f0", fontSize: 12, marginTop: 3 }}>{rewardToast.text}</div>
               <div style={{ color: "#a5f3fc", fontSize: 11, marginTop: 5 }}>{rewardToast.done}</div>
-              <div style={{ color: "#93c5fd", fontSize: 11 }}>{rewardToast.momentum}</div>
+              <div style={{ color: "#CDBB98", fontSize: 11 }}>{rewardToast.momentum}</div>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -481,7 +481,7 @@ function CareerNavigationMap({
         overflow: "hidden",
       }}
     >
-      <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>
+      <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>
         {tr ? "Career Navigator" : "Career Navigator"}
       </div>
 
@@ -491,7 +491,7 @@ function CareerNavigationMap({
             ? `Şu yol üzerindesin: ${pathLabel || "Veri Analisti → Ürün Yöneticisi"}`
             : `You're on your path to ${pathLabel || "Data Analyst → Product Manager"}`}
         </div>
-        <div style={{ fontSize: 12, color: "#dbeafe", fontWeight: 700 }}>
+        <div style={{ fontSize: 12, color: "#D6D4CE", fontWeight: 700 }}>
           {allComplete
             ? tr
               ? `Adımlar tamamlandı — ${totalSteps}/${totalSteps}`
@@ -500,7 +500,7 @@ function CareerNavigationMap({
               ? `Adım ${stepIndexLabel}/${totalSteps} — ${activeStep.label}`
               : `Step ${stepIndexLabel} of ${totalSteps} — ${activeStep.label}`}
         </div>
-        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>
+        <div style={{ fontSize: 11, color: "#B5B9C1", marginTop: 2 }}>
           {tr ? `%${progressPct} tamamlandı` : `${progressPct}% complete`}
         </div>
         <div style={{ fontSize: 11, color: "#7dd3fc", marginTop: 2 }}>
@@ -520,7 +520,7 @@ function CareerNavigationMap({
             style={{
               height: "100%",
               borderRadius: 999,
-              background: "linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%)",
+              background: "linear-gradient(90deg, #CDBB98 0%, #CDBB98 55%, #a855f7 100%)",
             }}
             initial={false}
             animate={{ width: `${progressPct}%` }}
@@ -550,7 +550,7 @@ function CareerNavigationMap({
             marginBottom: 14,
             borderRadius: 16,
             border: "1px solid rgba(74,222,128,0.48)",
-            background: "linear-gradient(135deg, rgba(34,197,94,0.18), rgba(59,130,246,0.12) 55%, rgba(16,185,129,0.12))",
+            background: "linear-gradient(135deg, rgba(34,197,94,0.18), rgba(205, 187, 152,0.12) 55%, rgba(16,185,129,0.12))",
             boxShadow: "0 0 22px rgba(34,197,94,0.22)",
             padding: "13px 14px",
           }}
@@ -610,7 +610,7 @@ function CareerNavigationMap({
           </div>
 
           <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(255,255,255,0.14)", background: "rgba(2,6,23,0.26)", padding: "10px 10px" }}>
-            <div style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "#93c5fd", fontWeight: 800, marginBottom: 7 }}>
+            <div style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "#CDBB98", fontWeight: 800, marginBottom: 7 }}>
               {tr ? "Launchpad" : "Launchpad"}
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -623,12 +623,12 @@ function CareerNavigationMap({
                   border: "none",
                   borderRadius: 10,
                   padding: "9px 13px",
-                  background: "linear-gradient(135deg, #22d3ee, #6366f1 60%, #a855f7)",
+                  background: "linear-gradient(135deg, #22d3ee, #CDBB98 60%, #a855f7)",
                   color: "#e0f2fe",
                   fontSize: 12,
                   fontWeight: 800,
                   cursor: "pointer",
-                  boxShadow: "0 0 20px rgba(99,102,241,0.32)",
+                  boxShadow: "0 0 20px rgba(205, 187, 152,0.32)",
                 }}
               >
                 🔥 {tr ? "Başvurmaya başla →" : "Start Applying →"}
@@ -671,11 +671,11 @@ function CareerNavigationMap({
             </div>
           </div>
 
-          <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(59,130,246,0.28)", background: "rgba(30,58,138,0.16)", padding: "10px 10px" }}>
-            <div style={{ fontSize: 12, color: "#bfdbfe", fontWeight: 800, marginBottom: 6 }}>
+          <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(205, 187, 152,0.28)", background: "rgba(205, 187, 152,0.16)", padding: "10px 10px" }}>
+            <div style={{ fontSize: 12, color: "#D6D4CE", fontWeight: 800, marginBottom: 6 }}>
               {tr ? "Nereden başlamalısın?" : "Where should you apply first?"}
             </div>
-            <div style={{ fontSize: 11.5, color: "#dbeafe", marginBottom: 6 }}>
+            <div style={{ fontSize: 11.5, color: "#D6D4CE", marginBottom: 6 }}>
               {tr ? "Şununla başla:" : "Start with:"}
             </div>
             {applyTargets.map((x) => (
@@ -688,10 +688,10 @@ function CareerNavigationMap({
               onClick={handleShowLiveRoles}
               style={{
                 marginTop: 8,
-                border: "1px solid rgba(147,197,253,0.45)",
+                border: "1px solid rgba(205, 187, 152,0.45)",
                 borderRadius: 9,
-                background: "rgba(59,130,246,0.18)",
-                color: "#dbeafe",
+                background: "rgba(205, 187, 152,0.18)",
+                color: "#D6D4CE",
                 fontSize: 12,
                 fontWeight: 700,
                 padding: "8px 10px",
@@ -700,16 +700,16 @@ function CareerNavigationMap({
             >
               {tr ? "Gerçek iş ilanlarını göster →" : "Show me real job openings →"}
             </button>
-            <div style={{ fontSize: 11, color: "#bfdbfe", marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: "#D6D4CE", marginTop: 6 }}>
               {tr ? "Fazla düşünme. Buradan başla." : "Don’t overthink. Start here."}
             </div>
           </div>
 
-          <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(99,102,241,0.3)", background: "rgba(99,102,241,0.14)", padding: "10px 10px" }}>
+          <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(205, 187, 152,0.3)", background: "rgba(205, 187, 152,0.14)", padding: "10px 10px" }}>
             <div style={{ fontSize: 12, color: "#e2e8f0", fontWeight: 800 }}>
               {tr ? "Paylaşım = strateji" : "Share loop = strategy"}
             </div>
-            <div style={{ fontSize: 11.5, color: "#c7d2fe", marginTop: 5, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 11.5, color: "#D6D4CE", marginTop: 5, lineHeight: 1.5 }}>
               {tr
                 ? `"HireFit ile CV'mi optimize ettim" · Skor: ${Math.round(scoreBefore || 0)} → ${Math.round(scoreAfter || 0)} · Düzeltilen ana hata: ${biggestFix || "Ölçülebilir etki eksikliği"} · Yol: ${pathLabel || "Veri Analisti → Ürün Yöneticisi"}`
                 : `"I just optimized my CV with HireFit" · Score: ${Math.round(scoreBefore || 0)} → ${Math.round(scoreAfter || 0)} · Biggest mistake fixed: ${biggestFix || "No measurable impact"} · Path: ${pathLabel || "Data Analyst → Product Manager"}`}
@@ -724,7 +724,7 @@ function CareerNavigationMap({
                 marginTop: 8,
                 borderRadius: 9,
                 border: "1px solid rgba(199,210,254,0.55)",
-                background: "rgba(99,102,241,0.22)",
+                background: "rgba(205, 187, 152,0.22)",
                 color: "#e2e8f0",
                 fontSize: 12,
                 fontWeight: 700,
@@ -737,13 +737,13 @@ function CareerNavigationMap({
           </div>
 
           <div style={{ marginTop: 10, borderRadius: 12, border: "1px solid rgba(255,255,255,0.14)", background: "rgba(15,23,42,0.28)", padding: "10px 10px" }}>
-            <div style={{ fontSize: 12, color: "#f1f5f9", fontWeight: 800 }}>
+            <div style={{ fontSize: 12, color: "#F4F1EB", fontWeight: 800 }}>
               {"Başvurduğunda geri gel."}
             </div>
             <div style={{ fontSize: 11.5, color: "#cbd5e1", marginTop: 4 }}>
               {"Sonuçlarını analiz eder, stratejini gerçek veriye göre iyileştiririz."}
             </div>
-            <div style={{ marginTop: 8, fontSize: 12, color: "#a5b4fc", fontWeight: 800 }}>
+            <div style={{ marginTop: 8, fontSize: 12, color: "#CDBB98", fontWeight: 800 }}>
               {"Sıradaki hedef: Mülakatlar"}
             </div>
             <div style={{ fontSize: 11.5, color: "#cbd5e1", marginTop: 3 }}>
@@ -769,7 +769,7 @@ function CareerNavigationMap({
           <defs>
             <linearGradient id="hfRouteGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#22d3ee" />
-              <stop offset="55%" stopColor="#6366f1" />
+              <stop offset="55%" stopColor="#CDBB98" />
               <stop offset="100%" stopColor="#a855f7" />
             </linearGradient>
           </defs>
@@ -785,7 +785,7 @@ function CareerNavigationMap({
           />
           <motion.path
             d={`M 12 1 L 12 ${lineHeight + 1}`}
-            stroke="rgba(80,150,255,0.3)"
+            stroke="rgba(205, 187, 152,0.3)"
             strokeWidth="8"
             strokeLinecap="round"
             fill="none"
@@ -804,8 +804,8 @@ function CareerNavigationMap({
             width: 12,
             height: 12,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,255,255,0.95) 10%, rgba(56,189,248,0.95) 55%, rgba(59,130,246,0.45) 100%)",
-            boxShadow: "0 0 8px rgba(80,150,255,0.3)",
+            background: "radial-gradient(circle, rgba(255,255,255,0.95) 10%, rgba(205, 187, 152,0.95) 55%, rgba(205, 187, 152,0.45) 100%)",
+            boxShadow: "0 0 8px rgba(205, 187, 152,0.3)",
             pointerEvents: "none",
           }}
           animate={{ y: [0, lineHeight, 0] }}
@@ -820,8 +820,8 @@ function CareerNavigationMap({
             width: 20,
             height: 20,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,255,255,1) 15%, rgba(129,140,248,0.9) 70%)",
-            boxShadow: "0 0 8px rgba(80,150,255,0.3), 0 0 0 1px rgba(255,255,255,0.35)",
+            background: "radial-gradient(circle, rgba(255,255,255,1) 15%, rgba(205, 187, 152,0.9) 70%)",
+            boxShadow: "0 0 8px rgba(205, 187, 152,0.3), 0 0 0 1px rgba(255,255,255,0.35)",
             pointerEvents: "none",
             zIndex: 3,
           }}
@@ -851,15 +851,15 @@ function CareerNavigationMap({
                 style={{
                   width: "100%",
                   textAlign: "left",
-                  border: `1px solid ${isActive ? "rgba(129,140,248,0.66)" : "rgba(255,255,255,0.08)"}`,
+                  border: `1px solid ${isActive ? "rgba(205, 187, 152,0.66)" : "rgba(255,255,255,0.08)"}`,
                   borderRadius: 14,
-                  background: isActive ? "rgba(99,102,241,0.16)" : "rgba(255,255,255,0.02)",
+                  background: isActive ? "rgba(205, 187, 152,0.16)" : "rgba(255,255,255,0.02)",
                   padding: "12px 12px 12px 44px",
                   cursor: "pointer",
                   opacity: isFuture ? 0.5 : isDone ? 0.72 : 1,
                   position: "relative",
                   overflow: "hidden",
-                  boxShadow: isActive ? "0 0 14px rgba(99,102,241,0.18)" : "none",
+                  boxShadow: isActive ? "0 0 14px rgba(205, 187, 152,0.18)" : "none",
                 }}
               >
                 {rippleNodeId === step.id ? (
@@ -875,7 +875,7 @@ function CareerNavigationMap({
                       width: 26,
                       height: 26,
                       borderRadius: "50%",
-                      border: "1px solid rgba(129,140,248,0.55)",
+                      border: "1px solid rgba(205, 187, 152,0.55)",
                       transform: "translateY(-50%)",
                       pointerEvents: "none",
                     }}
@@ -893,14 +893,14 @@ function CareerNavigationMap({
                     width: 22,
                     height: 22,
                     borderRadius: "50%",
-                    border: `2px solid ${isDone ? "#34d399" : isCurrent ? "#60a5fa" : "rgba(148,163,184,0.65)"}`,
-                    color: isDone ? "#34d399" : isCurrent ? "#dbeafe" : "#94a3b8",
+                    border: `2px solid ${isDone ? "#34d399" : isCurrent ? "#CDBB98" : "rgba(148,163,184,0.65)"}`,
+                    color: isDone ? "#34d399" : isCurrent ? "#D6D4CE" : "#B5B9C1",
                     background: "rgba(15,23,42,0.96)",
                     display: "grid",
                     placeItems: "center",
                     fontSize: 11,
                     fontWeight: 800,
-                    boxShadow: isCurrent ? "0 0 0 3px rgba(56,189,248,0.1), 0 0 10px rgba(56,189,248,0.22)" : "none",
+                    boxShadow: isCurrent ? "0 0 0 3px rgba(205, 187, 152,0.1), 0 0 10px rgba(205, 187, 152,0.22)" : "none",
                   }}
                 >
                   {isDone ? (
@@ -936,8 +936,8 @@ function CareerNavigationMap({
                   />
                 ) : null}
 
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 3 }}>{step.label}</div>
-                <div style={{ fontSize: 12, color: "#94a3b8" }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#F4F1EB", marginBottom: 3 }}>{step.label}</div>
+                <div style={{ fontSize: 12, color: "#B5B9C1" }}>
                   {isDone
                     ? tr
                       ? "Tamamlandı"
@@ -975,8 +975,8 @@ function CareerNavigationMap({
           color: "#0f172a",
           background: completed[activeStep.id]
             ? "linear-gradient(135deg, #34d399, #22c55e)"
-            : "linear-gradient(135deg, #38bdf8, #6366f1 55%, #a855f7)",
-          boxShadow: buttonBoost ? "0 0 26px rgba(99,102,241,0.72)" : "0 8px 20px rgba(59,130,246,0.32)",
+            : "linear-gradient(135deg, #CDBB98, #CDBB98 55%, #a855f7)",
+          boxShadow: buttonBoost ? "0 0 26px rgba(205, 187, 152,0.72)" : "0 8px 20px rgba(205, 187, 152,0.32)",
           cursor: "pointer",
         }}
         whileTap={{ scale: 0.97 }}
@@ -998,30 +998,30 @@ function CareerNavigationMap({
           style={{
             marginTop: 10,
             borderRadius: 12,
-            border: "1px solid rgba(99,102,241,0.35)",
-            background: "linear-gradient(135deg, rgba(59,130,246,0.14), rgba(99,102,241,0.14))",
+            border: "1px solid rgba(205, 187, 152,0.35)",
+            background: "linear-gradient(135deg, rgba(205, 187, 152,0.14), rgba(205, 187, 152,0.14))",
             padding: "10px 12px",
           }}
         >
-          <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.08em", color: "#c7d2fe", fontWeight: 800 }}>
+          <div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.08em", color: "#D6D4CE", fontWeight: 800 }}>
             {tr ? "Execution phase" : "Execution phase"}
           </div>
           <div style={{ fontSize: 12, color: "#e2e8f0", marginTop: 4 }}>
             {tr ? "Adayların çoğu burada kaybeder." : "This is where most candidates fail."}
           </div>
-          <div style={{ fontSize: 12, color: "#dbeafe", marginTop: 2, fontWeight: 700 }}>
+          <div style={{ fontSize: 12, color: "#D6D4CE", marginTop: 2, fontWeight: 700 }}>
             {tr ? "Yürütme, başvuranı işe alınandan ayırır." : "Execution separates applicants from hires."}
           </div>
           <div
             style={{
               marginTop: 9,
               borderRadius: 10,
-              border: "1px solid rgba(56,189,248,0.35)",
-              background: "linear-gradient(135deg, rgba(56,189,248,0.16), rgba(99,102,241,0.12))",
+              border: "1px solid rgba(205, 187, 152,0.35)",
+              background: "linear-gradient(135deg, rgba(205, 187, 152,0.16), rgba(205, 187, 152,0.12))",
               padding: "8px 10px",
             }}
           >
-            <div style={{ fontSize: 11, color: "#bfdbfe", fontWeight: 800, marginBottom: 5 }}>
+            <div style={{ fontSize: 11, color: "#D6D4CE", fontWeight: 800, marginBottom: 5 }}>
               {tr ? "Sonraki 24 saat" : "Next 24 hours"}
             </div>
             <div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.6 }}>
@@ -1034,12 +1034,12 @@ function CareerNavigationMap({
             style={{
               marginTop: 9,
               borderRadius: 10,
-              border: "1px solid rgba(147,197,253,0.35)",
-              background: "rgba(30,58,138,0.14)",
+              border: "1px solid rgba(205, 187, 152,0.35)",
+              background: "rgba(205, 187, 152,0.14)",
               padding: "8px 10px",
             }}
           >
-            <div style={{ fontSize: 11, color: "#bfdbfe", fontWeight: 800, marginBottom: 5 }}>
+            <div style={{ fontSize: 11, color: "#D6D4CE", fontWeight: 800, marginBottom: 5 }}>
               {tr ? "Start here" : "Start here"}
             </div>
             {applyTargets.map((x) => (
@@ -1050,10 +1050,10 @@ function CareerNavigationMap({
               onClick={handleShowLiveRoles}
               style={{
                 marginTop: 8,
-                border: "1px solid rgba(147,197,253,0.45)",
+                border: "1px solid rgba(205, 187, 152,0.45)",
                 borderRadius: 9,
-                background: "rgba(59,130,246,0.2)",
-                color: "#dbeafe",
+                background: "rgba(205, 187, 152,0.2)",
+                color: "#D6D4CE",
                 fontSize: 12,
                 fontWeight: 700,
                 padding: "8px 10px",
@@ -1062,7 +1062,7 @@ function CareerNavigationMap({
             >
               {tr ? "Gerçek iş ilanlarını göster →" : "Show me real job openings →"}
             </button>
-            <div style={{ fontSize: 11, color: "#bfdbfe", marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: "#D6D4CE", marginTop: 6 }}>
               {tr ? "Fazla düşünme. Buradan başla." : "Don’t overthink. Start here."}
             </div>
           </div>
@@ -1088,20 +1088,20 @@ function CareerNavigationMap({
               zIndex: 5,
               minWidth: 230,
               borderRadius: 12,
-              border: "1px solid rgba(56,189,248,0.45)",
-              background: "linear-gradient(135deg, rgba(56,189,248,0.2), rgba(99,102,241,0.2))",
+              border: "1px solid rgba(205, 187, 152,0.45)",
+              background: "linear-gradient(135deg, rgba(205, 187, 152,0.2), rgba(205, 187, 152,0.2))",
               backdropFilter: "blur(16px)",
               WebkitBackdropFilter: "blur(16px)",
               padding: "10px 12px",
-              boxShadow: "0 0 18px rgba(56,189,248,0.3)",
+              boxShadow: "0 0 18px rgba(205, 187, 152,0.3)",
             }}
           >
-            <div style={{ color: "#bfdbfe", fontSize: 14, fontWeight: 800 }}>
+            <div style={{ color: "#D6D4CE", fontSize: 14, fontWeight: 800 }}>
               +{rewardToast.points} {tr ? "Fit Skoru" : "Fit Score"} ↑
             </div>
             <div style={{ color: "#e2e8f0", fontSize: 12, marginTop: 3 }}>{rewardToast.text}</div>
             <div style={{ color: "#a5f3fc", fontSize: 11, marginTop: 5 }}>{rewardToast.done}</div>
-            <div style={{ color: "#93c5fd", fontSize: 11 }}>{rewardToast.momentum}</div>
+            <div style={{ color: "#CDBB98", fontSize: 11 }}>{rewardToast.momentum}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -1239,10 +1239,10 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
   return (
     <div style={{ maxWidth: 1320, margin: "0 auto", padding: "40px 24px 48px" }}>
       <div style={{ marginBottom: 20 }}>
-        <button onClick={() => navigate("/app")} style={{ marginBottom: 14, background: "none", border: "1px solid rgba(255,255,255,0.12)", color: "#94a3b8", padding: "7px 12px", borderRadius: 8, cursor: "pointer", fontSize: 12 }}>
+        <button onClick={() => navigate("/app")} style={{ marginBottom: 14, background: "none", border: "1px solid rgba(255,255,255,0.12)", color: "#B5B9C1", padding: "7px 12px", borderRadius: 8, cursor: "pointer", fontSize: 12 }}>
           {lang === "TR" ? "← Analize dön" : "← Back to analysis"}
         </button>
-        <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "clamp(28px,4vw,38px)", color: "#f8fafc", letterSpacing: "-0.02em" }}>
+        <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "clamp(28px,4vw,38px)", color: "#F4F1EB", letterSpacing: "-0.02em" }}>
           {t.bestPathForward}
         </h1>
       </div>
@@ -1259,14 +1259,14 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
           <div
             style={{
               ...blockStyle(),
-              border: "1px solid rgba(129,140,248,0.32)",
-              background: "linear-gradient(165deg, rgba(99,102,241,0.14), rgba(15,23,42,0.58))",
+              border: "1px solid rgba(205, 187, 152,0.32)",
+              background: "linear-gradient(165deg, rgba(205, 187, 152,0.14), rgba(15,23,42,0.58))",
               backdropFilter: "blur(18px)",
               WebkitBackdropFilter: "blur(18px)",
               padding: "22px",
             }}
           >
-            <div style={{ fontSize: 11, color: "#a5b4fc", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+            <div style={{ fontSize: 11, color: "#CDBB98", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
               {t.bestPathForward}
             </div>
             <div style={{ fontSize: 13, color: "#cbd5e1", marginBottom: 10 }}>
@@ -1282,25 +1282,25 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: "easeInOut" }}
               >
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 24, color: "#f8fafc", fontWeight: 800, marginBottom: 8 }}>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 24, color: "#F4F1EB", fontWeight: 800, marginBottom: 8 }}>
                   {selectedStep.label}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
                   <div style={{ borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(2,6,23,0.35)", padding: "10px 12px" }}>
-                    <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
+                    <div style={{ fontSize: 11, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
                       {tr ? "Süre" : "Time"}
                     </div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0" }}>{selectedStep.timeRequired}</div>
                   </div>
                   <div style={{ borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(2,6,23,0.35)", padding: "10px 12px" }}>
-                    <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
+                    <div style={{ fontSize: 11, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
                       {tr ? "Beklenen etki" : "Expected impact"}
                     </div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#6ee7b7" }}>{selectedStep.expectedImpact}</div>
                   </div>
                 </div>
 
-                <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                <div style={{ fontSize: 11, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
                   {tr ? "Ne yapmalı?" : "What to do"}
                 </div>
                 <div style={{ display: "grid", gap: 8 }}>
@@ -1326,7 +1326,7 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
           </div>
 
           <div style={blockStyle()}>
-            <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
               {lang === "TR" ? "Rol yönlendirmesi" : "Role redirection"}
             </div>
             <div style={{ fontSize: 14, color: "#e2e8f0", marginBottom: 10 }}>
@@ -1336,21 +1336,21 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
             </div>
             {roleRows.map((r, i) => (
               <div key={`${r.role}-${i}`} style={{ padding: "10px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", marginBottom: 8, background: "rgba(15,23,42,0.45)" }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#f8fafc" }}>{r.role}</div>
-                <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 4 }}>{r.why || (lang === "TR" ? "Mevcut CV okuman bu role daha yakın." : "Your current CV reads closer to this role.")}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#F4F1EB" }}>{r.role}</div>
+                <div style={{ fontSize: 12, color: "#B5B9C1", marginTop: 4 }}>{r.why || (lang === "TR" ? "Mevcut CV okuman bu role daha yakın." : "Your current CV reads closer to this role.")}</div>
               </div>
             ))}
           </div>
 
           <div style={blockStyle()}>
-            <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
               {lang === "TR" ? "Kariyer yolu" : "Career path"}
             </div>
             <div style={{ fontSize: 14, color: "#e2e8f0", marginBottom: 6 }}>
               {lang === "TR" ? "Senin için en iyi yol:" : "Best path for you:"}
             </div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "#a5b4fc", marginBottom: 8 }}>{path}</div>
-            <div style={{ fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: "#CDBB98", marginBottom: 8 }}>{path}</div>
+            <div style={{ fontSize: 12, color: "#B5B9C1" }}>
               {lang === "TR"
                 ? "Bu yol, mevcut güçlü yanlarını büyütürken kritik boşlukları kapatır."
                 : "This path builds on your strengths while closing your critical gaps."}
@@ -1359,27 +1359,27 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
 
           {isPro ? (
             <div style={blockStyle()}>
-              <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
                 {t.bestProjectToFix}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 800, color: "#f8fafc", marginBottom: 10 }}>{project.title}</div>
+              <div style={{ fontSize: 16, fontWeight: 800, color: "#F4F1EB", marginBottom: 10 }}>{project.title}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginBottom: 6 }}>{project.context}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginBottom: 6 }}>{project.dataSource}</div>
               <div style={{ fontSize: 13, color: "#a7f3d0" }}>{project.outcome}</div>
             </div>
           ) : (
             <div style={blockStyle()}>
-              <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
                 {t.bestProjectToFix}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 800, color: "#f8fafc" }}>{project.title}</div>
+              <div style={{ fontSize: 16, fontWeight: 800, color: "#F4F1EB" }}>{project.title}</div>
               <LockedHint lang={lang} onUpgrade={openUpgrade} />
             </div>
           )}
 
           {isPro ? (
             <div style={blockStyle()}>
-              <div style={{ fontSize: 12, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: "#B5B9C1", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
                 {lang === "TR" ? "Beklenen dönüşüm" : "Expected transformation"}
               </div>
               <div style={{ fontSize: 13, color: "#e2e8f0", marginBottom: 6 }}>
@@ -1410,7 +1410,7 @@ export default function PersonalizedRoadmapPage({ navigate, lang, t, isPro, open
             biggestFix={biggestGap}
             compact={!isDesktop}
           />
-          <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 10, padding: "0 6px" }}>
+          <div style={{ fontSize: 12, color: "#B5B9C1", marginTop: 10, padding: "0 6px" }}>
             {tr
               ? "Düğüm seç: içgörü paneli güncellensin. Adımı tamamla: gösterge bir sonraki düğüme aksın."
               : "Select a node to refresh insight. Complete step to move the indicator to the next milestone."}

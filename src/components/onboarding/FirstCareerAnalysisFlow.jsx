@@ -527,7 +527,7 @@ export default function FirstCareerAnalysisFlow({
         className="hf-first-analysis hf-first-analysis--loading"
       >
         <div className="hf-first-analysis__loader-ring">
-          <Loader2 size={36} className="hf-spin" color="#60a5fa" />
+          <Loader2 size={36} className="hf-spin" color="#CDBB98" />
         </div>
         <h2 className="hf-first-analysis__title">
           {tr ? "İlk kariyer analizini oluşturuyoruz..." : "Building your first career analysis..."}
@@ -640,7 +640,7 @@ export default function FirstCareerAnalysisFlow({
       ) : null}
 
       <div className="hf-first-analysis__section-head">
-        <Sparkles size={18} color="#60a5fa" />
+        <Sparkles size={18} color="#CDBB98" />
         <h2 className="hf-first-analysis__title hf-first-analysis__title--sm">
           Career Snapshot
         </h2>

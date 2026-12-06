@@ -145,8 +145,8 @@ export default function VerifyEmailPage() {
     return (
       <div style={{ minHeight: "100vh", background: theme.bg, padding: "80px 24px" }}>
         <div style={{ maxWidth: 560, margin: "0 auto" }}>
-          <div className="hf-card" style={{ padding: 34, borderColor: "rgba(96,165,250,0.22)" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.22)", color: "#93c5fd", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
+          <div className="hf-card" style={{ padding: 34, borderColor: "rgba(205, 187, 152,0.22)" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(205, 187, 152,0.1)", border: "1px solid rgba(205, 187, 152,0.22)", color: "#CDBB98", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
               HireFit · Career Intelligence OS
             </div>
             <h2 style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 800, marginBottom: 10, color: "#e2e8f0", letterSpacing: "-0.03em" }}>
@@ -167,8 +167,8 @@ export default function VerifyEmailPage() {
   return (
     <div style={{ minHeight: "100vh", background: theme.bg, padding: "80px 24px" }}>
       <div style={{ maxWidth: 620, margin: "0 auto" }}>
-        <div className="hf-card" style={{ padding: 34, animation: "fadeIn .28s ease", borderColor: "rgba(96,165,250,0.22)" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.22)", color: "#93c5fd", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
+        <div className="hf-card" style={{ padding: 34, animation: "fadeIn .28s ease", borderColor: "rgba(205, 187, 152,0.22)" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(205, 187, 152,0.1)", border: "1px solid rgba(205, 187, 152,0.22)", color: "#CDBB98", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
             HireFit · Career Intelligence OS
           </div>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: 34, fontWeight: 800, marginBottom: 10, letterSpacing: "-0.03em" }}>
@@ -184,9 +184,9 @@ export default function VerifyEmailPage() {
               style={{
                 marginBottom: 16,
                 fontSize: 13,
-                color: "#dbeafe",
-                background: "rgba(96,165,250,0.1)",
-                border: "1px solid rgba(96,165,250,0.24)",
+                color: "#D6D4CE",
+                background: "rgba(205, 187, 152,0.1)",
+                border: "1px solid rgba(205, 187, 152,0.24)",
                 borderRadius: 12,
                 padding: "10px 12px",
                 wordBreak: "break-word",
@@ -221,8 +221,8 @@ export default function VerifyEmailPage() {
               style={{
                 padding: "11px 12px",
                 borderRadius: 10,
-                border: "1px solid rgba(99,102,241,0.4)",
-                background: "rgba(99,102,241,0.15)",
+                border: "1px solid rgba(205, 187, 152,0.4)",
+                background: "rgba(205, 187, 152,0.15)",
                 color: "#e2e8f0",
                 fontWeight: 700,
                 cursor: resendState.loading || resendCooldown > 0 ? "wait" : "pointer",
@@ -260,10 +260,10 @@ export default function VerifyEmailPage() {
               background: "rgba(15,23,42,0.42)",
             }}
           >
-            <div style={{ color: "#93c5fd", fontSize: 12, fontWeight: 800, marginBottom: 4 }}>
+            <div style={{ color: "#CDBB98", fontSize: 12, fontWeight: 800, marginBottom: 4 }}>
               {copy.nextLabel}
             </div>
-            <div style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.55 }}>
+            <div style={{ color: "#B5B9C1", fontSize: 13, lineHeight: 1.55 }}>
               {copy.nextText}
             </div>
           </div>

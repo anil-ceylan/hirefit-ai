@@ -19,6 +19,11 @@ dist-ssr
 # Local API test dumps
 _analyze-v2-result.json
 
+# Local release evidence and production inspection artifacts
+/test-results/
+/supabase/.temp/
+/hirefit-prod-schema-capture-*.txt
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

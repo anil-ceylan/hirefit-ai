@@ -7,8 +7,8 @@ const styles = `
 
   .rp-root {
     min-height: 100vh;
-    background: #060910;
-    color: #f1f5f9;
+    background: #0B0D10;
+    color: #F4F1EB;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -29,7 +29,7 @@ const styles = `
     width: 700px;
     height: 700px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(59,130,246,0.08), transparent 65%);
+    background: radial-gradient(circle, rgba(205, 187, 152,0.08), transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
@@ -41,7 +41,7 @@ const styles = `
     width: 600px;
     height: 600px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(99,102,241,0.07), transparent 65%);
+    background: radial-gradient(circle, rgba(205, 187, 152,0.07), transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
@@ -72,7 +72,7 @@ const styles = `
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    background: linear-gradient(135deg, #CDBB98, #CDBB98);
     display: grid;
     place-items: center;
     font-size: 14px;
@@ -82,7 +82,7 @@ const styles = `
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 16px;
-    color: #f1f5f9;
+    color: #F4F1EB;
   }
 
   .rp-role {
@@ -117,7 +117,7 @@ const styles = `
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 10px;
-    color: #94a3b8;
+    color: #B5B9C1;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -174,7 +174,7 @@ const styles = `
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(205, 187, 152,0.4), transparent);
   }
 
   .rp-score-ring {
@@ -243,7 +243,7 @@ const styles = `
   }
 
   .rp-score-desc {
-    color: #64748b;
+    color: #A5ABB4;
     font-size: 14px;
     line-height: 1.6;
     max-width: 460px;
@@ -280,7 +280,7 @@ const styles = `
   .rp-bar-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #3b82f6, #22d3ee);
+    background: linear-gradient(90deg, #CDBB98, #CDBB98);
     transition: width 1s ease;
   }
 
@@ -374,7 +374,7 @@ const styles = `
 
   .rp-rejection-badge.low {
     background: rgba(148,163,184,0.1);
-    color: #94a3b8;
+    color: #B5B9C1;
     border: 1px solid rgba(148,163,184,0.15);
   }
 
@@ -386,7 +386,7 @@ const styles = `
     border-radius: 8px;
     background: rgba(255,255,255,0.02);
     font-size: 13px;
-    color: #94a3b8;
+    color: #B5B9C1;
     margin-bottom: 6px;
     line-height: 1.5;
   }
@@ -423,9 +423,9 @@ const styles = `
   }
 
   .rp-skill-tag.keyword {
-    background: rgba(59,130,246,0.1);
-    border: 1px solid rgba(59,130,246,0.2);
-    color: #93c5fd;
+    background: rgba(205, 187, 152,0.1);
+    border: 1px solid rgba(205, 187, 152,0.2);
+    color: #CDBB98;
   }
 
   /* REPORT TEXT */
@@ -436,7 +436,7 @@ const styles = `
   .rp-report-text {
     font-size: 14px;
     line-height: 1.8;
-    color: #94a3b8;
+    color: #B5B9C1;
     white-space: pre-wrap;
   }
 
@@ -459,8 +459,8 @@ const styles = `
   /* CTA */
   .rp-cta {
     margin-top: 16px;
-    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(99,102,241,0.06));
-    border: 1px solid rgba(59,130,246,0.15);
+    background: linear-gradient(135deg, rgba(205, 187, 152,0.08), rgba(205, 187, 152,0.06));
+    border: 1px solid rgba(205, 187, 152,0.15);
     border-radius: 20px;
     padding: 36px;
     text-align: center;
@@ -475,7 +475,7 @@ const styles = `
   }
 
   .rp-cta p {
-    color: #64748b;
+    color: #A5ABB4;
     font-size: 14px;
     margin-bottom: 20px;
   }
@@ -485,7 +485,7 @@ const styles = `
     align-items: center;
     gap: 8px;
     padding: 13px 28px;
-    background: #3b82f6;
+    background: #CDBB98;
     color: white;
     border-radius: 10px;
     text-decoration: none;
@@ -496,14 +496,14 @@ const styles = `
   }
 
   .rp-cta-btn:hover {
-    background: #2563eb;
+    background: #BBA780;
     transform: translateY(-1px);
   }
 
   /* LOADING */
   .rp-loading {
     min-height: 100vh;
-    background: #060910;
+    background: #0B0D10;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -517,13 +517,14 @@ const styles = `
     width: 36px;
     height: 36px;
     border: 2px solid rgba(255,255,255,0.06);
-    border-top-color: #3b82f6;
+    border-top-color: #CDBB98;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
 
   /* COPIED TOAST */
   .rp-toast {
+    visibility: hidden;
     position: fixed;
     bottom: 24px;
     left: 50%;
@@ -540,6 +541,7 @@ const styles = `
   }
 
   .rp-toast.show {
+    visibility: visible;
     transform: translateX(-50%) translateY(0);
   }
 
@@ -590,7 +592,7 @@ function MiniBar({ label, value }) {
     <div className="rp-bar-row">
       <div className="rp-bar-label">
         <span>{label}</span>
-        <span style={{ color: "#64748b" }}>{value}</span>
+        <span style={{ color: "#A5ABB4" }}>{value}</span>
       </div>
       <div className="rp-bar-track">
         <div className="rp-bar-fill" style={{ width: `${value}%` }} />
@@ -643,7 +645,7 @@ export default function ReportPage() {
     return (
       <div className="rp-loading">
         <span style={{ color: "#f87171" }}>Rapor bulunamadı.</span>
-        <a href="/" style={{ color: "#3b82f6", fontSize: 14 }}>← Geri dön</a>
+        <a href="/" style={{ color: "#CDBB98", fontSize: 14 }}>← Geri dön</a>
       </div>
     );
   }
@@ -683,7 +685,7 @@ export default function ReportPage() {
         {/* Brand */}
         <div className="rp-header">
           <a href="/" className="rp-brand">
-            <div className="rp-brand-icon">✦</div>
+            <div className="rp-brand-icon"><img src="/brand/phoenix-gold.svg" width="32" height="40" alt="" /></div>
             <span className="rp-brand-name">HireFit</span>
           </a>
           <div className="rp-role">{report.role || "CV Analizi"}</div>
@@ -725,7 +727,7 @@ export default function ReportPage() {
         {/* Job Intelligence + Hire Probability */}
         <div className="rp-grid-2">
           <div className="rp-card">
-            <div className="rp-card-title" style={{ color: "#3b82f6" }}>İlan İçgörüsü</div>
+            <div className="rp-card-title" style={{ color: "#CDBB98" }}>İlan İçgörüsü</div>
             <div style={{ display: "flex", gap: 32 }}>
               <div>
                 <div className="rp-intel-label">Rol Tipi</div>
@@ -738,7 +740,7 @@ export default function ReportPage() {
             </div>
           </div>
           <div className="rp-card">
-            <div className="rp-card-title" style={{ color: "#22d3ee" }}>Güven Seviyesi</div>
+            <div className="rp-card-title" style={{ color: "#CDBB98" }}>Güven Seviyesi</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 12 }}>
               <span style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 800, color: scoreColor }}>{score}%</span>
               <span style={{ color: "#475569", fontSize: 14 }}>işe alım olasılığı</span>
@@ -759,7 +761,7 @@ export default function ReportPage() {
                 : (
                   <div style={{ color: "#334155", fontSize: 13, lineHeight: 1.55 }}>
                     <div>Bu rapor için eşleşen beceri kaydı yok.</div>
-                    <div style={{ marginTop: 6, fontSize: 12, color: "#64748b" }}>İlandaki dili CV’ne yansıtıp analizi tekrar çalıştır.</div>
+                    <div style={{ marginTop: 6, fontSize: 12, color: "#A5ABB4" }}>İlandaki dili CV’ne yansıtıp analizi tekrar çalıştır.</div>
                   </div>
                 )}
             </div>
@@ -772,20 +774,20 @@ export default function ReportPage() {
                 : (
                   <div style={{ color: "#334155", fontSize: 13, lineHeight: 1.55 }}>
                     <div>Eksik beceri işaretlenmedi — ya güçlü uyum var ya da ilan verisi sınırlı.</div>
-                    <div style={{ marginTop: 6, fontSize: 12, color: "#64748b" }}>Yine de kullandığın ama yazmadığın araçları metinle karşılaştır.</div>
+                    <div style={{ marginTop: 6, fontSize: 12, color: "#A5ABB4" }}>Yine de kullandığın ama yazmadığın araçları metinle karşılaştır.</div>
                   </div>
                 )}
             </div>
           </div>
           <div className="rp-card">
-            <div className="rp-card-title" style={{ color: "#60a5fa" }}>Öne Çıkan Anahtar Kelimeler</div>
+            <div className="rp-card-title" style={{ color: "#CDBB98" }}>Öne Çıkan Anahtar Kelimeler</div>
             <div>
               {topKeywords.length > 0
                 ? topKeywords.map((s, i) => <span key={i} className="rp-skill-tag keyword">{s}</span>)
                 : (
                   <div style={{ color: "#334155", fontSize: 13, lineHeight: 1.55 }}>
                     <div>Bu rapor için anahtar kelime kaydı yok.</div>
-                    <div style={{ marginTop: 6, fontSize: 12, color: "#64748b" }}>İlanı düz metin olarak yapıştırıp analizi tekrar çalıştır.</div>
+                    <div style={{ marginTop: 6, fontSize: 12, color: "#A5ABB4" }}>İlanı düz metin olarak yapıştırıp analizi tekrar çalıştır.</div>
                   </div>
                 )}
             </div>
@@ -837,7 +839,7 @@ export default function ReportPage() {
         {/* Full Report */}
         {report.report && (
           <div className="rp-card rp-report" style={{ marginBottom: 16 }}>
-            <div className="rp-card-title" style={{ color: "#94a3b8" }}>Tam Analiz</div>
+            <div className="rp-card-title" style={{ color: "#B5B9C1" }}>Tam Analiz</div>
             <div className="rp-report-text">{sanitizeReportText(report.report)}</div>
           </div>
         )}

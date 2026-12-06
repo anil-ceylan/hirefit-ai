@@ -32,11 +32,11 @@ const T = { green: "#10b981" };
 
 const FOCUS_CONFETTI_SPEC = [
   { dx: "-72px", dy: "92px", rot: "220deg", c: "rgba(52,211,153,0.75)", del: 0 },
-  { dx: "78px", dy: "88px", rot: "-200deg", c: "rgba(99,102,241,0.7)", del: 0.04 },
-  { dx: "-42px", dy: "102px", rot: "140deg", c: "rgba(129,140,248,0.65)", del: 0.07 },
+  { dx: "78px", dy: "88px", rot: "-200deg", c: "rgba(205, 187, 152,0.7)", del: 0.04 },
+  { dx: "-42px", dy: "102px", rot: "140deg", c: "rgba(205, 187, 152,0.65)", del: 0.07 },
   { dx: "48px", dy: "98px", rot: "-160deg", c: "rgba(45,212,191,0.6)", del: 0.1 },
   { dx: "0px", dy: "108px", rot: "90deg", c: "rgba(148,163,184,0.55)", del: 0.02 },
-  { dx: "-95px", dy: "72px", rot: "300deg", c: "rgba(96,165,250,0.55)", del: 0.06 },
+  { dx: "-95px", dy: "72px", rot: "300deg", c: "rgba(205, 187, 152,0.55)", del: 0.06 },
 ];
 
 function buildSmoothPathHorizontal(pts) {
@@ -211,7 +211,7 @@ function serializeHirefitRoadmapSvg(p) {
       const mid = +(x + w / 2).toFixed(2);
       const ty = +(y + Math.min(26, h * 0.22)).toFixed(2);
       const cfid = c.cardFilterId || "hirefit-card-shadow";
-      return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.5" filter="url(#${cfid})"/><text x="${mid}" y="${ty}" text-anchor="middle" fill="#f1f5f9" font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="700">${t}</text></g>`;
+      return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.5" filter="url(#${cfid})"/><text x="${mid}" y="${ty}" text-anchor="middle" fill="#F4F1EB" font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="700">${t}</text></g>`;
     })
     .join("");
 
@@ -226,7 +226,7 @@ function serializeHirefitRoadmapSvg(p) {
   let youSvg = "";
   if (yah) {
     youSvg = `<g>
-      <rect x="${+yah.pillX.toFixed(2)}" y="${+yah.pillY.toFixed(2)}" width="${+yah.pillW.toFixed(2)}" height="${+yah.pillH.toFixed(2)}" rx="12" fill="rgba(30,27,75,0.95)" stroke="rgba(186,198,255,0.55)" stroke-width="1.5" filter="url(#hirefit-pill-glow)"/>
+      <rect x="${+yah.pillX.toFixed(2)}" y="${+yah.pillY.toFixed(2)}" width="${+yah.pillW.toFixed(2)}" height="${+yah.pillH.toFixed(2)}" rx="12" fill="rgba(30,27,75,0.95)" stroke="rgba(205, 187, 152,0.55)" stroke-width="1.5" filter="url(#hirefit-pill-glow)"/>
       <text x="${+yah.tx.toFixed(2)}" y="${+yah.ty.toFixed(2)}" text-anchor="middle" fill="#eef2ff" font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="0.06em">${escapeXmlText(youLabel)}</text>
     </g>`;
   }
@@ -236,7 +236,7 @@ function serializeHirefitRoadmapSvg(p) {
     : "";
   const progY = progressLine ? (identityLine ? 94 : 84) : 0;
   const prog = progressLine
-    ? `<text x="${hw}" y="${progY}" text-anchor="middle" fill="#94a3b8" font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="600">${escapeXmlText(progressLine)}</text>`
+    ? `<text x="${hw}" y="${progY}" text-anchor="middle" fill="#B5B9C1" font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="600">${escapeXmlText(progressLine)}</text>`
     : "";
   const footerH = 46;
   const mapMidYrel = (totalH - headerH - footerH) / 2;
@@ -249,12 +249,12 @@ function serializeHirefitRoadmapSvg(p) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
 <defs>
   <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#3b82f6"/>
-    <stop offset="100%" stop-color="#6366f1"/>
+    <stop offset="0%" stop-color="#CDBB98"/>
+    <stop offset="100%" stop-color="#CDBB98"/>
   </linearGradient>
   <linearGradient id="hirefit-node-current-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#3b82f6"/>
-    <stop offset="100%" stop-color="#6366f1"/>
+    <stop offset="0%" stop-color="#CDBB98"/>
+    <stop offset="100%" stop-color="#CDBB98"/>
   </linearGradient>
   <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
     <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="coloredBlur"/>
@@ -274,7 +274,7 @@ function serializeHirefitRoadmapSvg(p) {
   </filter>
   <filter id="hirefit-glow-muted" x="-90%" y="-90%" width="280%" height="280%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="mb"/>
-    <feFlood flood-color="#94a3b8" flood-opacity="0.4" result="mf"/>
+    <feFlood flood-color="#B5B9C1" flood-opacity="0.4" result="mf"/>
     <feComposite in="mf" in2="mb" operator="in" result="ms"/>
     <feMerge>
       <feMergeNode in="ms"/>
@@ -286,7 +286,7 @@ function serializeHirefitRoadmapSvg(p) {
     <feFlood flood-color="#fbbf24" flood-opacity="0.55" result="tf"/>
     <feComposite in="tf" in2="tb" operator="in" result="tg"/>
     <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="tb2"/>
-    <feFlood flood-color="#6366f1" flood-opacity="0.42" result="tf2"/>
+    <feFlood flood-color="#CDBB98" flood-opacity="0.42" result="tf2"/>
     <feComposite in="tf2" in2="tb2" operator="in" result="tg2"/>
     <feMerge>
       <feMergeNode in="tg2"/>
@@ -300,10 +300,10 @@ function serializeHirefitRoadmapSvg(p) {
   <filter id="hirefit-card-glow-current" x="-50%" y="-50%" width="200%" height="200%">
     <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000000" flood-opacity="0.38" result="drop"/>
     <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="cb"/>
-    <feFlood flood-color="#6366f1" flood-opacity="0.45" result="cf"/>
+    <feFlood flood-color="#CDBB98" flood-opacity="0.45" result="cf"/>
     <feComposite in="cf" in2="cb" operator="in" result="cg"/>
     <feGaussianBlur in="SourceAlpha" stdDeviation="24" result="cb2"/>
-    <feFlood flood-color="#3b82f6" flood-opacity="0.22" result="cf2"/>
+    <feFlood flood-color="#CDBB98" flood-opacity="0.22" result="cf2"/>
     <feComposite in="cf2" in2="cb2" operator="in" result="cg2"/>
     <feMerge>
       <feMergeNode in="cg2"/>
@@ -329,7 +329,7 @@ function serializeHirefitRoadmapSvg(p) {
     <feFlood flood-color="#a855f7" flood-opacity="0.38" result="vf"/>
     <feComposite in="vf" in2="vb" operator="in" result="vg"/>
     <feGaussianBlur in="SourceAlpha" stdDeviation="28" result="vb2"/>
-    <feFlood flood-color="#6366f1" flood-opacity="0.2" result="vf2"/>
+    <feFlood flood-color="#CDBB98" flood-opacity="0.2" result="vf2"/>
     <feComposite in="vf2" in2="vb2" operator="in" result="vg2"/>
     <feMerge>
       <feMergeNode in="vg2"/>
@@ -341,7 +341,7 @@ function serializeHirefitRoadmapSvg(p) {
   <filter id="hirefit-pill-glow" x="-40%" y="-40%" width="180%" height="180%">
     <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.4" result="pd"/>
     <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="pb"/>
-    <feFlood flood-color="#818cf8" flood-opacity="0.5" result="pf"/>
+    <feFlood flood-color="#CDBB98" flood-opacity="0.5" result="pf"/>
     <feComposite in="pf" in2="pb" operator="in" result="pg"/>
     <feMerge>
       <feMergeNode in="pg"/>
@@ -354,8 +354,8 @@ function serializeHirefitRoadmapSvg(p) {
   </radialGradient>
 </defs>
 <rect width="${totalW}" height="${totalH}" fill="#070b12"/>
-<text x="${hw}" y="22" text-anchor="middle" fill="#64748b" font-family="Geist,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="0.18em">${escapeXmlText(kicker)}</text>
-<text x="${hw}" y="54" text-anchor="middle" fill="#f1f5f9" font-family="Manrope,Geist,system-ui,sans-serif" font-size="22" font-weight="800">${escapeXmlText(headline)}</text>
+<text x="${hw}" y="22" text-anchor="middle" fill="#A5ABB4" font-family="Geist,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="0.18em">${escapeXmlText(kicker)}</text>
+<text x="${hw}" y="54" text-anchor="middle" fill="#F4F1EB" font-family="Manrope,Geist,system-ui,sans-serif" font-size="22" font-weight="800">${escapeXmlText(headline)}</text>
 ${identity}
 ${prog}
 <g transform="translate(0,${dy})">
@@ -366,8 +366,8 @@ ${prog}
   ${nodeEls}
   ${youSvg}
 </g>
-<text x="${hw}" y="${totalH - 24}" text-anchor="middle" fill="#94a3b8" font-family="Manrope,Geist,system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="0.14em">${escapeXmlText(footerBrand)}</text>
-<text x="${hw}" y="${totalH - 8}" text-anchor="middle" fill="#64748b" font-family="Geist,system-ui,sans-serif" font-size="11" font-weight="600">${escapeXmlText(footerWatermark)}</text>
+<text x="${hw}" y="${totalH - 24}" text-anchor="middle" fill="#B5B9C1" font-family="Manrope,Geist,system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="0.14em">${escapeXmlText(footerBrand)}</text>
+<text x="${hw}" y="${totalH - 8}" text-anchor="middle" fill="#A5ABB4" font-family="Geist,system-ui,sans-serif" font-size="11" font-weight="600">${escapeXmlText(footerWatermark)}</text>
 </svg>`;
 }
 
@@ -487,42 +487,42 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       @keyframes spin { to { transform: rotate(360deg); } }
       @keyframes roadmapCardEnter { from { opacity: 0; transform: translateY(22px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
       @keyframes roadmapNodeEnter { from { opacity: 0; transform: scale(0.72); } to { opacity: 1; transform: scale(1); } }
-      @keyframes roadmapNextBadgePulse { 0%, 100% { box-shadow: 0 0 12px rgba(99,102,241,0.55), 0 0 24px rgba(59,130,246,0.35); } 50% { box-shadow: 0 0 18px rgba(139,92,246,0.65), 0 0 36px rgba(59,130,246,0.45); } }
+      @keyframes roadmapNextBadgePulse { 0%, 100% { box-shadow: 0 0 12px rgba(205, 187, 152,0.55), 0 0 24px rgba(205, 187, 152,0.35); } 50% { box-shadow: 0 0 18px rgba(205, 187, 152,0.65), 0 0 36px rgba(205, 187, 152,0.45); } }
       @keyframes roadmapYouFloat {
-        0%, 100% { transform: translateY(-4px) scale(1); box-shadow: 0 0 32px rgba(99,102,241,0.7), 0 0 64px rgba(99,102,241,0.35), 0 0 100px rgba(129,140,248,0.2), 0 16px 40px rgba(0,0,0,0.55); }
-        40% { transform: translateY(-12px) scale(1.04); box-shadow: 0 0 42px rgba(99,102,241,0.85), 0 0 84px rgba(129,140,248,0.42), 0 0 120px rgba(59,130,246,0.22), 0 18px 44px rgba(0,0,0,0.6); }
-        58% { transform: translateY(-7px) scale(1.02); box-shadow: 0 0 34px rgba(99,102,241,0.72), 0 0 68px rgba(99,102,241,0.32), 0 16px 38px rgba(0,0,0,0.52); }
+        0%, 100% { transform: translateY(-4px) scale(1); box-shadow: 0 0 32px rgba(205, 187, 152,0.7), 0 0 64px rgba(205, 187, 152,0.35), 0 0 100px rgba(205, 187, 152,0.2), 0 16px 40px rgba(0,0,0,0.55); }
+        40% { transform: translateY(-12px) scale(1.04); box-shadow: 0 0 42px rgba(205, 187, 152,0.85), 0 0 84px rgba(205, 187, 152,0.42), 0 0 120px rgba(205, 187, 152,0.22), 0 18px 44px rgba(0,0,0,0.6); }
+        58% { transform: translateY(-7px) scale(1.02); box-shadow: 0 0 34px rgba(205, 187, 152,0.72), 0 0 68px rgba(205, 187, 152,0.32), 0 16px 38px rgba(0,0,0,0.52); }
       }
       @keyframes roadmapActiveNodePulse {
-        0%, 100% { transform: scale(1.08); box-shadow: 0 0 0 0 rgba(59,130,246,0.45), 0 0 22px rgba(99,102,241,0.55), 0 0 36px rgba(59,130,246,0.3); }
-        50% { transform: scale(1.14); box-shadow: 0 0 0 12px rgba(59,130,246,0), 0 0 36px rgba(99,102,241,0.85), 0 0 52px rgba(129,140,248,0.45); }
+        0%, 100% { transform: scale(1.08); box-shadow: 0 0 0 0 rgba(205, 187, 152,0.45), 0 0 22px rgba(205, 187, 152,0.55), 0 0 36px rgba(205, 187, 152,0.3); }
+        50% { transform: scale(1.14); box-shadow: 0 0 0 12px rgba(205, 187, 152,0), 0 0 36px rgba(205, 187, 152,0.85), 0 0 52px rgba(205, 187, 152,0.45); }
       }
-      @keyframes roadmapNodePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.5), 0 0 20px rgba(99,102,241,0.45); } 50% { box-shadow: 0 0 0 10px rgba(59,130,246,0), 0 0 32px rgba(99,102,241,0.6); } }
+      @keyframes roadmapNodePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(205, 187, 152,0.5), 0 0 20px rgba(205, 187, 152,0.45); } 50% { box-shadow: 0 0 0 10px rgba(205, 187, 152,0), 0 0 32px rgba(205, 187, 152,0.6); } }
       .roadmap-scroll-hide { scroll-behavior: smooth; }
       .roadmap-action-row { transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
-      .roadmap-action-row:hover { background: rgba(99,102,241,0.12); transform: translateX(3px); border-color: rgba(129,140,248,0.35) !important; }
+      .roadmap-action-row:hover { background: rgba(205, 187, 152,0.12); transform: translateX(3px); border-color: rgba(205, 187, 152,0.35) !important; }
       @keyframes roadmapYouRippleExpand {
         0% { transform: scale(0.45); opacity: 0.55; }
         65% { opacity: 0.18; }
         100% { transform: scale(2.25); opacity: 0; }
       }
       @keyframes roadmapTargetGoalPulse {
-        0%, 100% { box-shadow: 0 0 22px rgba(250,204,21,0.5), 0 0 48px rgba(99,102,241,0.4), 0 0 0 0 rgba(99,102,241,0.35); transform: scale(1); }
-        50% { box-shadow: 0 0 36px rgba(250,204,21,0.7), 0 0 72px rgba(99,102,241,0.55), 0 0 0 10px rgba(99,102,241,0); transform: scale(1.07); }
+        0%, 100% { box-shadow: 0 0 22px rgba(250,204,21,0.5), 0 0 48px rgba(205, 187, 152,0.4), 0 0 0 0 rgba(205, 187, 152,0.35); transform: scale(1); }
+        50% { box-shadow: 0 0 36px rgba(250,204,21,0.7), 0 0 72px rgba(205, 187, 152,0.55), 0 0 0 10px rgba(205, 187, 152,0); transform: scale(1.07); }
       }
       .roadmap-you-here-anchor { pointer-events: none; }
       .roadmap-you-here-ripples { position: absolute; left: 50%; top: 100%; margin-top: 6px; width: 0; height: 0; pointer-events: none; z-index: 0; }
       .roadmap-you-here-ripples span {
         position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin-left: -48px; margin-top: -48px;
-        border-radius: 50%; border: 2px solid rgba(129,140,248,0.5);
+        border-radius: 50%; border: 2px solid rgba(205, 187, 152,0.5);
         animation: roadmapYouRippleExpand 2.8s ease-out infinite;
         transform-origin: center center;
       }
-      .roadmap-you-here-ripples span:nth-child(2) { animation-delay: 0.85s; border-color: rgba(99,102,241,0.38); }
-      .roadmap-you-here-ripples span:nth-child(3) { animation-delay: 1.7s; border-color: rgba(59,130,246,0.32); }
+      .roadmap-you-here-ripples span:nth-child(2) { animation-delay: 0.85s; border-color: rgba(205, 187, 152,0.38); }
+      .roadmap-you-here-ripples span:nth-child(3) { animation-delay: 1.7s; border-color: rgba(205, 187, 152,0.32); }
       .roadmap-target-node-ring {
         width: 40px; height: 40px; border-radius: 50%;
-        background: linear-gradient(135deg, #fbbf24, #3b82f6, #6366f1, #a855f7);
+        background: linear-gradient(135deg, #fbbf24, #CDBB98, #CDBB98, #a855f7);
         padding: 3px; box-sizing: border-box;
         animation: roadmapTargetGoalPulse 2.5s ease-in-out infinite;
         display: grid; place-items: center;
@@ -535,14 +535,14 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       }
       .roadmap-cta-apply {
         transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), box-shadow 0.24s ease, filter 0.24s ease !important;
-        background: linear-gradient(135deg, #047857, #10b981 38%, #0d9488 72%, #2563eb) !important;
+        background: linear-gradient(135deg, #047857, #10b981 38%, #0d9488 72%, #BBA780) !important;
         border: none !important;
-        box-shadow: 0 10px 36px rgba(16,185,129,0.38), 0 0 28px rgba(37,99,235,0.2) !important;
+        box-shadow: 0 10px 36px rgba(16,185,129,0.38), 0 0 28px rgba(205, 187, 152,0.2) !important;
       }
       .roadmap-cta-apply:hover {
         transform: scale(1.055) translateY(-3px) !important;
         filter: brightness(1.08) !important;
-        box-shadow: 0 16px 52px rgba(16,185,129,0.48), 0 0 48px rgba(59,130,246,0.32) !important;
+        box-shadow: 0 16px 52px rgba(16,185,129,0.48), 0 0 48px rgba(205, 187, 152,0.32) !important;
       }
       .roadmap-cta-apply:active { transform: scale(1.02) translateY(-1px) !important; }
       @keyframes roadmapPercentPop { 0% { transform: scale(0.92); opacity: 0.6; } 55% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
@@ -551,8 +551,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       @keyframes roadmapToastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes roadmapProgressGlow {
         0%, 100% { text-shadow: none; filter: brightness(1); }
-        35% { text-shadow: 0 0 16px rgba(147,197,253,0.95), 0 0 36px rgba(99,102,241,0.55); filter: brightness(1.14); }
-        70% { text-shadow: 0 0 10px rgba(129,140,248,0.65); filter: brightness(1.06); }
+        35% { text-shadow: 0 0 16px rgba(205, 187, 152,0.95), 0 0 36px rgba(205, 187, 152,0.55); filter: brightness(1.14); }
+        70% { text-shadow: 0 0 10px rgba(205, 187, 152,0.65); filter: brightness(1.06); }
       }
       @keyframes roadmapDeltaFloat {
         0% { opacity: 0; transform: translateY(8px) scale(0.92); }
@@ -611,17 +611,17 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         font-size: clamp(17px, 4vw, 20px);
         font-weight: 800;
         line-height: 1.45;
-        color: #f8fafc;
-        background: linear-gradient(145deg, rgba(16,185,129,0.22), rgba(59,130,246,0.18), rgba(99,102,241,0.12));
-        border: 1px solid rgba(129,140,248,0.45);
-        box-shadow: 0 0 60px rgba(99,102,241,0.35), 0 24px 64px rgba(0,0,0,0.45);
+        color: #F4F1EB;
+        background: linear-gradient(145deg, rgba(16,185,129,0.22), rgba(205, 187, 152,0.18), rgba(205, 187, 152,0.12));
+        border: 1px solid rgba(205, 187, 152,0.45);
+        box-shadow: 0 0 60px rgba(205, 187, 152,0.35), 0 24px 64px rgba(0,0,0,0.45);
         animation: roadmapSuccessMsgIn 0.5s cubic-bezier(0.22,1,0.36,1) forwards;
         pointer-events: none;
       }
       @keyframes roadmapFocusBlockComplete {
-        0% { transform: scale(1) translateY(0); box-shadow: 0 0 0 0 rgba(99,102,241,0); }
-        42% { transform: scale(1.032) translateY(-8px); box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 48px rgba(99,102,241,0.35); }
-        100% { transform: scale(1) translateY(0); box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+        0% { transform: scale(1) translateY(0); box-shadow: 0 0 0 0 rgba(205, 187, 152,0); }
+        42% { transform: scale(1.032) translateY(-8px); box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 48px rgba(205, 187, 152,0.35); }
+        100% { transform: scale(1) translateY(0); box-shadow: 0 0 0 0 rgba(205, 187, 152,0); }
       }
       .roadmap-today-focus-complete {
         animation: roadmapFocusBlockComplete 0.72s cubic-bezier(0.34,1.2,0.64,1);
@@ -648,8 +648,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         margin-left: -70vmax;
         margin-top: -70vmax;
         border-radius: 50%;
-        border: 1px solid rgba(129,140,248,0.28);
-        box-shadow: 0 0 60px rgba(52,211,153,0.12), inset 0 0 40px rgba(99,102,241,0.08);
+        border: 1px solid rgba(205, 187, 152,0.28);
+        box-shadow: 0 0 60px rgba(52,211,153,0.12), inset 0 0 40px rgba(205, 187, 152,0.08);
         animation: roadmapScreenRippleRing 1.15s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
       }
       .roadmap-screen-ripple span:nth-child(2) {
@@ -674,8 +674,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         padding: 12px 18px 14px;
         border-radius: 14px;
         background: linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,27,75,0.92));
-        border: 1px solid rgba(129,140,248,0.38);
-        box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 36px rgba(99,102,241,0.25);
+        border: 1px solid rgba(205, 187, 152,0.38);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 36px rgba(205, 187, 152,0.25);
         font-family: var(--font-sans);
         text-align: center;
         pointer-events: none;
@@ -716,7 +716,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         border-radius: 999px;
         text-align: right;
         pointer-events: none;
-        background: linear-gradient(135deg, rgba(16,185,129,0.38), rgba(59,130,246,0.3));
+        background: linear-gradient(135deg, rgba(16,185,129,0.38), rgba(205, 187, 152,0.3));
         border: 1px solid rgba(110,231,183,0.35);
         box-shadow: 0 0 22px rgba(52,211,153,0.22), 0 10px 28px rgba(0,0,0,0.4);
         animation: roadmapFocusXpPillIn 0.48s cubic-bezier(0.22,1,0.36,1) forwards;
@@ -740,11 +740,11 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         color: #a5f3fc;
         margin-top: 3px;
         line-height: 1.35;
-        text-shadow: 0 0 10px rgba(34,211,238,0.25);
+        text-shadow: 0 0 10px rgba(205, 187, 152,0.25);
       }
       @keyframes roadmapProgressAlivePulse {
-        0%, 100% { filter: brightness(1); text-shadow: 0 0 6px rgba(147,197,253,0.12); }
-        50% { filter: brightness(1.1); text-shadow: 0 0 18px rgba(147,197,253,0.42), 0 0 28px rgba(99,102,241,0.2); }
+        0%, 100% { filter: brightness(1); text-shadow: 0 0 6px rgba(205, 187, 152,0.12); }
+        50% { filter: brightness(1.1); text-shadow: 0 0 18px rgba(205, 187, 152,0.42), 0 0 28px rgba(205, 187, 152,0.2); }
       }
       @keyframes roadmapStreakPlusFloat {
         0% { opacity: 0; transform: translateY(6px) scale(0.85); }
@@ -785,7 +785,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       }
       .roadmap-daily-done-btn:hover {
         transform: scale(1.03) !important;
-        box-shadow: 0 8px 28px rgba(99,102,241,0.35) !important;
+        box-shadow: 0 8px 28px rgba(205, 187, 152,0.35) !important;
         filter: brightness(1.05) !important;
       }
       .roadmap-celebrate-cta {
@@ -809,7 +809,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         transform: scale(1.012) !important;
       }
       @keyframes roadmapNodeCompleteBurst {
-        0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65), 0 0 24px rgba(99,102,241,0.5); transform: scale(1); }
+        0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65), 0 0 24px rgba(205, 187, 152,0.5); transform: scale(1); }
         45% { box-shadow: 0 0 0 14px rgba(16,185,129,0), 0 0 48px rgba(52,211,153,0.85); transform: scale(1.18); }
         100% { box-shadow: 0 0 14px rgba(16,185,129,0.35); transform: scale(1); }
       }
@@ -850,8 +850,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         .roadmap-focus-xp-pill { animation: none !important; opacity: 1 !important; transform: none !important; }
       }
       @keyframes roadmapFocusCtaPulse {
-        0%, 100% { box-shadow: 0 0 28px rgba(99,102,241,0.45), 0 0 56px rgba(59,130,246,0.22), 0 4px 24px rgba(0,0,0,0.35); }
-        50% { box-shadow: 0 0 40px rgba(129,140,248,0.55), 0 0 72px rgba(16,185,129,0.18), 0 8px 32px rgba(0,0,0,0.28); }
+        0%, 100% { box-shadow: 0 0 28px rgba(205, 187, 152,0.45), 0 0 56px rgba(205, 187, 152,0.22), 0 4px 24px rgba(0,0,0,0.35); }
+        50% { box-shadow: 0 0 40px rgba(205, 187, 152,0.55), 0 0 72px rgba(16,185,129,0.18), 0 8px 32px rgba(0,0,0,0.28); }
       }
       .roadmap-focus-forward-cta {
         position: relative;
@@ -1481,7 +1481,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       });
     } else if (isJourneyCurrent) {
       Object.assign(dot, {
-        background: "linear-gradient(135deg, #3b82f6, #6366f1)",
+        background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
         animation: pulseComplete
           ? "roadmapNodeCompleteBurst 1.05s ease-out 1, roadmapActiveNodePulse 2.2s ease-in-out 1.1s infinite"
           : "roadmapActiveNodePulse 2.2s ease-in-out infinite",
@@ -1519,7 +1519,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
           animationDelay: `${i * 0.06}s`,
           transform: isJourneyCurrent && isHovered ? "scale(1.08)" : "scale(1)",
           transition: "transform 0.22s ease",
-          filter: isJourneyCurrent && isHovered ? "brightness(1.12) drop-shadow(0 0 16px rgba(99,102,241,0.85))" : "none",
+          filter: isJourneyCurrent && isHovered ? "brightness(1.12) drop-shadow(0 0 16px rgba(205, 187, 152,0.85))" : "none",
         }}
       >
         <div
@@ -1578,7 +1578,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
         : "rgba(148,163,184,0.25)";
     const bg = isDone ? "rgba(16,185,129,0.06)" : "rgba(255,255,255,0.03)";
     const glow = isJourneyCurrent
-      ? "0 0 0 2px rgba(199,210,254,0.75), 0 0 60px rgba(99,102,241,0.62), 0 0 120px rgba(59,130,246,0.35), 0 16px 48px rgba(0,0,0,0.4)"
+      ? "0 0 0 2px rgba(199,210,254,0.75), 0 0 60px rgba(205, 187, 152,0.62), 0 0 120px rgba(205, 187, 152,0.35), 0 16px 48px rgba(0,0,0,0.4)"
       : "none";
     const widthStyle = rowLayout ? { width: 268, maxWidth: 268 } : { width: "100%", maxWidth: "100%" };
     const parsed = parseRoadmapStepDescription(step.description);
@@ -1613,14 +1613,14 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
       letterSpacing: "0.1em",
       fontWeight: 600,
       fontFamily: "var(--font-sans)",
-      color: "#64748b",
+      color: "#A5ABB4",
       marginBottom: 8,
     };
     const sectionValue = {
       fontSize: 13,
       fontWeight: 600,
       lineHeight: 1.85,
-      color: futureJourney && !isFocused ? "#94a3b8" : "#cbd5e1",
+      color: futureJourney && !isFocused ? "#B5B9C1" : "#cbd5e1",
       fontFamily: "var(--font-sans)",
     };
 
@@ -1642,12 +1642,12 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               marginBottom: idx === step.steps.length - 1 ? 0 : 8,
               padding: "8px 10px",
               borderRadius: 10,
-              border: "1px solid rgba(99,102,241,0.14)",
+              border: "1px solid rgba(205, 187, 152,0.14)",
               background: "rgba(255,255,255,0.02)",
               opacity: isLockedNode ? 0.45 : 1,
             }}
           >
-            <span style={{ color: "#818cf8", fontWeight: 800, fontSize: 12 }}>{idx + 1}.</span>
+            <span style={{ color: "#CDBB98", fontWeight: 800, fontSize: 12 }}>{idx + 1}.</span>
             <span style={{ ...sectionValue, fontSize: 12 }}>{String(line || "").trim()}</span>
           </div>
         ))}
@@ -1669,7 +1669,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                 marginBottom: kind === "apply" ? 0 : 8,
                 padding: "8px 10px",
                 borderRadius: 10,
-                border: "1px solid rgba(99,102,241,0.14)",
+                border: "1px solid rgba(205, 187, 152,0.14)",
                 background: ldone ? "rgba(16,185,129,0.05)" : "rgba(255,255,255,0.02)",
                 opacity: ldone ? 0.45 : isJourneyCurrent ? 1 : 0.38,
                 transition: "opacity 0.25s ease",
@@ -1687,7 +1687,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                   placeItems: "center",
                   fontSize: 10,
                   fontWeight: 800,
-                  border: ldone ? "2px solid #10b981" : "2px solid rgba(129,140,248,0.4)",
+                  border: ldone ? "2px solid #10b981" : "2px solid rgba(205, 187, 152,0.4)",
                   background: ldone ? "rgba(16,185,129,0.15)" : "transparent",
                   color: ldone ? "#34d399" : "transparent",
                 }}
@@ -1701,7 +1701,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                     fontSize: 9,
                     fontWeight: 800,
                     letterSpacing: "0.08em",
-                    color: "#818cf8",
+                    color: "#CDBB98",
                     marginBottom: 4,
                   }}
                 >
@@ -1815,8 +1815,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                 letterSpacing: "0.12em",
                 fontFamily: "var(--font-sans)",
                 color: "#e0e7ff",
-                background: "linear-gradient(135deg, rgba(79,70,229,0.95), rgba(59,130,246,0.92))",
-                border: "1px solid rgba(165,180,252,0.55)",
+                background: "linear-gradient(135deg, rgba(205, 187, 152,0.95), rgba(205, 187, 152,0.92))",
+                border: "1px solid rgba(205, 187, 152,0.55)",
                 animation: "roadmapNextBadgePulse 2.4s ease-in-out infinite",
                 whiteSpace: "nowrap",
                 pointerEvents: "none",
@@ -1830,7 +1830,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               fontWeight: 700,
               fontFamily: "var(--font-sans)",
               fontSize: 15,
-              color: futureJourney && !isFocused ? "#94a3b8" : "#f1f5f9",
+              color: futureJourney && !isFocused ? "#B5B9C1" : "#F4F1EB",
               marginBottom: 14,
               lineHeight: 1.45,
             }}
@@ -1839,7 +1839,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
           </div>
           {progressEngineEnabled ? (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 12 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: isCompletedNode ? "#86efac" : isActiveNode ? "#93c5fd" : "#94a3b8" }}>
+              <div style={{ fontSize: 12, fontWeight: 800, color: isCompletedNode ? "#86efac" : isActiveNode ? "#CDBB98" : "#B5B9C1" }}>
                 {statusIcon} {statusLabel}
               </div>
               <div
@@ -1861,7 +1861,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               <p
                 style={{
                   fontSize: 12,
-                  color: "#94a3b8",
+                  color: "#B5B9C1",
                   margin: "0 0 10px",
                   lineHeight: 1.45,
                   overflow: "hidden",
@@ -1943,9 +1943,9 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       marginBottom: 4,
                       padding: "8px 14px",
                       borderRadius: 8,
-                      border: "1px solid rgba(99,102,241,0.35)",
-                      background: "rgba(99,102,241,0.12)",
-                      color: "#c7d2fe",
+                      border: "1px solid rgba(205, 187, 152,0.35)",
+                      background: "rgba(205, 187, 152,0.12)",
+                      color: "#D6D4CE",
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: "pointer",
@@ -1986,9 +1986,9 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       marginBottom: 4,
                       padding: "8px 14px",
                       borderRadius: 8,
-                      border: "1px solid rgba(99,102,241,0.35)",
-                      background: "rgba(99,102,241,0.12)",
-                      color: "#c7d2fe",
+                      border: "1px solid rgba(205, 187, 152,0.35)",
+                      background: "rgba(205, 187, 152,0.12)",
+                      color: "#D6D4CE",
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: "pointer",
@@ -2023,7 +2023,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                   gap: 6,
                   alignSelf: "flex-start",
                   fontFamily: "var(--font-sans)",
-                  color: "#94a3b8",
+                  color: "#B5B9C1",
                 }}
               >
                 <ChevronUp size={14} aria-hidden />
@@ -2051,7 +2051,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       opacity: isLockedNode ? 0.55 : 1,
                     }}
                   />
-                  <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 10, lineHeight: 1.45 }}>
+                  <div style={{ fontSize: 11, color: "#B5B9C1", marginBottom: 10, lineHeight: 1.45 }}>
                     {lang === "TR"
                       ? `Tamamlarsan skor: ${liveInterviewScore} → ${Math.min(100, liveInterviewScore + (step.score_impact || 0))} (+${step.score_impact || 0})`
                       : `Complete this → your score: ${liveInterviewScore} → ${Math.min(100, liveInterviewScore + (step.score_impact || 0))} (+${step.score_impact || 0})`}
@@ -2183,15 +2183,15 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
             width: "100%",
             padding: 22,
             borderRadius: 18,
-            background: "linear-gradient(135deg, rgba(16,185,129,0.18), rgba(59,130,246,0.26), rgba(99,102,241,0.16))",
-            border: "1px solid rgba(129,140,248,0.45)",
+            background: "linear-gradient(135deg, rgba(16,185,129,0.18), rgba(205, 187, 152,0.26), rgba(205, 187, 152,0.16))",
+            border: "1px solid rgba(205, 187, 152,0.45)",
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
-            boxShadow: isHovered ? "0 14px 40px rgba(0,0,0,0.5), 0 0 48px rgba(99,102,241,0.3)" : "0 0 36px rgba(99,102,241,0.25), inset 0 0 14px rgba(255,255,255,0.05)",
+            boxShadow: isHovered ? "0 14px 40px rgba(0,0,0,0.5), 0 0 48px rgba(205, 187, 152,0.3)" : "0 0 36px rgba(205, 187, 152,0.25), inset 0 0 14px rgba(255,255,255,0.05)",
           }}
         >
           <div style={{ fontSize: 20, marginBottom: 6, lineHeight: 1, filter: "drop-shadow(0 0 8px rgba(250,204,21,0.5))" }}>★</div>
-          <div style={{ fontWeight: 800, fontFamily: "var(--font-sans)", fontSize: 17, color: "#f8fafc", marginBottom: 8, letterSpacing: "0.06em" }}>
+          <div style={{ fontWeight: 800, fontFamily: "var(--font-sans)", fontSize: 17, color: "#F4F1EB", marginBottom: 8, letterSpacing: "0.06em" }}>
             {lang === "TR" ? "HEDEF ROL" : "TARGET ROLE"}
           </div>
           <div style={{ color: "#e2e8f0", fontSize: 13, lineHeight: 1.6, fontFamily: "var(--font-sans)" }}>
@@ -2367,7 +2367,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
           [effectiveRole, effectiveSeniority].filter(Boolean).join(" · ") ||
           (lang === "TR" ? "Hedef rol" : "Target role"),
         fill: "rgba(30,27,64,0.94)",
-        stroke: "rgba(167,139,250,0.75)",
+        stroke: "rgba(205, 187, 152,0.75)",
         cardFilterId: "hirefit-card-glow-target-card",
       });
     }
@@ -2470,12 +2470,12 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
   return (
     <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 20px 56px", minHeight: "calc(100vh - 80px)" }}>
       <header style={{ marginBottom: isMobile ? 22 : 28, textAlign: isMobile ? "left" : "center" }}>
-        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(26px, 4vw, 40px)", fontWeight: 800, letterSpacing: "-0.03em", color: "#f1f5f9", marginBottom: 8 }}>
+        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(26px, 4vw, 40px)", fontWeight: 800, letterSpacing: "-0.03em", color: "#F4F1EB", marginBottom: 8 }}>
           {t.careerJourneyTitle}
         </h1>
-        <p style={{ fontSize: "clamp(15px, 2vw, 18px)", fontWeight: 600, color: "#93c5fd", marginBottom: isMobile ? 0 : 10, fontFamily: "var(--font-sans)" }}>{roleLine}</p>
+        <p style={{ fontSize: "clamp(15px, 2vw, 18px)", fontWeight: 600, color: "#CDBB98", marginBottom: isMobile ? 0 : 10, fontFamily: "var(--font-sans)" }}>{roleLine}</p>
         {!isMobile ? (
-          <p style={{ fontSize: 14, color: "#64748b", lineHeight: 1.65, maxWidth: 560, margin: "0 auto", fontFamily: "var(--font-sans)" }}>{t.careerJourneyBlurb}</p>
+          <p style={{ fontSize: 14, color: "#A5ABB4", lineHeight: 1.65, maxWidth: 560, margin: "0 auto", fontFamily: "var(--font-sans)" }}>{t.careerJourneyBlurb}</p>
         ) : null}
       </header>
 
@@ -2497,7 +2497,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               fontWeight: 800,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#64748b",
+              color: "#A5ABB4",
               fontFamily: "var(--font-sans)",
               margin: "0 0 16px",
             }}
@@ -2516,10 +2516,10 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                     : "clamp(28px, 5vw, 42px) clamp(22px, 4vw, 38px)",
                   borderRadius: 22,
                   background:
-                    "radial-gradient(ellipse 120% 90% at 50% -30%, rgba(99,102,241,0.45), transparent 50%), linear-gradient(168deg, rgba(15,23,42,0.97), rgba(30,27,75,0.92))",
-                  border: "1px solid rgba(186,198,255,0.45)",
+                    "radial-gradient(ellipse 120% 90% at 50% -30%, rgba(205, 187, 152,0.45), transparent 50%), linear-gradient(168deg, rgba(15,23,42,0.97), rgba(30,27,75,0.92))",
+                  border: "1px solid rgba(205, 187, 152,0.45)",
                   boxShadow:
-                    "0 0 0 1px rgba(99,102,241,0.2), 0 28px 90px rgba(0,0,0,0.55), 0 0 100px rgba(99,102,241,0.18)",
+                    "0 0 0 1px rgba(205, 187, 152,0.2), 0 28px 90px rgba(0,0,0,0.55), 0 0 100px rgba(205, 187, 152,0.18)",
                   transition: "transform 0.28s ease, box-shadow 0.28s ease",
                 }}
               >
@@ -2608,8 +2608,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                           marginTop: 2,
                           display: "grid",
                           placeItems: "center",
-                          border: focusTaskSuccess ? "2px solid #10b981" : "2px solid rgba(129,140,248,0.65)",
-                          background: focusTaskSuccess ? "rgba(16,185,129,0.22)" : "rgba(99,102,241,0.2)",
+                          border: focusTaskSuccess ? "2px solid #10b981" : "2px solid rgba(205, 187, 152,0.65)",
+                          background: focusTaskSuccess ? "rgba(16,185,129,0.22)" : "rgba(205, 187, 152,0.2)",
                           transition: "all 0.28s ease",
                         }}
                       >
@@ -2618,7 +2618,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                         ) : focusTaskSubmitting ? (
                           <Loader2 size={18} color="#a5b4fc" style={{ animation: "spin 0.75s linear infinite" }} />
                         ) : (
-                          <span style={{ width: 10, height: 10, borderRadius: 3, background: "rgba(165,180,252,0.95)" }} />
+                          <span style={{ width: 10, height: 10, borderRadius: 3, background: "rgba(205, 187, 152,0.95)" }} />
                         )}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
@@ -2627,7 +2627,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                             margin: 0,
                             fontSize: "clamp(18px, 4.2vw, 24px)",
                             fontWeight: 800,
-                            color: "#f8fafc",
+                            color: "#F4F1EB",
                             lineHeight: 1.4,
                             fontFamily: "var(--font-sans)",
                           }}
@@ -2747,7 +2747,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                               margin: "10px 0 0",
                               fontSize: 14,
                               fontWeight: 600,
-                              color: "#94a3b8",
+                              color: "#B5B9C1",
                               fontFamily: "var(--font-sans)",
                             }}
                           >
@@ -2759,7 +2759,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                             style={{
                               marginTop: 14,
                               paddingTop: 14,
-                              borderTop: "1px solid rgba(129,140,248,0.2)",
+                              borderTop: "1px solid rgba(205, 187, 152,0.2)",
                             }}
                           >
                             <label
@@ -2769,7 +2769,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                                 fontSize: 10,
                                 fontWeight: 800,
                                 letterSpacing: "0.14em",
-                                color: "#94a3b8",
+                                color: "#B5B9C1",
                                 marginBottom: 8,
                                 fontFamily: "var(--font-sans)",
                               }}
@@ -2795,7 +2795,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                                   minWidth: 0,
                                   padding: "12px 14px",
                                   borderRadius: 10,
-                                  border: "1px solid rgba(129,140,248,0.35)",
+                                  border: "1px solid rgba(205, 187, 152,0.35)",
                                   background: "rgba(15,23,42,0.75)",
                                   color: "#e2e8f0",
                                   fontSize: 14,
@@ -2828,7 +2828,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                                   padding: 0,
                                   border: "none",
                                   background: "none",
-                                  color: "#94a3b8",
+                                  color: "#B5B9C1",
                                   fontSize: 12,
                                   fontWeight: 600,
                                   cursor: "pointer",
@@ -2890,7 +2890,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       padding: "12px 14px",
                       borderRadius: 12,
                       background: "rgba(15,23,42,0.45)",
-                      border: "1px solid rgba(99,102,241,0.22)",
+                      border: "1px solid rgba(205, 187, 152,0.22)",
                       textAlign: "left",
                     }}
                   >
@@ -2899,7 +2899,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                         fontSize: 10,
                         fontWeight: 800,
                         letterSpacing: "0.16em",
-                        color: "#818cf8",
+                        color: "#CDBB98",
                         marginBottom: 6,
                         fontFamily: "var(--font-sans)",
                       }}
@@ -2918,7 +2918,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                   marginBottom: retentionTotal > 0 ? 20 : 0,
                   padding: "20px 22px",
                   borderRadius: 18,
-                  background: "linear-gradient(145deg, rgba(16,185,129,0.14), rgba(59,130,246,0.08))",
+                  background: "linear-gradient(145deg, rgba(16,185,129,0.14), rgba(205, 187, 152,0.08))",
                   border: "1px solid rgba(52,211,153,0.35)",
                   fontSize: 15,
                   fontWeight: 700,
@@ -2937,8 +2937,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               style={{
                 padding: "14px 14px 16px",
                 borderRadius: 16,
-                background: "linear-gradient(135deg, rgba(79,70,229,0.12), rgba(59,130,246,0.05))",
-                border: "1px solid rgba(129,140,248,0.22)",
+                background: "linear-gradient(135deg, rgba(205, 187, 152,0.12), rgba(205, 187, 152,0.05))",
+                border: "1px solid rgba(205, 187, 152,0.22)",
               }}
             >
               <div
@@ -2957,7 +2957,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                     padding: "12px 14px",
                     borderRadius: 12,
                     background: "rgba(15,23,42,0.5)",
-                    border: "1px solid rgba(99,102,241,0.22)",
+                    border: "1px solid rgba(205, 187, 152,0.22)",
                     textAlign: "center",
                   }}
                 >
@@ -2966,7 +2966,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       fontSize: 9,
                       fontWeight: 800,
                       letterSpacing: "0.14em",
-                      color: "#64748b",
+                      color: "#A5ABB4",
                       marginBottom: 6,
                       fontFamily: "var(--font-sans)",
                     }}
@@ -2987,7 +2987,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       style={{
                         fontSize: "clamp(22px, 4vw, 28px)",
                         fontWeight: 800,
-                        color: "#93c5fd",
+                        color: "#CDBB98",
                         display: "inline-block",
                         animation:
                           retentionProgressPercent > 0
@@ -3027,7 +3027,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       fontSize: 9,
                       fontWeight: 800,
                       letterSpacing: "0.14em",
-                      color: "#64748b",
+                      color: "#A5ABB4",
                       marginBottom: 6,
                       fontFamily: "var(--font-sans)",
                     }}
@@ -3078,7 +3078,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       fontSize: 9,
                       fontWeight: 800,
                       letterSpacing: "0.14em",
-                      color: "#64748b",
+                      color: "#A5ABB4",
                       marginBottom: 6,
                       fontFamily: "var(--font-sans)",
                     }}
@@ -3143,7 +3143,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
             >
               {lang === "TR" ? "YOLCULUK HARİTASI" : "BACKGROUND JOURNEY"}
             </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "#64748b", fontFamily: "var(--font-sans)" }}>{exportRoleHeadline}</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#A5ABB4", fontFamily: "var(--font-sans)" }}>{exportRoleHeadline}</div>
           </div>
 
           <div
@@ -3216,9 +3216,9 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                 >
                   <defs>
                     <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#3b82f6" />
+                      <stop offset="0%" stopColor="#CDBB98" />
                       <stop offset="52%" stopColor="#4f46e5" />
-                      <stop offset="100%" stopColor="#6366f1" />
+                      <stop offset="100%" stopColor="#CDBB98" />
                     </linearGradient>
                     <filter id={glowFilterId} x="-50%" y="-50%" width="200%" height="200%">
                       <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="blur" />
@@ -3281,7 +3281,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       padding: "12px 22px",
                       borderRadius: 14,
                       background: "linear-gradient(165deg, rgba(30,27,75,0.96), rgba(15,23,42,0.98))",
-                      border: "1px solid rgba(186,198,255,0.55)",
+                      border: "1px solid rgba(205, 187, 152,0.55)",
                       fontSize: 14,
                       fontWeight: 800,
                       letterSpacing: "0.06em",
@@ -3344,7 +3344,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
             padding: "44px 32px",
             borderRadius: 22,
             background: "linear-gradient(165deg, rgba(15,23,42,0.6), rgba(15,23,42,0.25))",
-            border: "1px solid rgba(99,102,241,0.15)",
+            border: "1px solid rgba(205, 187, 152,0.15)",
             marginBottom: 36,
             textAlign: "center",
             maxWidth: 520,
@@ -3365,7 +3365,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
           >
             {lang === "TR" ? "Kariyer yol haritanızı saniyeler içinde oluşturun" : "Generate your career roadmap in seconds"}
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 15, lineHeight: 1.65, fontFamily: "var(--font-sans)", marginBottom: 24 }}>
+          <p style={{ color: "#B5B9C1", fontSize: 15, lineHeight: 1.65, fontFamily: "var(--font-sans)", marginBottom: 24 }}>
             {t.roadmapPageEmpty}
           </p>
           <button
@@ -3435,8 +3435,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
             zIndex: 3000,
             padding: "14px 22px",
             borderRadius: 14,
-            background: "linear-gradient(135deg, rgba(16,185,129,0.95), rgba(59,130,246,0.88))",
-            color: "#f8fafc",
+            background: "linear-gradient(135deg, rgba(16,185,129,0.95), rgba(205, 187, 152,0.88))",
+            color: "#F4F1EB",
             fontSize: 14,
             fontWeight: 700,
             fontFamily: "var(--font-sans)",
@@ -3479,8 +3479,8 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
               borderRadius: 20,
               padding: "28px 26px",
               background: "linear-gradient(165deg, #0f172a, #0c1222)",
-              border: "1px solid rgba(129,140,248,0.35)",
-              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 48px rgba(99,102,241,0.15)",
+              border: "1px solid rgba(205, 187, 152,0.35)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 48px rgba(205, 187, 152,0.15)",
             }}
           >
             {shareModalMode === "growth" && growthShareSnapshot ? (
@@ -3491,14 +3491,14 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                     fontFamily: "var(--font-display)",
                     fontSize: 22,
                     fontWeight: 800,
-                    color: "#f8fafc",
+                    color: "#F4F1EB",
                     margin: "0 0 12px",
                     lineHeight: 1.25,
                   }}
                 >
                   {lang === "TR" ? "🚀 Çoğu adayın önündesin" : "You're ahead of most candidates 🚀"}
                 </h2>
-                <p style={{ fontSize: 14, color: "#94a3b8", lineHeight: 1.6, fontFamily: "var(--font-sans)", marginBottom: 22 }}>
+                <p style={{ fontSize: 14, color: "#B5B9C1", lineHeight: 1.6, fontFamily: "var(--font-sans)", marginBottom: 22 }}>
                   {lang === "TR" ? "Kariyer yolunu inşa etmeye başladın." : "You've started building your career path."}
                 </p>
                 {shareFeedback ? (
@@ -3571,7 +3571,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       padding: "10px",
                       border: "none",
                       background: "transparent",
-                      color: "#64748b",
+                      color: "#A5ABB4",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -3590,14 +3590,14 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                     fontFamily: "var(--font-display)",
                     fontSize: 22,
                     fontWeight: 800,
-                    color: "#f8fafc",
+                    color: "#F4F1EB",
                     margin: "0 0 12px",
                     lineHeight: 1.25,
                   }}
                 >
                   {lang === "TR" ? "🚀 Kariyer yolun hazır" : "🚀 Your Career Path is Ready"}
                 </h2>
-                <p style={{ fontSize: 14, color: "#94a3b8", lineHeight: 1.6, fontFamily: "var(--font-sans)", marginBottom: 22 }}>
+                <p style={{ fontSize: 14, color: "#B5B9C1", lineHeight: 1.6, fontFamily: "var(--font-sans)", marginBottom: 22 }}>
                   {lang === "TR"
                     ? "Yol haritanızı paylaşın ve gelişim yolculuğunuzu gösterin."
                     : "Share your roadmap and show your journey."}
@@ -3726,7 +3726,7 @@ export default function RoadmapPage({ navigate, lang, t, learningPlan, roleType,
                       padding: "10px",
                       border: "none",
                       background: "transparent",
-                      color: "#64748b",
+                      color: "#A5ABB4",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",

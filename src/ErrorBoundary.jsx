@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component {
           }}
         >
           <div style={{ fontSize: 18, fontWeight: 800 }}>Something went wrong.</div>
-          <div style={{ fontSize: 14, color: "#94a3b8", textAlign: "center", maxWidth: 420 }}>
+          <div style={{ fontSize: 14, color: "#B5B9C1", textAlign: "center", maxWidth: 420 }}>
             Refresh the page. If it keeps happening, try again in a few minutes.
           </div>
           <button
@@ -43,8 +43,8 @@ export class ErrorBoundary extends Component {
               padding: "10px 16px",
               borderRadius: 10,
               border: "none",
-              background: "#6366f1",
-              color: "#fff",
+              background: "#CDBB98",
+              color: "#0B0D10",
               fontWeight: 700,
               cursor: "pointer",
             }}

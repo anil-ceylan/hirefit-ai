@@ -18,13 +18,14 @@ import supabase, {
 } from "./supabaseClient";
 import {
   TrustSection,
-  ProductPreviewSection,
   HowItWorksSection,
   DecisionEngineExplainedSection,
   BeforeAfterSection,
   HiringLogicQaSection,
   YourNextMovePanel,
 } from "./HireFitSections";
+import { PublicProductDemo, IntelligenceFlow, AudienceSection } from "./components/landing/ProductExperience.jsx";
+import "./styles/hirefit-experience.css";
 import { Link, useNavigate, useLocation, Outlet, useOutletContext } from "react-router-dom";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -168,14 +169,14 @@ function normalizeCareerConfidence(value) {
 }
 
 const SECTOR_CHIP_THEME = {
-  "Auto-detect": { dot: "#a78bfa", ring: "rgba(167,139,250,0.7)", bg: "rgba(167,139,250,0.16)" },
-  "Tech / Startup": { dot: "#38bdf8", ring: "rgba(56,189,248,0.7)", bg: "rgba(56,189,248,0.14)" },
-  Consulting: { dot: "#818cf8", ring: "rgba(129,140,248,0.7)", bg: "rgba(129,140,248,0.14)" },
+  "Auto-detect": { dot: "#CDBB98", ring: "rgba(205, 187, 152,0.7)", bg: "rgba(205, 187, 152,0.16)" },
+  "Tech / Startup": { dot: "#CDBB98", ring: "rgba(205, 187, 152,0.7)", bg: "rgba(205, 187, 152,0.14)" },
+  Consulting: { dot: "#CDBB98", ring: "rgba(205, 187, 152,0.7)", bg: "rgba(205, 187, 152,0.14)" },
   Finance: { dot: "#34d399", ring: "rgba(52,211,153,0.7)", bg: "rgba(52,211,153,0.14)" },
   "FMCG / Retail": { dot: "#f472b6", ring: "rgba(244,114,182,0.7)", bg: "rgba(244,114,182,0.14)" },
   Healthcare: { dot: "#2dd4bf", ring: "rgba(45,212,191,0.7)", bg: "rgba(45,212,191,0.14)" },
-  Government: { dot: "#94a3b8", ring: "rgba(148,163,184,0.75)", bg: "rgba(148,163,184,0.12)" },
-  "Telecom / Hardware": { dot: "#22d3ee", ring: "rgba(34,211,238,0.65)", bg: "rgba(34,211,238,0.12)" },
+  Government: { dot: "#B5B9C1", ring: "rgba(148,163,184,0.75)", bg: "rgba(148,163,184,0.12)" },
+  "Telecom / Hardware": { dot: "#CDBB98", ring: "rgba(205, 187, 152,0.65)", bg: "rgba(205, 187, 152,0.12)" },
   "Product Design / UX": { dot: "#e879f9", ring: "rgba(232,121,249,0.65)", bg: "rgba(232,121,249,0.12)" },
 };
 
@@ -187,14 +188,14 @@ const RS = {
   bgElevated: "#1e293b",
   border: "rgba(255,255,255,0.1)",
   borderSubtle: "rgba(255,255,255,0.08)",
-  textPrimary: "#f8fafc",
-  textSecondary: "#94a3b8",
-  textMuted: "#64748b",
+  textPrimary: "#F4F1EB",
+  textSecondary: "#B5B9C1",
+  textMuted: "#A5ABB4",
   green: "#22c55e",
   amber: "#f59e0b",
   red: "#ff4d4f",
   redDim: "#fda4a6",
-  indigo: "#818cf8",
+  indigo: "#CDBB98",
   fontUi: "var(--font-sans)",
   fontMono: "var(--font-mono)",
 };
@@ -994,7 +995,7 @@ function RejectionRiskPanel({ score, lang }) {
     <div style={{ marginBottom: 16, padding: "14px 16px", background: risk.bg, border: `1px solid ${risk.border}`, borderRadius: 12 }}>
       <div style={{ fontSize: 10, fontWeight: 800, color: risk.color, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>{risk.title}</div>
       <div style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 800, color: risk.color, marginBottom: 6 }}>{risk.mainLine}</div>
-      <div style={{ fontSize: 12, color: "#94a3b8", lineHeight: 1.55 }}>{risk.sub}</div>
+      <div style={{ fontSize: 12, color: "#B5B9C1", lineHeight: 1.55 }}>{risk.sub}</div>
     </div>
   );
 }
@@ -1264,12 +1265,12 @@ const HF_HERO_WORD_REVEAL_MS = 420;
 function HeroStaggeredHeadline({ lang }) {
   const line1 =
     lang === "TR"
-      ? "Kariyerinde sonraki doğru adımı gör.".split(/\s+/).filter(Boolean)
-      : "See the right next move in your career.".split(/\s+/).filter(Boolean);
+      ? "Kariyerini şansa bırakma.".split(/\s+/).filter(Boolean)
+      : "Don’t leave your career to chance.".split(/\s+/).filter(Boolean);
   const line2 =
     lang === "TR"
-      ? "Rol yönünü, kanıt açıklarını ve en yüksek etkili hamleni netleştir.".split(/\s+/).filter(Boolean)
-      : "Clarify your role direction, proof gaps, and highest-impact next move.".split(/\s+/).filter(Boolean);
+      ? "Bir sonraki hamleni bil.".split(/\s+/).filter(Boolean)
+      : "Know your next move.".split(/\s+/).filter(Boolean);
   const totalWords = line1.length + line2.length;
   const pulseDelayMs = (totalWords - 1) * HF_HERO_WORD_DELAY_MS + HF_HERO_WORD_REVEAL_MS;
 
@@ -1422,14 +1423,14 @@ function AnalysisThinkingOverlay({ lang, loading, loadingMessage }) {
         />
         <div style={{ position: "relative" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 10, display: "grid", placeItems: "center", background: "rgba(99,102,241,0.2)", border: "1px solid rgba(129,140,248,0.35)" }}>
+            <div style={{ width: 36, height: 36, borderRadius: 10, display: "grid", placeItems: "center", background: "rgba(205, 187, 152,0.2)", border: "1px solid rgba(205, 187, 152,0.35)" }}>
               <Cpu size={18} color="#c4b5fd" />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: "#f1f5f9" }}>
+              <div style={{ fontSize: 14, fontWeight: 800, color: "#F4F1EB" }}>
                 {lang === "TR" ? "Analiz çalışıyor" : "Running analysis"}
               </div>
-              <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: "#B5B9C1", marginTop: 2 }}>
                 {loadingMessage || (lang === "TR" ? "Lütfen bu pencereyi kapatmadan bekleyin." : "Please keep this tab open.")}
               </div>
             </div>
@@ -1455,12 +1456,12 @@ function AnalysisThinkingOverlay({ lang, loading, loadingMessage }) {
                         <CheckCircle2 size={16} color="#34d399" />
                       </span>
                     ) : active ? (
-                      <Loader2 size={14} color="#a78bfa" style={{ animation: "spin 0.8s linear infinite" }} />
+                      <Loader2 size={14} color="#CDBB98" style={{ animation: "spin 0.8s linear infinite" }} />
                     ) : (
                       <div style={{ width: 8, height: 8, borderRadius: "50%", background: "rgba(148,163,184,0.35)" }} />
                     )}
                   </div>
-                  <div style={{ fontSize: 13, fontWeight: done || active ? 700 : 600, color: done ? "#a7f3d0" : active ? "#e9d5ff" : "#64748b" }}>{s.label}</div>
+                  <div style={{ fontSize: 13, fontWeight: done || active ? 700 : 600, color: done ? "#a7f3d0" : active ? "#e9d5ff" : "#A5ABB4" }}>{s.label}</div>
                 </div>
               );
             })}
@@ -1994,7 +1995,7 @@ function UnlockReportGateCard({
           <div style={{ fontSize: 12, fontWeight: 800, color: "#86efac", marginBottom: 5 }}>
             {tr ? "Bugünkü okuma" : "How you read today"}
           </div>
-          <div style={{ fontSize: 15, color: "#f8fafc", lineHeight: 1.35, fontWeight: 800, marginBottom: 6 }}>
+          <div style={{ fontSize: 15, color: "#F4F1EB", lineHeight: 1.35, fontWeight: 800, marginBottom: 6 }}>
             {roleProximityLabel(scoreNow, lang)}
           </div>
           <div style={{ fontSize: 13, color: "#bbf7d0", lineHeight: 1.4, fontWeight: 600 }}>
@@ -2021,7 +2022,7 @@ function UnlockReportGateCard({
           <div style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.45, fontWeight: 700 }}>
             {actionLineForUi}
           </div>
-          <div style={{ marginTop: 4, fontSize: 11, color: "#94a3b8", opacity: 0.8 }}>
+          <div style={{ marginTop: 4, fontSize: 11, color: "#B5B9C1", opacity: 0.8 }}>
             {tr ? "Recruiter somut satır ister." : "Recruiters want one concrete line."}
           </div>
           <button
@@ -2034,7 +2035,7 @@ function UnlockReportGateCard({
               padding: "10px 12px",
               borderRadius: 10,
               border: "none",
-              background: "linear-gradient(135deg, #3b82f6, #6366f1)",
+              background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
               color: "#fff",
               fontSize: 13,
               fontWeight: 800,
@@ -2043,7 +2044,7 @@ function UnlockReportGateCard({
               alignItems: "center",
               justifyContent: "center",
               gap: 8,
-              boxShadow: "0 8px 24px rgba(99,102,241,0.3)",
+              boxShadow: "0 8px 24px rgba(205, 187, 152,0.3)",
               opacity: previewFixBusy ? 0.8 : 1,
             }}
           >
@@ -2094,8 +2095,8 @@ function UnlockReportGateCard({
               transition={{ duration: 0.22 }}
               style={{
                 borderRadius: 12,
-                border: "1px solid rgba(56,189,248,0.3)",
-                background: "rgba(56,189,248,0.08)",
+                border: "1px solid rgba(205, 187, 152,0.3)",
+                background: "rgba(205, 187, 152,0.08)",
                 padding: "12px 13px",
               }}
             >
@@ -2113,8 +2114,8 @@ function UnlockReportGateCard({
               transition={{ duration: 0.24 }}
               style={{
                 borderRadius: 12,
-                border: "1px solid rgba(56,189,248,0.3)",
-                background: "rgba(56,189,248,0.08)",
+                border: "1px solid rgba(205, 187, 152,0.3)",
+                background: "rgba(205, 187, 152,0.08)",
                 padding: "12px 13px",
               }}
             >
@@ -2142,8 +2143,8 @@ function UnlockReportGateCard({
               transition={{ duration: 0.24 }}
               style={{
                 borderRadius: 12,
-                border: "1px solid rgba(56,189,248,0.3)",
-                background: "rgba(56,189,248,0.08)",
+                border: "1px solid rgba(205, 187, 152,0.3)",
+                background: "rgba(205, 187, 152,0.08)",
                 padding: "12px 13px",
               }}
             >
@@ -2162,7 +2163,7 @@ function UnlockReportGateCard({
                   padding: "10px 12px",
                   borderRadius: 10,
                   border: "none",
-                  background: "linear-gradient(135deg, #3b82f6, #6366f1)",
+                  background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
                   color: "#fff",
                   fontSize: 13,
                   fontWeight: 800,
@@ -2188,7 +2189,7 @@ function UnlockReportGateCard({
                       ? `Şimdi: ${recruiterUyumBucketTr(previewScoreDelta.after).toLowerCase()} bandı`
                       : `Now: ${recruiterUyumBucketEn(previewScoreDelta.after).toLowerCase()} band`}
                   </div>
-                  <div style={{ marginTop: 6, fontSize: 11, color: "#94a3b8" }}>
+                  <div style={{ marginTop: 6, fontSize: 11, color: "#B5B9C1" }}>
                     {tr ? "Bu adım seni daha güçlü gösterir." : "This step makes you read stronger."}
                   </div>
                 </div>
@@ -2211,10 +2212,10 @@ function UnlockReportGateCard({
                       ? "Bu role daha net bağlanırsın; recruiter tarafındaki soru işareti azalır."
                       : "You tie clearer to the roleâ€”recruiter hesitation tends to shrink."}
                   </div>
-                  <div style={{ marginTop: 4, fontSize: 11, color: "#94a3b8", opacity: 0.9 }}>
+                  <div style={{ marginTop: 4, fontSize: 11, color: "#B5B9C1", opacity: 0.9 }}>
                     {tr ? "Metin netleştikçe okuma değişebilir." : "As the story tightens, the read can move."}
                   </div>
-                  <div style={{ marginTop: 2, fontSize: 10, color: "#94a3b8", opacity: 0.62 }}>
+                  <div style={{ marginTop: 2, fontSize: 10, color: "#B5B9C1", opacity: 0.62 }}>
                     {tr ? "İstersen tekrar analiz et â€” aynı CV farklı ilanda farklı okunur." : "Re-run on a new posting; the same CV reads differently per role."}
                   </div>
                 </div>
@@ -2238,8 +2239,8 @@ function UnlockReportGateCard({
                       style={{
                         padding: "10px 12px",
                         borderRadius: 10,
-                        border: "1px solid rgba(99,102,241,0.32)",
-                        background: "rgba(99,102,241,0.12)",
+                        border: "1px solid rgba(205, 187, 152,0.32)",
+                        background: "rgba(205, 187, 152,0.12)",
                         color: "#ddd6fe",
                         fontSize: 12,
                         fontWeight: 800,
@@ -2256,8 +2257,8 @@ function UnlockReportGateCard({
                       style={{
                         padding: "10px 12px",
                         borderRadius: 10,
-                        border: "1px solid rgba(99,102,241,0.32)",
-                        background: "rgba(99,102,241,0.12)",
+                        border: "1px solid rgba(205, 187, 152,0.32)",
+                        background: "rgba(205, 187, 152,0.12)",
                         color: "#ddd6fe",
                         fontSize: 12,
                         fontWeight: 800,
@@ -2273,8 +2274,8 @@ function UnlockReportGateCard({
                       style={{
                         padding: "10px 12px",
                         borderRadius: 10,
-                        border: "1px solid rgba(99,102,241,0.32)",
-                        background: "rgba(99,102,241,0.12)",
+                        border: "1px solid rgba(205, 187, 152,0.32)",
+                        background: "rgba(205, 187, 152,0.12)",
                         color: "#ddd6fe",
                         fontSize: 12,
                         fontWeight: 800,
@@ -2299,10 +2300,10 @@ function UnlockReportGateCard({
           padding: 18,
         }}
       >
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#f8fafc", marginBottom: 6 }}>
+        <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#F4F1EB", marginBottom: 6 }}>
           {"Tüm analizini gör"}
         </div>
-        <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 14 }}>
+        <div style={{ fontSize: 13, color: "#B5B9C1", marginBottom: 14 }}>
           {"Tam nedenleri, eksik anahtar kelimeleri ve düzeltme adımlarını aç."}
         </div>
 
@@ -2367,8 +2368,8 @@ function UnlockReportGateCard({
               borderRadius: 10,
               border: "none",
               background: unlockSubmitting
-                ? "rgba(99,102,241,0.4)"
-                : "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                ? "rgba(205, 187, 152,0.4)"
+                : "linear-gradient(135deg, #CDBB98, #CDBB98)",
               color: "#fff",
               fontSize: 14,
               fontWeight: 800,
@@ -2377,7 +2378,7 @@ function UnlockReportGateCard({
               alignItems: "center",
               justifyContent: "center",
               gap: 8,
-              boxShadow: unlockSubmitting ? "none" : "0 8px 24px rgba(99,102,241,0.35)",
+              boxShadow: unlockSubmitting ? "none" : "0 8px 24px rgba(205, 187, 152,0.35)",
             }}
           >
             {unlockSubmitting ? (
@@ -2405,18 +2406,18 @@ function SharePromptModal({ open, lang, score, verdictLabel, biggestMistake, onC
   const li = buildLinkedInShareUrl(text);
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.78)", zIndex: 1200, display: "grid", placeItems: "center", padding: 16 }}>
-      <div style={{ width: "min(560px, 96vw)", borderRadius: 16, border: "1px solid rgba(99,102,241,0.28)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 20 }}>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 22, color: "#f1f5f9", marginBottom: 8 }}>{"Bu sonuç seni şaşırttı mı?"}</div>
-        <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 12 }}>{`Skor: ${score}`}</div>
+      <div style={{ width: "min(560px, 96vw)", borderRadius: 16, border: "1px solid rgba(205, 187, 152,0.28)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 20 }}>
+        <div style={{ fontFamily: "var(--font-display)", fontSize: 22, color: "#F4F1EB", marginBottom: 8 }}>{"Bu sonuç seni şaşırttı mı?"}</div>
+        <div style={{ fontSize: 13, color: "#B5B9C1", marginBottom: 12 }}>{`Skor: ${score}`}</div>
         <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: 12, lineHeight: 1.6, color: "#cbd5e1", padding: "12px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" }}>{text}</pre>
         <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
           <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ } }} style={{ flex: 1, minWidth: 120, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(148,163,184,0.25)", background: "rgba(255,255,255,0.04)", color: "#e2e8f0", fontWeight: 700, cursor: "pointer" }}>
             {copied ? "Kopyalandı!" : "Kopyala"}
           </button>
-          <a href={li} target="_blank" rel="noopener noreferrer" style={{ flex: 1, minWidth: 120, textDecoration: "none", padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(10,102,194,0.35)", background: "rgba(10,102,194,0.12)", color: "#7dd3fc", fontWeight: 700, textAlign: "center" }}>
+          <a href={li} target="_blank" rel="noopener noreferrer" style={{ flex: 1, minWidth: 120, textDecoration: "none", padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(205, 187, 152,0.35)", background: "rgba(205, 187, 152,0.12)", color: "#7dd3fc", fontWeight: 700, textAlign: "center" }}>
             {"LinkedIn'de paylaş"}
           </a>
-          <button type="button" onClick={onClose} style={{ padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "transparent", color: "#94a3b8", cursor: "pointer" }}>
+          <button type="button" onClick={onClose} style={{ padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "transparent", color: "#B5B9C1", cursor: "pointer" }}>
             {"Kapat"}
           </button>
         </div>
@@ -2448,14 +2449,14 @@ function ExpandableInsightCard({
         onClick={() => onToggle(isOpen ? null : id)}
         style={{ width: "100%", padding: "14px 14px", display: "flex", alignItems: "center", gap: 10, background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}
       >
-        <span style={{ width: 28, height: 28, borderRadius: 8, display: "grid", placeItems: "center", background: "rgba(99,102,241,0.14)", border: "1px solid rgba(99,102,241,0.3)", color: "#c4b5fd" }}>
+        <span style={{ width: 28, height: 28, borderRadius: 8, display: "grid", placeItems: "center", background: "rgba(205, 187, 152,0.14)", border: "1px solid rgba(205, 187, 152,0.3)", color: "#c4b5fd" }}>
           {icon}
         </span>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: "#e2e8f0" }}>{title}</div>
-          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{subtitle}</div>
+          <div style={{ fontSize: 11, color: "#B5B9C1", marginTop: 2 }}>{subtitle}</div>
         </div>
-        <ChevronRight size={16} color="#94a3b8" style={{ transform: isOpen ? "rotate(90deg)" : "rotate(0deg)", transition: "transform 0.22s ease" }} />
+        <ChevronRight size={16} color="#B5B9C1" style={{ transform: isOpen ? "rotate(90deg)" : "rotate(0deg)", transition: "transform 0.22s ease" }} />
       </button>
       <AnimatePresence initial={false}>
         {isOpen ? (
@@ -4300,17 +4301,17 @@ const translations = {
 };
 
 const T = {
-  bg: "#09090b",
-  bgCard: "#13161c",
-  bgCardHover: "#181c24",
+  bg: "#0B0D10",
+  bgCard: "#131E2D",
+  bgCardHover: "#1B2939",
   border: "rgba(255,255,255,0.08)",
-  blue: "#3b82f6",
-  blueGlow: "rgba(59,130,246,0.12)",
-  cyan: "#22d3ee",
+  blue: "#CDBB98",
+  blueGlow: "rgba(205, 187, 152,0.12)",
+  cyan: "#CDBB98",
   green: "#22c55e",
-  text: "#f8fafc",
-  textMuted: "#64748b",
-  textSub: "#94a3b8",
+  text: "#F4F1EB",
+  textMuted: "#A5ABB4",
+  textSub: "#B5B9C1",
 };
 
 const globalStyles = `
@@ -4323,10 +4324,10 @@ const globalStyles = `
   .hf-feature-card { background: ${T.bgCard}; border: 1px solid ${T.border}; border-radius: 12px; padding: 28px; transition: border-color 0.15s ease, background 0.15s ease; position: relative; overflow: hidden; }
   .hf-feature-card:hover { background: ${T.bgCardHover}; border-color: rgba(255,255,255,0.12); }
   .hf-input { width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid ${T.border}; background: rgba(255,255,255,0.03); color: white; outline: none; font-family: var(--font-sans); font-size: 14px; transition: border-color 0.2s; }
-  .hf-input:focus { border-color: rgba(59,130,246,0.5); }
+  .hf-input:focus { border-color: rgba(205, 187, 152,0.5); }
   .hf-input::placeholder { color: ${T.textMuted}; }
   .hf-textarea { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.2); color: white; resize: none; outline: none; font-family: var(--font-sans); font-size: 13px; line-height: 1.6; transition: border-color 0.2s; flex: 1; min-height: 0; }
-  .hf-textarea:focus { border-color: rgba(59,130,246,0.5); }
+  .hf-textarea:focus { border-color: rgba(205, 187, 152,0.5); }
   .hf-textarea::placeholder { color: ${T.textMuted}; }
   .pricing-card { border-radius: 20px; padding: 32px; transition: all 0.3s ease; }
   .pricing-card:hover { transform: translateY(-4px); }
@@ -4349,7 +4350,7 @@ const styles = {
     maxWidth: "100%",
     margin: 0,
     overflow: "visible",
-    background: "#09090b",
+    background: "#0B0D10",
     color: T.text,
     fontFamily: "var(--font-sans)",
     position: "relative",
@@ -4433,11 +4434,11 @@ function PaywallModal({ onClose, onUpgrade, lang }) {
       <div style={{ background: "#0c0c0c", border: "1px solid rgba(212,175,55,0.3)", borderRadius: 24, padding: 40, maxWidth: 480, width: "100%", position: "relative", textAlign: "center" }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, borderRadius: "24px 24px 0 0", background: "linear-gradient(90deg, #d4af37, #f0d060)" }} />
         <div style={{ fontSize: 40, marginBottom: 16 }}>ğŸš€</div>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#f1f5f9", marginBottom: 8 }}>{t.paywallTitle}</div>
+        <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 800, color: "#F4F1EB", marginBottom: 8 }}>{t.paywallTitle}</div>
         <div style={{ fontSize: 14, color: "#7a7a7a", lineHeight: 1.7, marginBottom: 28 }}>{t.paywallDesc}</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 24 }}>
           {features.map(f => (
-            <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#94a3b8" }}>
+            <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#B5B9C1" }}>
               <span style={{ color: "#d4af37" }}>âœ“</span> {f}
             </div>
           ))}
@@ -4461,7 +4462,7 @@ function DecisionCard({ data, loading, lang, alignmentScore }) {
   const t = translations[lang];
   if (loading) return (
     <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 16, padding: 20, marginBottom: 16, display: "flex", alignItems: "center", gap: 12 }}>
-      <div style={{ width: 16, height: 16, borderRadius: "50%", border: "2px solid #3b82f6", borderTopColor: "transparent", animation: "spin 0.8s linear infinite", flexShrink: 0 }} />
+      <div style={{ width: 16, height: 16, borderRadius: "50%", border: "2px solid #CDBB98", borderTopColor: "transparent", animation: "spin 0.8s linear infinite", flexShrink: 0 }} />
       <span style={{ fontSize: 13, color: "#475569" }}>{lang === "TR" ? "Karar analizi yapılıyor..." : "Analyzing your decision..."}</span>
     </div>
   );
@@ -4614,7 +4615,7 @@ function AmbientBackgroundLayer() {
           zIndex: 0,
           opacity: 0.18,
           background:
-            "radial-gradient(42% 40% at 15% 20%, rgba(99,102,241,0.28) 0%, rgba(99,102,241,0) 72%), radial-gradient(40% 42% at 85% 20%, rgba(56,189,248,0.24) 0%, rgba(56,189,248,0) 72%), radial-gradient(46% 46% at 50% 85%, rgba(168,85,247,0.22) 0%, rgba(168,85,247,0) 74%)",
+            "radial-gradient(42% 40% at 15% 20%, rgba(205, 187, 152,0.28) 0%, rgba(205, 187, 152,0) 72%), radial-gradient(40% 42% at 85% 20%, rgba(205, 187, 152,0.24) 0%, rgba(205, 187, 152,0) 72%), radial-gradient(46% 46% at 50% 85%, rgba(205, 187, 152,0.22) 0%, rgba(205, 187, 152,0) 74%)",
           willChange: "transform, opacity",
         }}
         animate={{ x: [0, 14, -10, 0], y: [0, -10, 8, 0], opacity: [0.14, 0.22, 0.18, 0.14] }}
@@ -4627,7 +4628,7 @@ function AmbientBackgroundLayer() {
           height: 580,
           top: "-14%",
           left: "-10%",
-          background: "radial-gradient(circle, rgba(99,102,241,0.95) 0%, rgba(99,102,241,0) 68%)",
+          background: "radial-gradient(circle, rgba(205, 187, 152,0.95) 0%, rgba(205, 187, 152,0) 68%)",
         }}
         animate={{ x: [0, 60, 0], y: [0, 35, 0], scale: [1, 1.08, 1], opacity: [0.18, 0.32, 0.18] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
@@ -4639,7 +4640,7 @@ function AmbientBackgroundLayer() {
           height: 520,
           right: "-8%",
           top: "8%",
-          background: "radial-gradient(circle, rgba(56,189,248,0.9) 0%, rgba(56,189,248,0) 66%)",
+          background: "radial-gradient(circle, rgba(205, 187, 152,0.9) 0%, rgba(205, 187, 152,0) 66%)",
         }}
         animate={{ x: [0, -70, 0], y: [0, 40, 0], scale: [1.02, 0.96, 1.02], opacity: [0.16, 0.28, 0.16] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
@@ -4651,7 +4652,7 @@ function AmbientBackgroundLayer() {
           height: 600,
           left: "22%",
           bottom: "-22%",
-          background: "radial-gradient(circle, rgba(168,85,247,0.82) 0%, rgba(168,85,247,0) 70%)",
+          background: "radial-gradient(circle, rgba(205, 187, 152,0.82) 0%, rgba(205, 187, 152,0) 70%)",
         }}
         animate={{ x: [0, 35, 0], y: [0, -55, 0], scale: [0.98, 1.04, 0.98], opacity: [0.14, 0.26, 0.14] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
@@ -4664,7 +4665,7 @@ function AmbientBackgroundLayer() {
           pointerEvents: "none",
           zIndex: 0,
           backgroundImage:
-            "radial-gradient(ellipse at top, rgba(99,102,241,0.2), transparent 58%), repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.06), rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px)",
+            "radial-gradient(ellipse at top, rgba(205, 187, 152,0.2), transparent 58%), repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.06), rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px)",
           backgroundSize: "100% 100%, 3px 3px",
         }}
       />
@@ -4688,7 +4689,7 @@ function ScoreProgressCard({ scoreHistory, lang }) {
         {t.scoreProgress}
       </h3>
       <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-        <div style={{ flex: 1, background: "rgba(99,102,241,0.06)", border: "1px solid rgba(99,102,241,0.15)", borderRadius: 12, padding: "14px 16px" }}>
+        <div style={{ flex: 1, background: "rgba(205, 187, 152,0.06)", border: "1px solid rgba(205, 187, 152,0.15)", borderRadius: 12, padding: "14px 16px" }}>
           <div style={{ fontSize: 10, color: "#475569", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>{t.latestScore}</div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 800, color: latest.score >= 80 ? "#10b981" : latest.score >= 60 ? "#f59e0b" : "#f87171" }}>{latest.score}</div>
           <div style={{ fontSize: 11, color: "#475569", marginTop: 2 }}>{latest.role}</div>
@@ -4735,17 +4736,17 @@ function ProgressStepper({ cvText, jdText, loading, analysisData, lang }) {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{
               width: 24, height: 24, borderRadius: "50%", display: "grid", placeItems: "center", flexShrink: 0,
-              background: step.done ? "#10b981" : step.loading ? "#3b82f6" : i === activeIndex ? "rgba(99,102,241,0.2)" : "rgba(255,255,255,0.04)",
-              border: `1px solid ${step.done ? "#10b981" : step.loading ? "#3b82f6" : i === activeIndex ? "rgba(99,102,241,0.4)" : "rgba(255,255,255,0.08)"}`,
+              background: step.done ? "#10b981" : step.loading ? "#CDBB98" : i === activeIndex ? "rgba(205, 187, 152,0.2)" : "rgba(255,255,255,0.04)",
+              border: `1px solid ${step.done ? "#10b981" : step.loading ? "#CDBB98" : i === activeIndex ? "rgba(205, 187, 152,0.4)" : "rgba(255,255,255,0.08)"}`,
               transition: "all 0.3s ease",
             }}>
               {step.loading
-                ? <div style={{ width: 10, height: 10, borderRadius: "50%", border: "2px solid #3b82f6", borderTopColor: "transparent", animation: "spin 0.8s linear infinite" }} />
+                ? <div style={{ width: 10, height: 10, borderRadius: "50%", border: "2px solid #CDBB98", borderTopColor: "transparent", animation: "spin 0.8s linear infinite" }} />
                 : step.done
                 ? <span style={{ fontSize: 11, color: "white", fontWeight: 700 }}>âœ“</span>
-                : <span style={{ fontSize: 11, color: i === activeIndex ? "#a78bfa" : "#334155", fontWeight: 700 }}>{i + 1}</span>}
+                : <span style={{ fontSize: 11, color: i === activeIndex ? "#CDBB98" : "#334155", fontWeight: 700 }}>{i + 1}</span>}
             </div>
-            <span style={{ fontSize: 12, fontWeight: 600, color: step.done ? "#10b981" : step.loading ? "#60a5fa" : i === activeIndex ? "#e2e8f0" : "#334155", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: step.done ? "#10b981" : step.loading ? "#CDBB98" : i === activeIndex ? "#e2e8f0" : "#334155", whiteSpace: "nowrap" }}>
               {step.label}
             </span>
           </div>
@@ -4927,14 +4928,10 @@ function NavBarFlagTr({ w = 20, h = 14 }) {
   );
 }
 
-function HireFitLogoMark({ size = 56, color = "#6366f1" }) {
+function HireFitLogoMark({ size = 56, color = "#CDBB98" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 220 220" fill="none" aria-hidden>
-      <path
-        d="M24 86h58l40 38 86-78-63 95h44l-96 79 25-40h-12l-37 27L24 86Z"
-        fill={color}
-      />
-    </svg>
+    <img src="/brand/phoenix-gold.svg" width={size} height={size}
+      style={{ objectFit: "contain", color }} alt="" aria-hidden="true" />
   );
 }
 
@@ -5102,7 +5099,7 @@ function NavBar({
           aria-label="HireFit"
         >
           <div className="hf-nav-logo-mark">
-            <HireFitLogoMark size={32} color="#93c5fd" />
+            <HireFitLogoMark size={32} color="#CDBB98" />
           </div>
           <div className="hf-nav-brand-stack">
             <span className="hf-nav-brand-name">HireFit</span>
@@ -5390,7 +5387,7 @@ function BetaFeedbackModal({ open, lang = "TR", pathname = "/", onClose }) {
       <div className="hf-card hf-feedback-modal" role="dialog" aria-modal="true" aria-labelledby="hf-feedback-title">
         <div className="hf-feedback-modal__header">
           <div>
-            <p>{tr ? "Closed Beta" : "Closed Beta"}</p>
+            <p>{tr ? "Kapalı Beta" : "Closed Beta"}</p>
             <h2 id="hf-feedback-title">{tr ? "Geri Bildirim Gönder" : "Send Feedback"}</h2>
           </div>
           <button ref={closeRef} type="button" className="hf-feedback-modal__close" onClick={onClose} aria-label={tr ? "Kapat" : "Close"}>
@@ -5489,10 +5486,10 @@ function LandingPageAmbient() {
           background: linear-gradient(
             105deg,
             transparent 0%,
-            rgba(56,189,248,0.14) 22%,
-            rgba(99,102,241,0.12) 42%,
+            rgba(205, 187, 152,0.14) 22%,
+            rgba(205, 187, 152,0.12) 42%,
             rgba(251,146,60,0.1) 58%,
-            rgba(56,189,248,0.12) 78%,
+            rgba(205, 187, 152,0.12) 78%,
             transparent 100%
           );
           background-size: 220% 100%;
@@ -5514,7 +5511,7 @@ function LandingPageAmbient() {
         }
         .hero-fade { animation: heroFadeUp 0.6s ease both; }
         .shimmer-text { background: linear-gradient(90deg, #f87171 0%, #fb923c 25%, #f87171 50%, #fb923c 75%, #f87171 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite; }
-        .shimmer-blue { background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 25%, #f472b6 50%, #a78bfa 75%, #60a5fa 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s linear infinite; }
+        .shimmer-blue { background: linear-gradient(90deg, #CDBB98 0%, #CDBB98 25%, #f472b6 50%, #CDBB98 75%, #CDBB98 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s linear infinite; }
       `;
   }, []);
 
@@ -5599,7 +5596,7 @@ function LandingPageAmbient() {
                 pointerEvents: "none",
                 mixBlendMode: "screen",
                 background:
-                  "linear-gradient(130deg, rgba(59,130,246,0.38) 0%, rgba(14,165,233,0.2) 30%, rgba(251,146,60,0.28) 58%, rgba(99,102,241,0.32) 100%)",
+                  "linear-gradient(130deg, rgba(205, 187, 152,0.38) 0%, rgba(205, 187, 152,0.2) 30%, rgba(251,146,60,0.28) 58%, rgba(205, 187, 152,0.32) 100%)",
                 filter: "blur(28px)",
               }}
               animate={{
@@ -5616,7 +5613,7 @@ function LandingPageAmbient() {
                 width: "760px",
                 height: "760px",
                 borderRadius: "50%",
-                background: "radial-gradient(circle, rgba(59,130,246,0.38) 0%, transparent 58%)",
+                background: "radial-gradient(circle, rgba(205, 187, 152,0.38) 0%, transparent 58%)",
                 top: "-220px",
                 left: "-160px",
                 filter: "blur(88px)",
@@ -5630,7 +5627,7 @@ function LandingPageAmbient() {
                 width: "680px",
                 height: "680px",
                 borderRadius: "50%",
-                background: "radial-gradient(circle, rgba(29, 78, 216, 0.32) 0%, transparent 58%)",
+                background: "radial-gradient(circle, rgba(205, 187, 152, 0.32) 0%, transparent 58%)",
                 bottom: "-160px",
                 right: "-60px",
                 filter: "blur(78px)",
@@ -5678,7 +5675,7 @@ function LandingPageAmbient() {
               pointerEvents: "none",
               zIndex: 0,
               background:
-                "radial-gradient(ellipse 110% 92% at 88% 8%, rgba(56,189,248,0.42) 0%, transparent 52%), radial-gradient(ellipse 82% 70% at 8% 88%, rgba(99,102,241,0.3) 0%, transparent 50%), radial-gradient(ellipse 95% 72% at 52% 102%, rgba(251,146,60,0.26) 0%, transparent 48%)",
+                "radial-gradient(ellipse 110% 92% at 88% 8%, rgba(205, 187, 152,0.42) 0%, transparent 52%), radial-gradient(ellipse 82% 70% at 8% 88%, rgba(205, 187, 152,0.3) 0%, transparent 50%), radial-gradient(ellipse 95% 72% at 52% 102%, rgba(251,146,60,0.26) 0%, transparent 48%)",
               mixBlendMode: "screen",
             }}
           />
@@ -5818,9 +5815,9 @@ function HeroSection({ navigate, lang }) {
                 gap: 8,
                 padding: "7px 14px",
                 borderRadius: 999,
-                background: "rgba(59,130,246,0.11)",
-                border: "1px solid rgba(147,197,253,0.22)",
-                color: "#93c5fd",
+                background: "rgba(205, 187, 152,0.11)",
+                border: "1px solid rgba(205, 187, 152,0.22)",
+                color: "#CDBB98",
                 fontSize: 11,
                 fontWeight: 800,
                 letterSpacing: "0.12em",
@@ -5828,7 +5825,7 @@ function HeroSection({ navigate, lang }) {
                 animationDelay: "0.05s",
               }}
             >
-              {lang === "TR" ? "HİREFİT CLOSED BETA · SINIRLI ERİŞİM" : "HIREFIT CLOSED BETA · LIMITED ACCESS"}
+              {lang === "TR" ? "HIREFIT KAPALI BETA · SINIRLI ERİŞİM" : "HIREFIT CLOSED BETA · LIMITED ACCESS"}
             </div>
             <h1
               className="hf-hero-headline"
@@ -5839,7 +5836,7 @@ function HeroSection({ navigate, lang }) {
                 lineHeight: "var(--leading-display)",
                 letterSpacing: "var(--tracking-display)",
                 margin: 0,
-                color: "#f8fafc",
+                color: "#F4F1EB",
                 maxWidth: "100%",
                 textAlign: "left",
               }}
@@ -5860,8 +5857,8 @@ function HeroSection({ navigate, lang }) {
               }}
             >
             {lang === "TR"
-                ? "HireFit CV'ni, deneyimlerini, projelerini ve kariyer hedeflerini birlikte okuyarak hangi rollere daha yakın olduğunu, profilinde neyin eksik kaldığını ve sırada ne yapman gerektiğini netleştirir."
-                : "HireFit reads your CV, experience, projects, and career goals together to clarify which roles you are closer to, what is missing, and what to do next."}
+                ? "HireFit; CV'ni, deneyimlerini, yetkinliklerini ve kariyer hedeflerini analiz ederek sana en uygun fırsatları, gelişim alanlarını ve sonraki stratejik adımlarını belirlemene yardımcı olur."
+                : "HireFit analyzes your CV, experience, skills, and career goals to help you identify relevant opportunities, areas for growth, and your next strategic steps."}
             </p>
             <div
               style={{
@@ -5900,12 +5897,15 @@ function HeroSection({ navigate, lang }) {
                   fontFamily: "var(--font-sans)",
                 }}
               >
-                {lang === "TR" ? "Ücretsiz Beta'ya Katıl" : "Join Free Beta"} <ArrowRight size={16} />
+                {lang === "TR" ? "Kariyer Yolculuğuna Başla" : "Start Your Career Journey"} <ArrowRight size={16} />
               </button>
               <button
                 type="button"
                 className="hf-btn-ghost"
-                onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                onClick={() => {
+                  document.getElementById("product-demo")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+                  document.getElementById("hf-demo-tab-snapshot")?.focus({ preventScroll: true });
+                }}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -5919,9 +5919,13 @@ function HeroSection({ navigate, lang }) {
                   fontFamily: "var(--font-sans)",
                 }}
               >
-                {lang === "TR" ? "Nasıl Çalıştığını Gör" : "See How It Works"}
+                {lang === "TR" ? "Örnek Analizi İncele" : "Explore the Example"}
               </button>
             </div>
+            <ul className="hf-hero-reassurance" aria-label={lang === "TR" ? "Beta erişimi" : "Beta access"}>
+              {(lang === "TR" ? ["Ücretsiz kapalı beta", "Kendi profiline göre analiz", "Açıklanabilir öneriler"] :
+                ["Free closed beta", "Analysis grounded in your profile", "Explainable recommendations"]).map(label => <li key={label}><CheckCircle2 size={14} aria-hidden="true" />{label}</li>)}
+            </ul>
             </div>
           </div>
     </motion.section>
@@ -5930,14 +5934,14 @@ function HeroSection({ navigate, lang }) {
 
 function FeatureCards({ lang }) {
   const features = lang === "TR" ? [
-    { icon: "01", tag: "Snapshot", tagColor: "#60a5fa", tagBg: "rgba(59,130,246,0.1)", title: "Career Snapshot", desc: "Kariyer kimliğini, hazır oluş seviyeni, güçlü sinyallerini ve en önemli kanıt açığını tek yerde gör.", accent: "#3b82f6", glow: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.15)", stat: "İlk netlik" },
+    { icon: "01", tag: "Snapshot", tagColor: "#CDBB98", tagBg: "rgba(205, 187, 152,0.1)", title: "Career Snapshot", desc: "Kariyer kimliğini, hazır oluş seviyeni, güçlü sinyallerini ve en önemli kanıt açığını tek yerde gör.", accent: "#CDBB98", glow: "rgba(205, 187, 152,0.08)", border: "rgba(205, 187, 152,0.15)", stat: "İlk netlik" },
     { icon: "02", tag: "Yön", tagColor: "#34d399", tagBg: "rgba(52,211,153,0.1)", title: "Rol Yönü", desc: "Hangi rol ailelerinde daha güçlü kanıtların olduğunu ve hangi yönlerin gelişime açık olduğunu gör.", accent: "#34d399", glow: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.15)", stat: "Rol yönleri" },
-    { icon: "03", tag: "Okuma", tagColor: "#a78bfa", tagBg: "rgba(139,92,246,0.1)", title: "Recruiter Okuması", desc: "Profilinin ilk bakışta nasıl algılanabileceğini ve hangi kanıtların güven oluşturduğunu anla.", accent: "#8b5cf6", glow: "rgba(139,92,246,0.08)", border: "rgba(139,92,246,0.15)", stat: "Kanıt odaklı" },
+    { icon: "03", tag: "Okuma", tagColor: "#CDBB98", tagBg: "rgba(205, 187, 152,0.1)", title: "Recruiter Okuması", desc: "Profilinin ilk bakışta nasıl algılanabileceğini ve hangi kanıtların güven oluşturduğunu anla.", accent: "#CDBB98", glow: "rgba(205, 187, 152,0.08)", border: "rgba(205, 187, 152,0.15)", stat: "Kanıt odaklı" },
     { icon: "04", tag: "Hamle", tagColor: "#fbbf24", tagBg: "rgba(251,191,36,0.1)", title: "Sonraki En İyi Hamle", desc: "Dağınık öneriler yerine, kariyerini en çok ilerletecek tek aksiyona odaklan.", accent: "#fbbf24", glow: "rgba(251,191,36,0.08)", border: "rgba(251,191,36,0.15)", stat: "Tek aksiyon" },
   ] : [
-    { icon: "01", tag: "Snapshot", tagColor: "#60a5fa", tagBg: "rgba(59,130,246,0.1)", title: "Career Snapshot", desc: "See your career identity, readiness, strongest signals, and most important proof gap in one place.", accent: "#3b82f6", glow: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.15)", stat: "First clarity" },
+    { icon: "01", tag: "Snapshot", tagColor: "#CDBB98", tagBg: "rgba(205, 187, 152,0.1)", title: "Career Snapshot", desc: "See your career identity, readiness, strongest signals, and most important proof gap in one place.", accent: "#CDBB98", glow: "rgba(205, 187, 152,0.08)", border: "rgba(205, 187, 152,0.15)", stat: "First clarity" },
     { icon: "02", tag: "Direction", tagColor: "#34d399", tagBg: "rgba(52,211,153,0.1)", title: "Role Direction", desc: "See which role families your evidence supports and which directions still need proof.", accent: "#34d399", glow: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.15)", stat: "Role directions" },
-    { icon: "03", tag: "Read", tagColor: "#a78bfa", tagBg: "rgba(139,92,246,0.1)", title: "Recruiter Read", desc: "Understand how your profile may be read at first glance and which proof builds confidence.", accent: "#8b5cf6", glow: "rgba(139,92,246,0.08)", border: "rgba(139,92,246,0.15)", stat: "Evidence-led" },
+    { icon: "03", tag: "Read", tagColor: "#CDBB98", tagBg: "rgba(205, 187, 152,0.1)", title: "Recruiter Read", desc: "Understand how your profile may be read at first glance and which proof builds confidence.", accent: "#CDBB98", glow: "rgba(205, 187, 152,0.08)", border: "rgba(205, 187, 152,0.15)", stat: "Evidence-led" },
     { icon: "04", tag: "Move", tagColor: "#fbbf24", tagBg: "rgba(251,191,36,0.1)", title: "Next Best Move", desc: "Focus on one action with the highest expected career impact instead of a noisy advice list.", accent: "#fbbf24", glow: "rgba(251,191,36,0.08)", border: "rgba(251,191,36,0.15)", stat: "One action" },
   ];
 
@@ -5947,7 +5951,7 @@ function FeatureCards({ lang }) {
     <motion.section className="hf-section hf-section--features" style={{ padding: "var(--hf-flow-standard, 56px) 0 var(--hf-flow-tight, 48px)" }} {...landingScrollSectionProps}>
       <div style={styles.container}>
         <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.15)", fontSize: "11px", fontWeight: 700, color: "#60a5fa", letterSpacing: "0.1em", marginBottom: 16 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: "rgba(205, 187, 152,0.08)", border: "1px solid rgba(205, 187, 152,0.15)", fontSize: "11px", fontWeight: 700, color: "#CDBB98", letterSpacing: "0.1em", marginBottom: 16 }}>
             {lang === "TR" ? "Özellikler" : "Features"}
           </div>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-xl)", fontWeight: 700, letterSpacing: "var(--tracking-heading)", marginBottom: 14, lineHeight: "var(--leading-heading)" }}>
@@ -6014,16 +6018,16 @@ function PricingSection({ navigate, lang }) {
     <motion.section className="hf-section hf-section--pricing" style={{ padding: "var(--hf-flow-strong, 72px) 0 var(--hf-flow-standard, 56px)" }} {...landingScrollSectionProps}>
       <div style={styles.container}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.15)", fontSize: "11px", fontWeight: 700, color: "#60a5fa", letterSpacing: "0.1em", marginBottom: 16 }}>
-            {lang === "TR" ? "Closed Beta" : "Closed Beta"}
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: "rgba(205, 187, 152,0.08)", border: "1px solid rgba(205, 187, 152,0.15)", fontSize: "11px", fontWeight: 700, color: "#CDBB98", letterSpacing: "0.1em", marginBottom: 16 }}>
+            {lang === "TR" ? "Kapalı Beta" : "Closed Beta"}
           </div>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-xl)", fontWeight: 700, letterSpacing: "var(--tracking-heading)", marginBottom: 12, lineHeight: "var(--leading-heading)" }}>
-            {lang === "TR" ? "İlk beta kohortu ücretsiz." : "The first beta cohort is free."}
+            {lang === "TR" ? "Ücretsiz başla. İlk hamleni bul." : "Start free. Find your first move."}
           </h2>
-          <p style={{ color: "#64748b", fontSize: "var(--text-body-md)", lineHeight: "var(--leading-body)", maxWidth: 620, margin: "0 auto" }}>
+          <p style={{ color: "#A5ABB4", fontSize: "var(--text-body-md)", lineHeight: "var(--leading-body)", maxWidth: 620, margin: "0 auto" }}>
             {lang === "TR"
-              ? "Cohort 01 için amaç ücretlendirme değil; gerçek kullanıcıların ilk kariyer netliği anına sorunsuz ulaşmasını sağlamak."
-              : "For Cohort 01, the goal is activation, not monetization: helping real users reach their first career clarity moment smoothly."}
+              ? "Kapalı betada profilini oluştur, kariyer yönünü keşfet ve ilk önerini gör."
+              : "Build your profile, explore career direction and see your first recommendation in the closed beta."}
           </p>
         </div>
         <div
@@ -6037,11 +6041,11 @@ function PricingSection({ navigate, lang }) {
             boxSizing: "border-box",
           }}
         >
-          <div className="hf-verdict-card-glow" style={{ background: "linear-gradient(145deg, rgba(59,130,246,0.1), rgba(99,102,241,0.07))", border: "1px solid rgba(99,102,241,0.3)", borderRadius: 24, padding: 32, position: "relative", overflow: "hidden" }}>
-            <div style={{ fontSize: "13px", fontWeight: 700, color: "#93c5fd", marginBottom: 8 }}>{lang === "TR" ? "HireFit Beta" : "HireFit Beta"}</div>
+          <div className="hf-verdict-card-glow" style={{ background: "linear-gradient(145deg, rgba(205, 187, 152,0.1), rgba(205, 187, 152,0.07))", border: "1px solid rgba(205, 187, 152,0.3)", borderRadius: 24, padding: 32, position: "relative", overflow: "hidden" }}>
+            <div style={{ fontSize: "13px", fontWeight: 700, color: "#CDBB98", marginBottom: 8 }}>{lang === "TR" ? "HireFit Beta" : "HireFit Beta"}</div>
             <div style={{ fontFamily: "var(--font-display)", fontSize: "42px", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1, marginBottom: 8 }}>{lang === "TR" ? "Ücretsiz" : "Free"}</div>
-            <div style={{ color: "#94a3b8", fontSize: "13px", marginBottom: 24 }}>
-              {lang === "TR" ? "Sınırlı erişim · Cohort 01" : "Limited access · Cohort 01"}
+            <div style={{ color: "#B5B9C1", fontSize: "13px", marginBottom: 24 }}>
+              {lang === "TR" ? "Ücretsiz kapalı beta · Sınırlı erişim" : "Free closed beta · Limited access"}
             </div>
             <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: 24 }} />
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
@@ -6058,16 +6062,16 @@ function PricingSection({ navigate, lang }) {
                 });
                 navigate("/analyze");
               }}
-              style={{ width: "100%", justifyContent: "center", fontSize: "14px", background: "linear-gradient(135deg, #3b82f6, #6366f1)", boxShadow: "0 0 24px rgba(99,102,241,0.3)" }}
+              style={{ width: "100%", justifyContent: "center", fontSize: "14px", background: "linear-gradient(135deg, #CDBB98, #CDBB98)", boxShadow: "0 0 24px rgba(205, 187, 152,0.3)" }}
             >
-              {lang === "TR" ? "Closed Beta'ya Katıl" : "Join Closed Beta"} <ArrowRight size={14} />
+              {lang === "TR" ? "Ücretsiz Beta'ya Katıl" : "Join Closed Beta"} <ArrowRight size={14} />
             </button>
           </div>
         </div>
-        <div style={{ maxWidth: 760, margin: "18px auto 0", color: "#64748b", fontSize: 13, lineHeight: 1.65, textAlign: "center" }}>
+        <div style={{ maxWidth: 760, margin: "18px auto 0", color: "#A5ABB4", fontSize: 13, lineHeight: 1.65, textAlign: "center" }}>
           {lang === "TR"
-            ? "Pro plan ve ekip akışları beta sonrasında değerlendirilecek; Cohort 01 içinde ücretli ödeme akışı öne çıkarılmıyor."
-            : "Pro plans and team workflows will be evaluated after beta; paid checkout is not emphasized for Cohort 01."}
+            ? "Beta kaydı için kredi kartı gerekmez."
+            : "No credit card is needed to register for the beta."}
         </div>
       </div>
     </motion.section>
@@ -6084,8 +6088,8 @@ function ProLiveSection({ navigate, lang }) {
         <div
           style={{
             borderRadius: 24,
-            background: "linear-gradient(135deg, rgba(59,130,246,0.1), rgba(99,102,241,0.06))",
-            border: "1px solid rgba(99,102,241,0.22)",
+            background: "linear-gradient(135deg, rgba(205, 187, 152,0.1), rgba(205, 187, 152,0.06))",
+            border: "1px solid rgba(205, 187, 152,0.22)",
             padding: "56px 40px",
             textAlign: "center",
             position: "relative",
@@ -6100,7 +6104,7 @@ function ProLiveSection({ navigate, lang }) {
               width: 300,
               height: 300,
               borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(99,102,241,0.18), transparent 70%)",
+              background: "radial-gradient(circle, rgba(205, 187, 152,0.18), transparent 70%)",
               pointerEvents: "none",
             }}
           />
@@ -6121,7 +6125,7 @@ function ProLiveSection({ navigate, lang }) {
                 marginBottom: 20,
               }}
             >
-              <Zap size={12} /> {lang === "TR" ? "Closed beta" : "Closed beta"}
+              <Zap size={12} /> {lang === "TR" ? "Kapalı Beta" : "Closed beta"}
             </div>
             <h2
               style={{
@@ -6137,7 +6141,7 @@ function ProLiveSection({ navigate, lang }) {
             </h2>
             <p
               style={{
-                color: "#94a3b8",
+                color: "#B5B9C1",
                 fontSize: "var(--text-body-md)",
                 lineHeight: "var(--leading-body)",
                 marginBottom: 28,
@@ -6173,12 +6177,12 @@ function ProLiveSection({ navigate, lang }) {
                 border: "none",
                 cursor: "pointer",
                 borderRadius: 12,
-                background: "linear-gradient(135deg, #3b82f6, #6366f1)",
-                boxShadow: "0 0 28px rgba(99,102,241,0.35)",
+                background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
+                boxShadow: "0 0 28px rgba(205, 187, 152,0.35)",
                 color: "#fff",
               }}
             >
-              {lang === "TR" ? "Closed Beta'ya Katıl" : "Join Closed Beta"}
+              {lang === "TR" ? "Ücretsiz Beta'ya Katıl" : "Join Closed Beta"}
                   </button>
                 </div>
               </div>
@@ -6198,12 +6202,10 @@ function Footer({ navigate, lang }) {
       <div style={styles.container}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 32, marginBottom: 48 }}>
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, cursor: "pointer" }} onClick={() => navigate("/")}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6)", display: "grid", placeItems: "center", flexShrink: 0 }}>
-                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "14px", color: "white" }}>HF</span>
-              </div>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "18px", letterSpacing: "-0.02em" }}>HireFit</span>
-            </div>
+            <button type="button" className="hf-footer-brand" aria-label="HireFit" onClick={() => navigate("/")}>
+              <HireFitLogoMark size={44} />
+              <span className="hf-footer-wordmark">HireFit</span>
+            </button>
             <p style={{ color: "#475569", fontSize: "14px", lineHeight: 1.7, maxWidth: 280 }}>
               {lang === "TR" ? "AI destekli kariyer karar platformu: rol yönünü, kanıt açıklarını ve sonraki hamleni netleştirir." : "AI-supported career decision platform for role direction, proof gaps, and your next move."}
             </p>
@@ -6212,9 +6214,9 @@ function Footer({ navigate, lang }) {
                 href="https://www.linkedin.com/in/muhammetanilceylan/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", fontSize: "12px", fontWeight: 600, color: "#64748b", textDecoration: "none", fontFamily: "var(--font-sans)", transition: "color 0.2s, border-color 0.2s" }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "#f1f5f9"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", fontSize: "12px", fontWeight: 600, color: "#A5ABB4", textDecoration: "none", fontFamily: "var(--font-sans)", transition: "color 0.2s, border-color 0.2s" }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = "#F4F1EB"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "#A5ABB4"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
               >
                 <Linkedin size={16} strokeWidth={2} aria-hidden />
                 LinkedIn
@@ -6223,9 +6225,9 @@ function Footer({ navigate, lang }) {
                 href="https://www.instagram.com/muhammetanilceylann/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", fontSize: "12px", fontWeight: 600, color: "#64748b", textDecoration: "none", fontFamily: "var(--font-sans)", transition: "color 0.2s, border-color 0.2s" }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "#f1f5f9"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", fontSize: "12px", fontWeight: 600, color: "#A5ABB4", textDecoration: "none", fontFamily: "var(--font-sans)", transition: "color 0.2s, border-color 0.2s" }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = "#F4F1EB"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "#A5ABB4"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
               >
                 <Instagram size={16} strokeWidth={2} aria-hidden />
                 Instagram
@@ -6235,7 +6237,7 @@ function Footer({ navigate, lang }) {
           <div>
             <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#334155", marginBottom: 16 }}>{lang === "TR" ? "Ürün" : "Product"}</div>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-              {productLinks.map(([label, path]) => (<li key={label}><button onClick={() => navigate(path)} style={{ background: "none", border: "none", color: "#64748b", fontSize: "14px", cursor: "pointer", fontFamily: "var(--font-sans)", padding: 0 }} onMouseEnter={e => e.currentTarget.style.color = "#f1f5f9"} onMouseLeave={e => e.currentTarget.style.color = "#64748b"}>{label}</button></li>))}
+              {productLinks.map(([label, path]) => (<li key={label}><button onClick={() => navigate(path)} style={{ background: "none", border: "none", color: "#A5ABB4", fontSize: "14px", cursor: "pointer", fontFamily: "var(--font-sans)", padding: 0 }} onMouseEnter={e => e.currentTarget.style.color = "#F4F1EB"} onMouseLeave={e => e.currentTarget.style.color = "#A5ABB4"}>{label}</button></li>))}
             </ul>
           </div>
           <div>
@@ -6250,9 +6252,9 @@ function Footer({ navigate, lang }) {
                   <a
                     href={path}
                     onClick={(e) => { e.preventDefault(); navigate(path); }}
-                    style={{ color: "#64748b", fontSize: "14px", cursor: "pointer", textDecoration: "none", fontFamily: "var(--font-sans)" }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = "#f1f5f9"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = "#64748b"; }}
+                    style={{ color: "#A5ABB4", fontSize: "14px", cursor: "pointer", textDecoration: "none", fontFamily: "var(--font-sans)" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = "#F4F1EB"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = "#A5ABB4"; }}
                   >
       {label}
                   </a>
@@ -7737,14 +7739,17 @@ export function LandingPage() {
         </div>
       </div>
       <div className="hf-landing-flow-shell" style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "100%", boxSizing: "border-box", overflow: "visible" }}>
-        <ProductPreviewSection lang={lang} navigate={navigate} />
+        <PublicProductDemo lang={lang} navigate={navigate} />
         <div id="how-it-works">
           <HowItWorksSection lang={lang} />
         </div>
         <div id="features">
-          <FeatureCards lang={lang} />
+          <IntelligenceFlow lang={lang}>
+            <FeatureCards lang={lang} />
+            <DecisionEngineExplainedSection lang={lang} />
+          </IntelligenceFlow>
         </div>
-        <DecisionEngineExplainedSection lang={lang} />
+        <AudienceSection lang={lang} />
         <BeforeAfterSection lang={lang} />
         <HiringLogicQaSection lang={lang} />
         <div id="pricing">
@@ -7809,16 +7814,16 @@ function AnalyzeIntentCard({ item, lang, navigate, user }) {
         <item.Icon size={21} />
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-heading-md)", lineHeight: "var(--leading-heading)", fontWeight: 700, color: "#f8fafc" }}>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-heading-md)", lineHeight: "var(--leading-heading)", fontWeight: 700, color: "#F4F1EB" }}>
           {item.title}
         </h2>
         {!isAvailable ? (
-          <span style={{ padding: "5px 9px", borderRadius: 999, background: "rgba(148,163,184,0.08)", border: "1px solid rgba(148,163,184,0.16)", color: "#94a3b8", fontSize: 11, fontWeight: 800 }}>
+          <span style={{ padding: "5px 9px", borderRadius: 999, background: "rgba(148,163,184,0.08)", border: "1px solid rgba(148,163,184,0.16)", color: "#B5B9C1", fontSize: 11, fontWeight: 800 }}>
             {lang === "TR" ? "Yakında" : "Soon"}
           </span>
         ) : null}
       </div>
-      <p style={{ margin: "0 0 18px", color: "#94a3b8", fontSize: 14, lineHeight: 1.65 }}>
+      <p style={{ margin: "0 0 18px", color: "#B5B9C1", fontSize: 14, lineHeight: 1.65 }}>
         {item.description}
       </p>
       <div style={{ marginTop: "auto", display: "grid", gap: 14 }}>
@@ -7865,10 +7870,10 @@ export function AnalyzePage() {
       requiresAuth: true,
       status: "available",
       Icon: Target,
-      accent: "#60a5fa",
-      bg: "rgba(37,99,235,0.12)",
-      iconBg: "rgba(96,165,250,0.1)",
-      border: "rgba(96,165,250,0.26)",
+      accent: "#CDBB98",
+      bg: "rgba(205, 187, 152,0.12)",
+      iconBg: "rgba(205, 187, 152,0.1)",
+      border: "rgba(205, 187, 152,0.26)",
     },
     {
       id: "application-validation",
@@ -7897,10 +7902,10 @@ export function AnalyzePage() {
       button: tr ? "Yakında" : "Coming Soon",
       status: "soon",
       Icon: Briefcase,
-      accent: "#a78bfa",
-      bg: "rgba(139,92,246,0.08)",
-      iconBg: "rgba(139,92,246,0.1)",
-      border: "rgba(167,139,250,0.2)",
+      accent: "#CDBB98",
+      bg: "rgba(205, 187, 152,0.08)",
+      iconBg: "rgba(205, 187, 152,0.1)",
+      border: "rgba(205, 187, 152,0.2)",
     },
     {
       id: "career-progress",
@@ -7925,13 +7930,13 @@ export function AnalyzePage() {
     <div style={{ width: "100%", minHeight: "calc(100vh - 72px)", padding: "96px clamp(18px, 5vw, 72px) 72px", boxSizing: "border-box" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         <div style={{ maxWidth: 760, marginBottom: 34 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 999, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.22)", color: "#93c5fd", fontSize: 11, fontWeight: 800, letterSpacing: "0.06em", marginBottom: 16 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 999, background: "rgba(205, 187, 152,0.1)", border: "1px solid rgba(205, 187, 152,0.22)", color: "#CDBB98", fontSize: 11, fontWeight: 800, letterSpacing: "0.06em", marginBottom: 16 }}>
             {tr ? "ANALİZ MERKEZİ" : "ANALYZE CENTER"}
           </div>
-          <h1 style={{ margin: "0 0 14px", fontFamily: "var(--font-display)", fontSize: "var(--text-display-lg)", lineHeight: "var(--leading-display)", letterSpacing: "var(--tracking-display)", color: "#f8fafc", fontWeight: 800 }}>
+          <h1 style={{ margin: "0 0 14px", fontFamily: "var(--font-display)", fontSize: "var(--text-display-lg)", lineHeight: "var(--leading-display)", letterSpacing: "var(--tracking-display)", color: "#F4F1EB", fontWeight: 800 }}>
             {tr ? "Bugün hangi kararı netleştirmek istiyorsun?" : "Which decision do you want to clarify today?"}
           </h1>
-          <p style={{ margin: 0, color: "#94a3b8", fontSize: 16, lineHeight: 1.65 }}>
+          <p style={{ margin: 0, color: "#B5B9C1", fontSize: 16, lineHeight: 1.65 }}>
             {tr
               ? "İki ana yol var: kariyer yönünü keşfetmek ya da belirli bir başvuruyu doğrulamak."
               : "There are two active paths: discover your career direction or validate a specific application."}
@@ -7945,7 +7950,7 @@ export function AnalyzePage() {
         </div>
         {futureModes.length ? (
           <div style={{ marginTop: 30 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14, color: "#64748b", fontSize: 12, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14, color: "#A5ABB4", fontSize: 12, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               <span style={{ flex: 1, height: 1, background: "rgba(148,163,184,0.12)" }} />
               {tr ? "Yakında" : "Coming soon"}
               <span style={{ flex: 1, height: 1, background: "rgba(148,163,184,0.12)" }} />
@@ -7966,7 +7971,7 @@ export function TermsPage() {
   const { navigate, lang, t } = useOutletContext();
   return (
         <div style={{ width: "100%", maxWidth: "100%", margin: 0, padding: "60px clamp(20px, 5vw, 80px)", boxSizing: "border-box" }}>
-          <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
+          <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#B5B9C1", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", fontWeight: 700, lineHeight: "var(--leading-heading)", marginBottom: 8 }}>{t.terms}</h1>
           <p style={{ color: "#475569", marginBottom: 40, fontSize: 14 }}>{lang === "TR" ? "Son güncelleme: Nisan 2026" : "Last updated: April 2026"}</p>
           {(lang === "TR"
@@ -7999,7 +8004,7 @@ export function TermsPage() {
           ).map(([title, body]) => (
             <div key={title} style={{ marginBottom: 28, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, marginBottom: 8, color: "#e2e8f0" }}>{title}</h3>
-              <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
+              <p style={{ color: "#B5B9C1", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
             </div>
           ))}
         </div>
@@ -8010,7 +8015,7 @@ export function PrivacyPage() {
   const { navigate, lang, t } = useOutletContext();
   return (
         <div style={{ width: "100%", maxWidth: "100%", margin: 0, padding: "60px clamp(20px, 5vw, 80px)", boxSizing: "border-box" }}>
-          <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
+          <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#B5B9C1", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", fontWeight: 700, lineHeight: "var(--leading-heading)", marginBottom: 8 }}>{t.privacy}</h1>
           <p style={{ color: "#475569", marginBottom: 40, fontSize: 14 }}>{lang === "TR" ? "Son güncelleme: Nisan 2026" : "Last updated: April 2026"}</p>
           {(lang === "TR"
@@ -8045,7 +8050,7 @@ export function PrivacyPage() {
           ).map(([title, body]) => (
             <div key={title} style={{ marginBottom: 28, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, marginBottom: 8, color: "#e2e8f0" }}>{title}</h3>
-              <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
+              <p style={{ color: "#B5B9C1", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
             </div>
           ))}
         </div>
@@ -8069,13 +8074,13 @@ export function CookiePolicyPage() {
       ];
   return (
     <div style={{ width: "100%", maxWidth: "100%", margin: 0, padding: "60px clamp(20px, 5vw, 80px)", boxSizing: "border-box" }}>
-      <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
+      <button onClick={() => navigate("/")} style={{ marginBottom: 32, background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#B5B9C1", padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13 }}>{lang === "TR" ? "← Geri" : "← Back"}</button>
       <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", fontWeight: 700, lineHeight: "var(--leading-heading)", marginBottom: 8 }}>{t.cookiePolicy}</h1>
       <p style={{ color: "#475569", marginBottom: 40, fontSize: 14 }}>{lang === "TR" ? "Son güncelleme: Nisan 2026" : "Last updated: April 2026"}</p>
       {rows.map(([title, body]) => (
         <div key={title} style={{ marginBottom: 28, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
           <h3 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, marginBottom: 8, color: "#e2e8f0" }}>{title}</h3>
-          <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
+          <p style={{ color: "#B5B9C1", fontSize: 14, lineHeight: 1.8 }}>{body}</p>
         </div>
       ))}
     </div>
@@ -8085,7 +8090,7 @@ export function CookiePolicyPage() {
 export function RoadmapRoute() {
   const { navigate, lang, t, isPro, openUpgrade, analysisData, engineV2, cvText, jdText, alignmentScore } = useOutletContext();
   return (
-    <Suspense fallback={<div style={{ padding: "24px", color: "#94a3b8" }}>{lang === "TR" ? "Yol haritası yükleniyor..." : "Loading roadmap..."}</div>}>
+    <Suspense fallback={<div style={{ padding: "24px", color: "#B5B9C1" }}>{lang === "TR" ? "Yol haritası yükleniyor..." : "Loading roadmap..."}</div>}>
       <LazyPersonalizedRoadmapPage
         navigate={navigate}
         lang={lang}
@@ -8248,9 +8253,9 @@ export function LoginPage() {
                     flex: 1,
                     padding: "9px 10px",
                     borderRadius: 10,
-                    border: authMode === "login" ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(148,163,184,0.25)",
-                    background: authMode === "login" ? "rgba(99,102,241,0.22)" : "rgba(15,23,42,0.45)",
-                    color: authMode === "login" ? "#e0e7ff" : "#94a3b8",
+                    border: authMode === "login" ? "1px solid rgba(205, 187, 152,0.55)" : "1px solid rgba(148,163,184,0.25)",
+                    background: authMode === "login" ? "rgba(205, 187, 152,0.22)" : "rgba(15,23,42,0.45)",
+                    color: authMode === "login" ? "#e0e7ff" : "#B5B9C1",
                     fontWeight: 700,
                     cursor: "pointer",
                   }}
@@ -8264,9 +8269,9 @@ export function LoginPage() {
                     flex: 1,
                     padding: "9px 10px",
                     borderRadius: 10,
-                    border: authMode === "signup" ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(148,163,184,0.25)",
-                    background: authMode === "signup" ? "rgba(99,102,241,0.22)" : "rgba(15,23,42,0.45)",
-                    color: authMode === "signup" ? "#e0e7ff" : "#94a3b8",
+                    border: authMode === "signup" ? "1px solid rgba(205, 187, 152,0.55)" : "1px solid rgba(148,163,184,0.25)",
+                    background: authMode === "signup" ? "rgba(205, 187, 152,0.22)" : "rgba(15,23,42,0.45)",
+                    color: authMode === "signup" ? "#e0e7ff" : "#B5B9C1",
                     fontWeight: 700,
                     cursor: "pointer",
                   }}
@@ -8303,20 +8308,20 @@ export function LoginPage() {
                       type="checkbox"
                       checked={keepSignedIn}
                       onChange={(event) => setKeepSignedIn(event.target.checked)}
-                      style={{ marginTop: 3, accentColor: "#6366f1" }}
+                      style={{ marginTop: 3, accentColor: "#CDBB98" }}
                     />
                     <span style={{ display: "grid", gap: 3, minWidth: 0 }}>
                       <span style={{ color: "#e5e7eb", fontSize: 13, fontWeight: 750 }}>
                         {lang === "TR" ? "Bu cihazda oturumumu a\u00e7\u0131k tut" : "Keep me signed in"}
                       </span>
-                      <span style={{ color: "#94a3b8", fontSize: 12, lineHeight: 1.45 }}>
+                      <span style={{ color: "#B5B9C1", fontSize: 12, lineHeight: 1.45 }}>
                         {lang === "TR" ? "Yaln\u0131zca ki\u015fisel cihazlar\u0131nda kullanman\u0131 \u00f6neririz." : "Recommended only on personal devices."}
                       </span>
                     </span>
                   </label>
                 ) : null}
                 {authStatus === "initializing" ? (
-                  <div role="status" aria-live="polite" style={{ color: "#93c5fd", fontSize: "13px", padding: "10px 14px", background: "rgba(59,130,246,0.1)", borderRadius: 8 }}>
+                  <div role="status" aria-live="polite" style={{ color: "#CDBB98", fontSize: "13px", padding: "10px 14px", background: "rgba(205, 187, 152,0.1)", borderRadius: 8 }}>
                     {authRestorationMessage(lang)}
                   </div>
                 ) : null}
@@ -8343,23 +8348,23 @@ export function LoginPage() {
                 className="hf-card"
                 style={{
                   padding: 40,
-                  borderColor: "rgba(96,165,250,0.22)",
+                  borderColor: "rgba(205, 187, 152,0.22)",
                   background: "linear-gradient(160deg, rgba(15,23,42,0.86), rgba(2,6,23,0.72))",
                 }}
               >
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.22)", color: "#93c5fd", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "rgba(205, 187, 152,0.1)", border: "1px solid rgba(205, 187, 152,0.22)", color: "#CDBB98", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 18 }}>
                   {authValuePanel.eyebrow}
             </div>
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", lineHeight: "var(--leading-heading)", fontWeight: 700, letterSpacing: "var(--tracking-heading)", margin: "0 0 12px", color: "#f8fafc" }}>
+                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", lineHeight: "var(--leading-heading)", fontWeight: 700, letterSpacing: "var(--tracking-heading)", margin: "0 0 12px", color: "#F4F1EB" }}>
                   {authValuePanel.title}
                 </h3>
-                <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.65, margin: "0 0 22px" }}>
+                <p style={{ color: "#B5B9C1", fontSize: 14, lineHeight: 1.65, margin: "0 0 22px" }}>
                   {authValuePanel.copy}
                 </p>
                 <div style={{ display: "grid", gap: 12 }}>
                   {authValuePanel.items.map((item) => (
-                    <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#dbeafe", fontSize: 14, lineHeight: 1.45, fontWeight: 650 }}>
-                      <CheckCircle2 size={16} color="#60a5fa" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#D6D4CE", fontSize: 14, lineHeight: 1.45, fontWeight: 650 }}>
+                      <CheckCircle2 size={16} color="#CDBB98" style={{ flexShrink: 0, marginTop: 2 }} />
                       <span>{item}</span>
           </div>
                   ))}
@@ -8432,7 +8437,7 @@ export function AccountSettingsPage() {
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", margin: "0 0 8px" }}>
             {authRestorationMessage(lang)}
           </h1>
-          <p style={{ color: "#94a3b8", margin: 0 }}>
+          <p style={{ color: "#B5B9C1", margin: 0 }}>
             {tr ? "Hesap bilgilerin güvenli şekilde hazırlanıyor." : "Your account details are being prepared safely."}
           </p>
         </div>
@@ -8460,7 +8465,7 @@ export function AccountSettingsPage() {
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", margin: "0 0 8px" }}>
             {tr ? "E-postanı doğrula" : "Verify your email"}
           </h1>
-          <p style={{ color: "#94a3b8", marginBottom: 18 }}>
+          <p style={{ color: "#B5B9C1", marginBottom: 18 }}>
             {tr ? "Hesap ayarlarına erişmeden önce e-posta adresini doğrulaman gerekiyor." : "Please verify your email before opening account settings."}
           </p>
           <button type="button" className="hf-btn-primary" onClick={() => navigate(`/verify-email?email=${targetEmail}`)}>
@@ -8563,7 +8568,7 @@ export function AccountSettingsPage() {
           </div>
           <p className="hf-settings-muted">
             {tr
-              ? "Güvenli hesap silme için server-side silme akışı gerekir. Closed beta süresince bu kontrol pasif tutulur."
+              ? "Güvenli hesap silme için sunucu tarafında silme akışı gerekir. Kapalı beta süresince bu kontrol pasif tutulur."
               : "Safe account deletion requires a server-side deletion flow. This control is disabled during closed beta."}
           </p>
           <button type="button" className="hf-btn-ghost hf-settings-danger" disabled>
@@ -8837,7 +8842,7 @@ function v3ProfileChipsFromEngine(engineV2, lang) {
     ? engineV2.Recruiter.structured_analysis.signal_tags
     : [];
   const chipThemes = [
-    { color: "#93c5fd", bg: "rgba(59,130,246,0.16)", border: "rgba(59,130,246,0.35)" },
+    { color: "#CDBB98", bg: "rgba(205, 187, 152,0.16)", border: "rgba(205, 187, 152,0.35)" },
     { color: "#fbbf24", bg: "rgba(245,158,11,0.16)", border: "rgba(245,158,11,0.35)" },
     { color: "#86efac", bg: "rgba(16,185,129,0.16)", border: "rgba(16,185,129,0.35)" },
   ];
@@ -9420,8 +9425,8 @@ export function AnalyzerPage() {
 
     {/* HEADER */}
     <div className="hf-analyzer-hero">
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 999, background: "rgba(99,102,241,0.1)", border: "1px solid rgba(99,102,241,0.2)", fontSize: "11px", fontWeight: 700, color: "#a78bfa", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>
-        <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#8b5cf6", boxShadow: "0 0 6px #8b5cf6", display: "inline-block" }} />
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 999, background: "rgba(205, 187, 152,0.1)", border: "1px solid rgba(205, 187, 152,0.2)", fontSize: "11px", fontWeight: 700, color: "#CDBB98", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>
+        <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#CDBB98", boxShadow: "0 0 6px #CDBB98", display: "inline-block" }} />
         {lang === "TR" ? "CV İLE DOĞRULA" : "Validate with CV"}
       </div>
       <h1 className="hf-analyzer-hero-title" style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-heading-lg)", fontWeight: 700, letterSpacing: "var(--tracking-heading)", lineHeight: "var(--leading-heading)", marginBottom: 12 }}>
@@ -9496,9 +9501,9 @@ export function AnalyzerPage() {
       transition={{ duration: 0.85 }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 13, color: "#f1f5f9" }}>
-          <div style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.2)", display: "grid", placeItems: "center" }}>
-            <FileText size={12} color="#60a5fa" />
+        <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 13, color: "#F4F1EB" }}>
+          <div style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(205, 187, 152,0.15)", border: "1px solid rgba(205, 187, 152,0.2)", display: "grid", placeItems: "center" }}>
+            <FileText size={12} color="#CDBB98" />
           </div>
           {lang === "TR" ? "CV'n" : "Your CV"}
       </div>
@@ -9508,7 +9513,7 @@ export function AnalyzerPage() {
           whileTap={{ scale: 0.98 }}
           onClick={() => cvPdfInputRef.current?.click()}
           disabled={uploadingPdf}
-          style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(59,130,246,0.14)", border: "1px solid rgba(59,130,246,0.35)", cursor: uploadingPdf ? "not-allowed" : "pointer", fontWeight: 700, fontSize: 11, color: "#93c5fd" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(205, 187, 152,0.14)", border: "1px solid rgba(205, 187, 152,0.35)", cursor: uploadingPdf ? "not-allowed" : "pointer", fontWeight: 700, fontSize: 11, color: "#CDBB98" }}
         >
           <FileUp size={12} />
           {uploadingPdf ? (lang === "TR" ? "Okunuyor..." : "Reading...") : (lang === "TR" ? "PDF yükle" : "Upload PDF")}
@@ -9526,28 +9531,28 @@ export function AnalyzerPage() {
       >
         {uploadingPdf ? (
           <div style={{ textAlign: "center", padding: "8px 0 4px" }}>
-            <Loader2 size={22} color="#a78bfa" style={{ animation: "spin 0.8s linear infinite", marginBottom: 8 }} />
+            <Loader2 size={22} color="#CDBB98" style={{ animation: "spin 0.8s linear infinite", marginBottom: 8 }} />
             <div style={{ fontSize: 14, fontWeight: 800, color: "#e9d5ff" }}>{lang === "TR" ? "CV ayrıştırılıyor..." : "Parsing CV..."}</div>
-            <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 4 }}>{lang === "TR" ? "PDF metne çevriliyor" : "Extracting text from PDF"}</div>
+            <div style={{ fontSize: 12, color: "#B5B9C1", marginTop: 4 }}>{lang === "TR" ? "PDF metne çevriliyor" : "Extracting text from PDF"}</div>
           </div>
         ) : !cvText.trim() ? (
           <div style={{ textAlign: "center", padding: "4px 0 8px" }}>
-            <Upload size={26} color="#64748b" style={{ marginBottom: 8 }} />
+            <Upload size={26} color="#A5ABB4" style={{ marginBottom: 8 }} />
             <div style={{ fontSize: 15, fontWeight: 800, color: "#e2e8f0" }}>{lang === "TR" ? "CV'ni bırak veya metin yapıştır" : "Drop your CV or paste text"}</div>
-            <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>{lang === "TR" ? "PDF sürükleyin veya aşağıya yapıştırın" : "Drag a PDF here, or paste below"}</div>
+            <div style={{ fontSize: 12, color: "#A5ABB4", marginTop: 4 }}>{lang === "TR" ? "PDF sürükleyin veya aşağıya yapıştırın" : "Drag a PDF here, or paste below"}</div>
           </div>
         ) : (
           <div style={{ marginBottom: 10 }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: "#6ee7b7", marginBottom: 8 }}>{lang === "TR" ? "âœ“ CV hazır" : "âœ“ CV ready"}</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 12, color: "#B5B9C1" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <CheckCircle2 size={14} color="#34d399" /> {lang === "TR" ? "CV yüklendi" : "CV Loaded"}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle2 size={14} color={cvSectionsOk ? "#34d399" : "#64748b"} /> {cvSectionsOk ? (lang === "TR" ? "Bölümler algılandı" : "Sections detected") : (lang === "TR" ? "Bölümler: daha fazla içerik ekle" : "Sections: add more structure")}
+                <CheckCircle2 size={14} color={cvSectionsOk ? "#34d399" : "#A5ABB4"} /> {cvSectionsOk ? (lang === "TR" ? "Bölümler algılandı" : "Sections detected") : (lang === "TR" ? "Bölümler: daha fazla içerik ekle" : "Sections: add more structure")}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle2 size={14} color={cvLoaded ? "#34d399" : "#64748b"} /> {lang === "TR" ? "Analize hazır" : "Ready for analysis"}
+                <CheckCircle2 size={14} color={cvLoaded ? "#34d399" : "#A5ABB4"} /> {lang === "TR" ? "Analize hazır" : "Ready for analysis"}
               </div>
             </div>
           </div>
@@ -9577,13 +9582,13 @@ export function AnalyzerPage() {
     <motion.div
       id="hirefit-apply-focus"
       style={{ marginBottom: 24, scrollMarginTop: 96 }}
-      animate={jdLoaded ? { boxShadow: ["0 0 0 rgba(34,211,238,0)", "0 0 22px rgba(34,211,238,0.2)", "0 0 0 rgba(34,211,238,0)"] } : {}}
+      animate={jdLoaded ? { boxShadow: ["0 0 0 rgba(205, 187, 152,0)", "0 0 22px rgba(205, 187, 152,0.2)", "0 0 0 rgba(205, 187, 152,0)"] } : {}}
       transition={{ duration: 0.85 }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
-        <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 13, color: "#f1f5f9" }}>
-        <div style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(34,211,238,0.15)", border: "1px solid rgba(34,211,238,0.2)", display: "grid", placeItems: "center" }}>
-          <Briefcase size={12} color="#22d3ee" />
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 13, color: "#F4F1EB" }}>
+        <div style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(205, 187, 152,0.15)", border: "1px solid rgba(205, 187, 152,0.2)", display: "grid", placeItems: "center" }}>
+          <Briefcase size={12} color="#CDBB98" />
         </div>
           {lang === "TR" ? "İş ilanı" : "Job description"}
       </label>
@@ -9593,14 +9598,14 @@ export function AnalyzerPage() {
           whileTap={{ scale: 0.98 }}
           onClick={() => jdTxtInputRef.current?.click()}
           disabled={extractingJob}
-          style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(34,211,238,0.12)", border: "1px solid rgba(34,211,238,0.35)", cursor: extractingJob ? "not-allowed" : "pointer", fontWeight: 700, fontSize: 11, color: "#67e8f9" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(205, 187, 152,0.12)", border: "1px solid rgba(205, 187, 152,0.35)", cursor: extractingJob ? "not-allowed" : "pointer", fontWeight: 700, fontSize: 11, color: "#67e8f9" }}
         >
           <FileUp size={12} />
           {lang === "TR" ? ".txt yükle" : "Upload .txt"}
         </motion.button>
         <input ref={jdTxtInputRef} type="file" accept=".txt,text/plain" onChange={(e) => { handleJdTextFile(e.target.files?.[0]); e.target.value = ""; }} style={{ display: "none" }} />
       </div>
-      <div style={{ fontSize: 12, color: "#94a3b8", marginBottom: 10 }}>
+      <div style={{ fontSize: 12, color: "#B5B9C1", marginBottom: 10 }}>
         {lang === "TR"
           ? "İlan metnini yapıştırın veya .txt sürükleyin â€” tam metin en doğru sonucu verir."
           : "Paste the job description or drop a .txt file â€” full text works best."}
@@ -9615,26 +9620,26 @@ export function AnalyzerPage() {
       >
         {extractingJob ? (
           <div style={{ textAlign: "center", padding: "8px 0 4px" }}>
-            <Loader2 size={22} color="#22d3ee" style={{ animation: "spin 0.8s linear infinite", marginBottom: 8 }} />
+            <Loader2 size={22} color="#CDBB98" style={{ animation: "spin 0.8s linear infinite", marginBottom: 8 }} />
             <div style={{ fontSize: 14, fontWeight: 800, color: "#a5f3fc" }}>{lang === "TR" ? "İlan detayları çıkarılıyor..." : "Extracting job details..."}</div>
           </div>
         ) : !jdText.trim() ? (
           <div style={{ textAlign: "center", padding: "4px 0 8px" }}>
-            <Briefcase size={24} color="#64748b" style={{ marginBottom: 8 }} />
+            <Briefcase size={24} color="#A5ABB4" style={{ marginBottom: 8 }} />
             <div style={{ fontSize: 14, fontWeight: 800, color: "#e2e8f0" }}>{lang === "TR" ? "İlanı buraya bırak veya yapıştır" : "Drop or paste the job description"}</div>
-            <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: "#A5ABB4", marginTop: 4 }}>
               {lang === "TR" ? ".txt bırak veya aşağıya yapıştır" : "Drop a .txt or paste below"}
             </div>
           </div>
         ) : (
           <div style={{ marginBottom: 10 }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: "#67e8f9", marginBottom: 8 }}>{lang === "TR" ? "âœ“ İlan yüklendi" : "âœ“ JD loaded"}</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 12, color: "#B5B9C1" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle2 size={14} color="#22d3ee" /> {lang === "TR" ? "İş ilanı metni alındı" : "Job description captured"}
+                <CheckCircle2 size={14} color="#CDBB98" /> {lang === "TR" ? "İş ilanı metni alındı" : "Job description captured"}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle2 size={14} color={jdLoaded ? "#22d3ee" : "#64748b"} /> {jdLoaded ? (lang === "TR" ? "Analiz için yeterli uzunluk" : "Enough text to analyze") : (lang === "TR" ? "Daha fazla ilan metni ekle" : "Add more JD text")}
+                <CheckCircle2 size={14} color={jdLoaded ? "#CDBB98" : "#A5ABB4"} /> {jdLoaded ? (lang === "TR" ? "Analiz için yeterli uzunluk" : "Enough text to analyze") : (lang === "TR" ? "Daha fazla ilan metni ekle" : "Add more JD text")}
               </div>
             </div>
           </div>
@@ -9656,7 +9661,7 @@ export function AnalyzerPage() {
               cursor: "pointer",
               fontSize: 12,
               fontWeight: 600,
-              color: "#64748b",
+              color: "#A5ABB4",
               listStyle: "none",
             }}
             className="hf-analyzer-url-details"
@@ -9677,7 +9682,7 @@ export function AnalyzerPage() {
                 disabled={extractingJob || jobUrlIsLinkedIn}
                 whileHover={{ scale: extractingJob || jobUrlIsLinkedIn ? 1 : 1.02 }}
                 whileTap={{ scale: extractingJob || jobUrlIsLinkedIn ? 1 : 0.98 }}
-                style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(34,211,238,0.45)", background: jobUrlIsLinkedIn ? "rgba(255,255,255,0.04)" : "linear-gradient(135deg, rgba(34,211,238,0.2), rgba(59,130,246,0.16))", color: jobUrlIsLinkedIn ? "#64748b" : "#67e8f9", fontWeight: 800, cursor: extractingJob || jobUrlIsLinkedIn ? "not-allowed" : "pointer", boxShadow: jobUrlIsLinkedIn ? "none" : "0 0 18px rgba(34,211,238,0.2)" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(205, 187, 152,0.45)", background: jobUrlIsLinkedIn ? "rgba(255,255,255,0.04)" : "linear-gradient(135deg, rgba(205, 187, 152,0.2), rgba(205, 187, 152,0.16))", color: jobUrlIsLinkedIn ? "#A5ABB4" : "#67e8f9", fontWeight: 800, cursor: extractingJob || jobUrlIsLinkedIn ? "not-allowed" : "pointer", boxShadow: jobUrlIsLinkedIn ? "none" : "0 0 18px rgba(205, 187, 152,0.2)" }}
               >
                 <Link2 size={12} />
                 {extractingJob ? (lang === "TR" ? "Çekiliyor..." : "Fetching...") : (lang === "TR" ? "Metni getir" : "Fetch text")}
@@ -9702,7 +9707,7 @@ export function AnalyzerPage() {
                   : "LinkedIn job posts can't be fully extracted. For best results, copy and paste the job description above."}
               </div>
             ) : null}
-            <div style={{ fontSize: 11, color: "#64748b" }}>
+            <div style={{ fontSize: 11, color: "#A5ABB4" }}>
               {lang === "TR"
                 ? "Kariyer.net, Indeed, Glassdoor vb. için çoğu zaman çalışır; olmazsa metni yapıştırın."
                 : "Works for many job boards; paste the text if extraction fails."}
@@ -9738,7 +9743,7 @@ export function AnalyzerPage() {
           gap: 6,
           background: "none",
           border: "none",
-          color: "#94a3b8",
+          color: "#B5B9C1",
           fontSize: 13,
           cursor: "pointer",
           fontFamily: "var(--font-sans)",
@@ -9752,7 +9757,7 @@ export function AnalyzerPage() {
   </button>
   {showAdvanced && (
         <div style={{ padding: "18px 20px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ borderRadius: 12, border: "1px solid rgba(99,102,241,0.3)", background: "rgba(99,102,241,0.08)", padding: "12px 14px" }}>
+          <div style={{ borderRadius: 12, border: "1px solid rgba(205, 187, 152,0.3)", background: "rgba(205, 187, 152,0.08)", padding: "12px 14px" }}>
             <div style={{ fontSize: 16, color: "#e2e8f0", fontWeight: 800, marginBottom: 6 }}>
               {`Sana en yakın alan: ${getCareerAreaLabel(closestAreaToShow, "TR")}`}
         </div>
@@ -9780,8 +9785,8 @@ export function AnalyzerPage() {
                     style={{
                       padding: "8px 12px",
                       borderRadius: 999,
-                      border: `1px solid ${active ? "rgba(129,140,248,0.65)" : "rgba(148,163,184,0.3)"}`,
-                      background: active ? "rgba(99,102,241,0.2)" : "rgba(15,23,42,0.65)",
+                      border: `1px solid ${active ? "rgba(205, 187, 152,0.65)" : "rgba(148,163,184,0.3)"}`,
+                      background: active ? "rgba(205, 187, 152,0.2)" : "rgba(15,23,42,0.65)",
                       color: active ? "#ddd6fe" : "#cbd5e1",
                       fontSize: 12,
                       fontWeight: 700,
@@ -9829,7 +9834,7 @@ export function AnalyzerPage() {
         padding: "18px 20px",
         borderRadius: 14,
         border: "none",
-        background: loading ? "rgba(99,102,241,0.35)" : "linear-gradient(135deg, #3b82f6, #6366f1)",
+        background: loading ? "rgba(205, 187, 152,0.35)" : "linear-gradient(135deg, #CDBB98, #CDBB98)",
         color: "white",
         fontSize: 17,
         fontWeight: 700,
@@ -9839,7 +9844,7 @@ export function AnalyzerPage() {
         alignItems: "center",
         justifyContent: "center",
         gap: 10,
-        boxShadow: loading ? "none" : "0 0 32px rgba(99,102,241,0.35)",
+        boxShadow: loading ? "none" : "0 0 32px rgba(205, 187, 152,0.35)",
         transition: "all 0.2s ease",
         marginBottom: 0,
         opacity: loading ? 0.88 : 1,
@@ -9854,7 +9859,7 @@ export function AnalyzerPage() {
         <>{lang === "TR" ? "Analiz Et â†’" : "Analyze â†’"}</>
       )}
     </button>
-    <div style={{ marginTop: 8, textAlign: "center", fontSize: 11, color: "#94a3b8", opacity: 0.65 }}>
+    <div style={{ marginTop: 8, textAlign: "center", fontSize: 11, color: "#B5B9C1", opacity: 0.65 }}>
       {lang === "TR" ? "2 analiz ücretsiz." : "First 2 analyses free."}
     </div>
     </div>
@@ -9875,7 +9880,7 @@ export function AnalyzerPage() {
       }}
       aria-hidden
     >
-      <div style={{ fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 14 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#A5ABB4", marginBottom: 14 }}>
         {lang === "TR" ? "Örnek analiz sonucu" : "Sample analysis result"}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginBottom: 14 }}>
@@ -9957,8 +9962,8 @@ export function AnalyzerPage() {
           marginBottom: 14,
           padding: "12px 14px",
           borderRadius: 12,
-          background: "rgba(99,102,241,0.12)",
-          border: "1px solid rgba(99,102,241,0.28)",
+          background: "rgba(205, 187, 152,0.12)",
+          border: "1px solid rgba(205, 187, 152,0.28)",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -9967,7 +9972,7 @@ export function AnalyzerPage() {
       >
         <div style={{ flex: "1 1 200px", minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: 14, color: "#e0e7ff", marginBottom: 4 }}>{t.anonSaveTitle}</div>
-          <div style={{ fontSize: 13, color: "#c7d2fe", lineHeight: 1.45 }}>{t.anonSaveDesc}</div>
+          <div style={{ fontSize: 13, color: "#D6D4CE", lineHeight: 1.45 }}>{t.anonSaveDesc}</div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           <button
@@ -9977,7 +9982,7 @@ export function AnalyzerPage() {
               padding: "8px 14px",
               borderRadius: 10,
               border: "none",
-              background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+              background: "linear-gradient(135deg, #CDBB98, #CDBB98)",
               color: "#fff",
               fontWeight: 700,
               fontSize: 13,
@@ -9994,7 +9999,7 @@ export function AnalyzerPage() {
               borderRadius: 10,
               border: "1px solid rgba(255,255,255,0.2)",
               background: "transparent",
-              color: "#94a3b8",
+              color: "#B5B9C1",
               fontWeight: 600,
               fontSize: 13,
               cursor: "pointer",
@@ -10043,7 +10048,7 @@ export function AnalyzerPage() {
           style={{
             width: "min(520px, 96vw)",
             borderRadius: 14,
-            border: "1px solid rgba(99,102,241,0.35)",
+            border: "1px solid rgba(205, 187, 152,0.35)",
             background: "linear-gradient(160deg,#0b1220,#05070f)",
             padding: 18,
             boxShadow: "0 24px 60px rgba(2,6,23,0.6)",
@@ -10091,8 +10096,8 @@ export function AnalyzerPage() {
               width: "100%",
               padding: "11px 14px",
               borderRadius: 10,
-              border: "1px solid rgba(99,102,241,0.45)",
-              background: "linear-gradient(135deg, rgba(99,102,241,0.88), rgba(59,130,246,0.88))",
+              border: "1px solid rgba(205, 187, 152,0.45)",
+              background: "linear-gradient(135deg, rgba(205, 187, 152,0.88), rgba(205, 187, 152,0.88))",
               color: "#fff",
               fontSize: 14,
               fontWeight: 800,
@@ -10106,7 +10111,7 @@ export function AnalyzerPage() {
     ) : null}
     {showMarketInsightsModal ? (
       <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.76)", zIndex: 1200, display: "grid", placeItems: "center", padding: 16 }}>
-        <div style={{ width: "min(560px, 96vw)", borderRadius: 14, border: "1px solid rgba(99,102,241,0.3)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 18 }}>
+        <div style={{ width: "min(560px, 96vw)", borderRadius: 14, border: "1px solid rgba(205, 187, 152,0.3)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 18 }}>
           <div style={{ fontSize: 18, fontWeight: 800, color: "#e2e8f0", marginBottom: 10 }}>
             {lang === "TR" ? "Piyasa içgörüsü" : "Market insights"}
           </div>
@@ -10115,7 +10120,7 @@ export function AnalyzerPage() {
               {`${analysisData.salary_insight.currency === "TRY" ? "â‚º" : analysisData.salary_insight.currency === "USD" ? "$" : "â‚¬"}${(analysisData.salary_insight.range_min || 0).toLocaleString()} - ${(analysisData.salary_insight.range_max || 0).toLocaleString()}`}
             </div>
           ) : (
-            <div style={{ fontSize: 14, color: "#94a3b8", lineHeight: 1.5 }}>
+            <div style={{ fontSize: 14, color: "#B5B9C1", lineHeight: 1.5 }}>
               {lang === "TR" ? "Bu analizde piyasa verisi bulunamadı." : "No market data found for this analysis."}
             </div>
           )}
@@ -10131,11 +10136,11 @@ export function AnalyzerPage() {
     ) : null}
     {showCareerSuggestionsModal ? (
       <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.76)", zIndex: 1200, display: "grid", placeItems: "center", padding: 16 }}>
-        <div style={{ width: "min(560px, 96vw)", borderRadius: 14, border: "1px solid rgba(99,102,241,0.3)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 18 }}>
+        <div style={{ width: "min(560px, 96vw)", borderRadius: 14, border: "1px solid rgba(205, 187, 152,0.3)", background: "linear-gradient(160deg,#0b1220,#05070f)", padding: 18 }}>
           <div style={{ fontSize: 18, fontWeight: 800, color: "#e2e8f0", marginBottom: 10 }}>
             {lang === "TR" ? "Profilin bazi rollerde daha guclu" : "Your profile pops more in other lanes"}
           </div>
-          <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.45, marginBottom: 10, fontWeight: 600 }}>
+          <div style={{ fontSize: 13, color: "#B5B9C1", lineHeight: 1.45, marginBottom: 10, fontWeight: 600 }}>
             {lang === "TR"
               ? "Bu rol yerine asagida daha net one cikiyorsun; yonlendirme gibi dusun."
               : "Below are directions where you read clearer than in this exact postingâ€”think guidance, not a verdict."}
@@ -10147,11 +10152,11 @@ export function AnalyzerPage() {
                   <div style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 800, marginBottom: 2 }}>
                     {v3RoleCardTitle(r.role)}
                   </div>
-                  <div style={{ fontSize: 11, color: "#a78bfa", fontWeight: 700, marginBottom: 4 }}>
+                  <div style={{ fontSize: 11, color: "#CDBB98", fontWeight: 700, marginBottom: 4 }}>
                     {v3RoleProximityBand(r.fitBand, lang)}
                   </div>
                   {(r.lines?.length ? r.lines : r.reason ? [r.reason] : []).map((line, li) => (
-                    <div key={`modal-role-line-${idx}-${li}`} style={{ fontSize: 12, color: "#94a3b8", lineHeight: 1.4, marginBottom: li === 0 ? 4 : 0 }}>
+                    <div key={`modal-role-line-${idx}-${li}`} style={{ fontSize: 12, color: "#B5B9C1", lineHeight: 1.4, marginBottom: li === 0 ? 4 : 0 }}>
                       {line}
             </div>
           ))}
@@ -10159,7 +10164,7 @@ export function AnalyzerPage() {
               ))}
       </div>
           ) : (
-            <div style={{ fontSize: 14, color: "#94a3b8", lineHeight: 1.5 }}>
+            <div style={{ fontSize: 14, color: "#B5B9C1", lineHeight: 1.5 }}>
               {lang === "TR" ? "Bu analizde rol önerisi bulunamadı." : "No role suggestions found in this analysis."}
   </div>
 )}
@@ -10201,7 +10206,7 @@ export function AnalyzerPage() {
                 </div>
               </div>
               <div className="hf-analyzer-history-item__right">
-                <span className="hf-analyzer-history-score" style={{ color: "#94a3b8" }}>{row.matchBand || ""}</span>
+                <span className="hf-analyzer-history-score" style={{ color: "#B5B9C1" }}>{row.matchBand || ""}</span>
                 <ChevronRight size={18} className="hf-analyzer-history-chevron" aria-hidden />
               </div>
             </button>
@@ -10794,7 +10799,7 @@ function normalizeRecruiterSignalTags(tags, lang) {
 
 function withSignalTheme(label, i) {
   const themes = [
-    { color: "#93c5fd", bg: "rgba(59,130,246,0.16)", border: "rgba(59,130,246,0.35)" },
+    { color: "#CDBB98", bg: "rgba(205, 187, 152,0.16)", border: "rgba(205, 187, 152,0.35)" },
     { color: "#fbbf24", bg: "rgba(245,158,11,0.16)", border: "rgba(245,158,11,0.35)" },
     { color: "#86efac", bg: "rgba(16,185,129,0.16)", border: "rgba(16,185,129,0.35)" },
     { color: "#fca5a5", bg: "rgba(239,68,68,0.16)", border: "rgba(239,68,68,0.35)" },

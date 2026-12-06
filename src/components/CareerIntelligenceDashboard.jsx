@@ -109,20 +109,20 @@ function FixPlanTab({ vm, lang, onFix, onOptimize, applyingFix, optimizing, load
       {fixes.map((fix) => (
         <div key={fix.id} className="hf-ci-card">
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <span style={{ fontSize: 11, color: "#94a3b8", fontWeight: 500 }}>{fix.rankLabel} · {fix.categoryLabel || fix.category}</span>
+            <span style={{ fontSize: 11, color: "#B5B9C1", fontWeight: 500 }}>{fix.rankLabel} · {fix.categoryLabel || fix.category}</span>
             <span style={{ fontSize: 12, color: "#4ade80", fontWeight: 600 }}>+{fix.pointsGain}</span>
           </div>
           <div style={{ fontSize: 12, color: "#e2e8f0", fontWeight: 700, marginBottom: 6 }}>{fix.problem}</div>
-          <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 2 }}>{tr ? "Önerilen" : "Suggested"}</div>
+          <div style={{ fontSize: 11, color: "#B5B9C1", marginBottom: 2 }}>{tr ? "Önerilen" : "Suggested"}</div>
           <div style={{ fontSize: 12, color: "#ddd6fe", fontStyle: "italic", lineHeight: 1.4, marginBottom: 8 }}>{fix.suggestedRewrite || fix.exampleLine}</div>
           {(fix.beforeSnippet || fix.afterSnippet) ? (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginBottom: 8, fontSize: 11 }}>
               <div>
-                <span style={{ color: "#64748b", fontWeight: 800 }}>{tr ? "Önce" : "Before"}</span>
-                <div style={{ color: "#94a3b8", marginTop: 2 }}>{fix.beforeSnippet}</div>
+                <span style={{ color: "#A5ABB4", fontWeight: 800 }}>{tr ? "Önce" : "Before"}</span>
+                <div style={{ color: "#B5B9C1", marginTop: 2 }}>{fix.beforeSnippet}</div>
               </div>
               <div>
-                <span style={{ color: "#64748b", fontWeight: 800 }}>{tr ? "Sonra" : "After"}</span>
+                <span style={{ color: "#A5ABB4", fontWeight: 800 }}>{tr ? "Sonra" : "After"}</span>
                 <div style={{ color: "#86efac", fontWeight: 700, marginTop: 2 }}>{fix.afterSnippet}</div>
               </div>
             </div>
@@ -139,7 +139,7 @@ function FixPlanTab({ vm, lang, onFix, onOptimize, applyingFix, optimizing, load
               type="button"
               disabled={loading || applyingFix || optimizing}
               onClick={() => onFix?.(fix)}
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "7px", borderRadius: 8, border: "1px solid rgba(99,102,241,0.4)", background: "rgba(99,102,241,0.2)", color: "#e0e7ff", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "7px", borderRadius: 8, border: "1px solid rgba(205, 187, 152,0.4)", background: "rgba(205, 187, 152,0.2)", color: "#e0e7ff", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
             >
               <Wand2 size={12} /> {tr ? "Düzelt" : "Fix"}
             </button>
@@ -233,9 +233,9 @@ function OpportunitiesTab({ data, loading, lang, onApply, onRisky, onSkip }) {
             style={{
               padding: "5px 9px",
               borderRadius: 999,
-              border: filters[key] ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(148,163,184,0.2)",
-              background: filters[key] ? "rgba(99,102,241,0.25)" : "transparent",
-              color: filters[key] ? "#e0e7ff" : "#94a3b8",
+              border: filters[key] ? "1px solid rgba(205, 187, 152,0.55)" : "1px solid rgba(148,163,184,0.2)",
+              background: filters[key] ? "rgba(205, 187, 152,0.25)" : "transparent",
+              color: filters[key] ? "#e0e7ff" : "#B5B9C1",
               fontSize: 11,
               fontWeight: 800,
               cursor: "pointer",

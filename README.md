@@ -42,14 +42,26 @@ Frontend
 React + Vite
 
 AI  
-Google Gemini API
+Anthropic Claude (server-side only); deterministic Career Intelligence and Opportunity Radar scoring
 
 Deployment  
 Vercel
 
 ## Live Demo
 
-https://hirefit-ai.vercel.app
+https://www.hirefit.co
+
+## Local development and release checks
+
+Use Node.js 24 (the validators use Node module hooks). Install root dependencies with `npm ci` and Express dependencies with `npm ci --prefix server`. Configure local ignored environment files, then run `npm run dev:all` (Vite 5173, API 3000).
+
+Required Supabase variable names: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. AI requires server-only `ANTHROPIC_API_KEY`; optional model overrides are documented in `.env.example`. Company web research additionally uses `TAVILY_API_KEY`. Never put server credentials in `VITE_*` variables.
+
+Run `npm run build`, `npm run lint`, and the focused `scripts/validate-*.mjs` checks relevant to a change. The Express package's `npm test` is a placeholder, not a backend acceptance suite. Browser validators require Playwright + Edge, intercept external requests, and do not prove live account/payment/AI integration.
+
+Deployment uses Vercel's existing ten API functions and narrow rewrites in `vercel.json`. Production deployment requires a separately reviewed preview and approval. Do not run the production-state baseline SQL against an existing production database; see `supabase/baseline/20261010120000/ADOPTION.md`.
+
+Release audit and known integration limitations: [December 6 release review](docs/releases/2026-12-06-release-review.md).
 
 ## Screenshots
 
@@ -59,9 +71,8 @@ Analysis report
 
 ## Future Roadmap
 
-- user authentication
-- saved reports database
+- Authentication and saved analyses are implemented; authenticated live acceptance is a separate release gate.
 - recruiter mode
 - public shareable reports
-- Stripe SaaS plan
+- Billing reconciliation: authoritative payment entitlement is intentionally blocked pending review; do not present checkout as verified.
 - team collaboration features

@@ -17,22 +17,23 @@ function check(name, fn) {
 }
 
 check("closed beta badge is visible on landing", () => {
-  assert.match(app, /HİREFİT CLOSED BETA · SINIRLI ERİŞİM/);
-  assert.match(app, /HIREFIT CLOSED BETA · LIMITED ACCESS/);
+  assert.match(app, /Ücretsiz kapalı beta · Sınırlı erişim/);
+  assert.match(app, /Free closed beta · Limited access/);
 });
 
-check("primary landing CTAs use beta language", () => {
+check("approved journey CTA and free beta entry remain available", () => {
+  assert.match(app, /Kariyer Yolculuğuna Başla/);
+  assert.match(app, /Start Your Career Journey/);
   assert.match(app, /Ücretsiz Beta'ya Katıl/);
-  assert.match(app, /Beta'ya Katıl/);
-  assert.match(app, /Closed Beta'ya Katıl/);
+  assert.match(app, /Join Closed Beta/);
   assert.doesNotMatch(app, /Bekleme Listesine Katıl/);
   assert.doesNotMatch(app, /Join Waitlist/);
   assert.doesNotMatch(app, /Ücretsiz Başla/);
 });
 
 check("pricing emphasizes free closed beta", () => {
-  assert.match(app, /İlk beta kohortu ücretsiz/);
-  assert.match(app, /Cohort 01/);
+  assert.match(app, /Beta kaydı için kredi kartı gerekmez/);
+  assert.match(app, /No credit card is needed to register for the beta/);
   assert.match(app, /Career Snapshot/);
   assert.match(app, /Haftalık kariyer hamlesi/);
 });

@@ -33,6 +33,53 @@ function uncertainty(reason, tr) {
   return tr ? "Bu bilgi profilinde henüz doğrulanmadı." : "This information is not yet evidenced in your profile.";
 }
 
+function describeLocationMatch(match, tr) {
+  if (!match || typeof match !== "object") return null;
+
+  if (match.kind === "remote") {
+    return tr
+      ? "Uzaktan · konum koşullarını ilandan doğrula"
+      : "Remote · verify location eligibility in the listing";
+  }
+
+  if (match.kind === "same_city") {
+    return tr
+      ? "Aynı şehirde · mesafe doğrulanmadı"
+      : "Same city · distance not verified";
+  }
+
+  if (match.kind === "boundary_uncertain" ||
+      match.radius_relation === "boundary_uncertain") {
+    return tr
+      ? "Arama yarıçapının sınırında olabilir"
+      : "May be near the boundary of your search radius";
+  }
+
+  if (match.kind === "approximate_distance" &&
+      Number.isInteger(match.approximate_distance_km)) {
+    const distance = match.approximate_distance_km;
+    const basis = match.distance_basis === "city_centroid"
+      ? (tr ? "şehir merkezi bazlı, kuş uçuşu" : "straight-line from city centre")
+      : (tr ? "kuş uçuşu" : "straight-line");
+
+    if (match.radius_relation === "outside") {
+      return tr
+        ? `Seçili yarıçapın dışında · yaklaşık ${distance} km (${basis})`
+        : `Outside your search radius · approx. ${distance} km (${basis})`;
+    }
+
+    return tr
+      ? `Yaklaşık ${distance} km · ${basis}`
+      : `Approx. ${distance} km · ${basis}`;
+  }
+
+  if (match.kind === "outside") {
+    return tr ? "Seçili arama yarıçapının dışında" : "Outside your search radius";
+  }
+
+  return null;
+}
+
 export default function OpportunityCard({ item, lang = "TR", compact = false, busy = false, disabled = false, onUpdate }) {
   const tr = lang === "TR", index = tr ? 0 : 1;
   const score = typeof item.match_score === "number" && Number.isFinite(item.match_score) ? Math.max(0, Math.min(100, item.match_score)) : null;
@@ -41,12 +88,15 @@ export default function OpportunityCard({ item, lang = "TR", compact = false, bu
   const matched = signals(item.matched_signals);
   const uncertain = signals(item.missing_or_uncertain_signals);
   const saved = item.current_user_state === "saved";
+  const locationNote = describeLocationMatch(item.location_match, tr);
   const location = [item.city, item.country ? getCountryLabel(item.country, lang) : null, modes[item.work_mode]?.[index]].filter(Boolean).join(" · ");
   return <article className={`hf-card hf-radar-card${compact ? " hf-radar-card--compact" : ""}`} aria-labelledby={`radar-${item.id}`}>
     <div className="hf-radar-card-heading">
       <div><p className="hf-radar-eyebrow">{subtypes[item.subtype]?.[index] || (tr ? "İş fırsatı" : "Job opportunity")}</p>
         <h3 id={`radar-${item.id}`}>{item.title}</h3><p className="hf-radar-organization">{item.organization || (tr ? "Organizasyon belirtilmemiş" : "Organization not specified")}</p>
-        <p className="hf-radar-muted">{location || (tr ? "Konum bilgisi belirtilmemiş" : "Location not specified")}</p></div>
+        <p className="hf-radar-muted">{location || (tr ? "Konum bilgisi belirtilmemiş" : "Location not specified")}</p>
+        {locationNote && <p className="hf-radar-muted hf-radar-location-match">{locationNote}</p>}
+      </div>
       <div className="hf-radar-score"><span>{tr ? "Profil uyumu" : "Profile alignment"}</span><strong>{score === null ? "—" : `${score}%`}</strong>
         <small>{tr ? `Bilgi kapsamı: %${coverage}` : `Context coverage: ${coverage}%`}</small>{score === null && <small>{tr ? "Karşılaştırma için bilgi bekleniyor" : "Awaiting matching context"}</small>}</div>
     </div>
