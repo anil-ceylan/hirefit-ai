@@ -110,7 +110,7 @@ export default function HFCvSection({
       result = { success: false };
     }
 
-    if (result.success) {
+    if (result.success && result.fileUrl && !result.mock) {
       setUploadStage("recorded");
       patchCv({
         cvFileUrl: result.fileUrl || null,
@@ -119,24 +119,20 @@ export default function HFCvSection({
       });
       setUploadStatus("done");
       setUploadNotice(
-        result.mock || !result.fileUrl
-          ? tr
-            ? "CV yerel olarak kaydedildi. Ayrıntılı CV analizi için CV ile Doğrula ekranında CV’mi Analiz Et’i çalıştır."
-            : "CV was recorded locally. Run Analyze My CV on the CV validation screen for detailed CV analysis."
-          : tr
+        tr
             ? "CV dosyan kaydedildi. Ayrıntılı CV analizi için CV ile Doğrula ekranında CV’mi Analiz Et’i çalıştır."
             : "Your CV file was saved. Run Analyze My CV on the CV validation screen for detailed CV analysis."
       );
       return;
     }
 
-    patchCv({ cvFileUrl: null, cvFileName: file.name, cvUploaded: true });
-    setUploadStatus("skipped");
-    setUploadStage("recorded");
+    patchCv({ cvFileUrl: null, cvFileName: file.name, cvUploaded: false });
+    setUploadStatus("error");
+    setUploadStage("selected");
     setUploadNotice(
       tr
-        ? "CV yerel olarak kaydedildi. Ayrıntılı CV analizi için CV ile Doğrula ekranında CV’mi Analiz Et’i çalıştır."
-        : "CV was recorded locally. Run Analyze My CV on the CV validation screen for detailed CV analysis."
+        ? "CV sunucuya kaydedilemedi. Dosya yalnızca bu oturumda seçili; tekrar yükleyebilirsin."
+        : "Your CV could not be saved to the server. It is selected only in this session; you can retry the upload."
     );
   };
 
@@ -165,7 +161,7 @@ export default function HFCvSection({
 
   return (
     <div className="hf-cv-section">
-      <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 8 }}>
+      <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 8 }}>
         {tr ? "CV Durumu" : "CV status"}
       </div>
       <div className="hf-onboard-looking-chips" style={{ marginBottom: 16 }}>
@@ -181,7 +177,7 @@ export default function HFCvSection({
 
       {showUpload ? (
         <>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>
             {tr ? "CV kanıtını profilinle birlikte sakla" : "Save CV proof with your profile"}
           </div>
           <p className="hf-onboard-helper" style={{ marginBottom: 8 }}>
@@ -230,7 +226,7 @@ export default function HFCvSection({
                 </div>
               ) : (
                 <div className="hf-cv-dropzone__inner">
-                  <Upload size={22} color="#60a5fa" aria-hidden />
+                  <Upload size={22} color="#CDBB98" aria-hidden />
                   <span className="hf-cv-dropzone__title">
                     {tr ? "PDF veya DOCX sürükle-bırak" : "Drag & drop PDF or DOCX"}
                   </span>
@@ -243,7 +239,7 @@ export default function HFCvSection({
           ) : (
             <div className="hf-cv-file-card">
               <div className="hf-cv-file-card__row">
-                <FileText size={18} color="#60a5fa" aria-hidden />
+                <FileText size={18} color="#CDBB98" aria-hidden />
                 <div className="hf-cv-file-card__meta">
                   <span className="hf-cv-file-card__name">{cv.cvFileName}</span>
                   <span className="hf-cv-file-card__status">
@@ -251,10 +247,10 @@ export default function HFCvSection({
                       ? tr
                         ? "Yükleniyor…"
                         : "Uploading…"
-                      : uploadStatus === "skipped"
+                      : !cv.cvUploaded && Number(cv?.cvSignalCount || 0) === 0
                         ? tr
-                          ? "CV yerel olarak kaydedildi. Analiz bekliyor."
-                          : "CV recorded locally. Analysis pending."
+                          ? "Dosya seçildi; sunucuya kaydedilmedi."
+                          : "File selected; not saved to the server."
                         : Number(cv?.cvSignalCount || 0) > 0
                           ? tr
                             ? "CV analiz edildi"
@@ -282,7 +278,7 @@ export default function HFCvSection({
           )}
 
           {uploadNotice ? (
-            <p className="hf-onboard-helper hf-cv-section__notice" style={{ marginTop: 8 }}>
+            <p className="hf-onboard-helper hf-cv-section__notice" role={uploadStatus === "error" ? "alert" : "status"} style={{ marginTop: 8 }}>
               {uploadNotice}
             </p>
           ) : null}
@@ -293,7 +289,7 @@ export default function HFCvSection({
                 <li
                   key={stage.id}
                   className={
-                    index < stageIndex || uploadStatus === "done" || uploadStatus === "skipped"
+                    index < stageIndex || uploadStatus === "done"
                       ? "is-complete"
                       : index === stageIndex
                         ? "is-active"
@@ -311,7 +307,7 @@ export default function HFCvSection({
 
       {showFreshness ? (
         <div style={{ marginTop: 16 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 4 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#B5B9C1", marginBottom: 4 }}>
             {tr ? "CV'n ne kadar güncel? *" : "How current is your CV? *"}
           </div>
           <p className="hf-onboard-helper" style={{ marginBottom: 8 }}>
